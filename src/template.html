@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{SITE_NAME}}" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{TITLE}}" />
+  <meta name="twitter:description" content="{{DESCRIPTION}}" />
+  <link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{BASE}}assets/site.css" />
+{{JSON_LD}}
+</head>
+<body data-county="{{COUNTY}}" data-base="{{BASE}}" class="bg-slate-50 text-slate-900 antialiased selection:bg-emerald-100 selection:text-emerald-900">
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+        </div>
+        <a href="{{BASE}}" class="block">
+          <span class="block text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">NoVA Homebuyer Finder</span>
+          <span class="text-[11px] text-slate-500 hidden sm:block">Northern Virginia down payment &amp; homebuyer assistance</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="copy-link-btn" type="button" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Copy share link</button>
+        <button id="open-resources-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer flex items-center gap-1.5">
+          <span>Official Portals &amp; Contacts</span>
+        </button>
+        <button id="print-summary-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          Print / PDF
+        </button>
+      </div>
+    </div>
+    <nav aria-label="Jurisdictions" class="border-t border-slate-100">
+      <ul class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-1.5 text-xs font-semibold">
+{{NAV}}
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div class="max-w-3xl">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{{H1}}</h1>
+        <p class="mt-1.5 text-sm text-slate-600">{{LEAD}}</p>
+      </div>
+      <span class="trust-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">
+        <svg aria-hidden="true" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-8 8a1 1 0 01-1.4 0l-4-4a1 1 0 111.4-1.4L8 12.6l7.3-7.3a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>
+        Program data last verified: {{VERIFIED_MONTH}}
+      </span>
+    </div>
+    <div role="note" class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+      <strong>Estimates only — not a loan approval or financial advice.</strong>
+      Program details were checked against official agency pages on <span class="data-verified-date">{{VERIFIED_LONG}}</span>, but limits, funding and availability change often.
+      Confirm everything with the program and a Virginia Housing-approved lender before you make decisions.
+      The form starts with <em>sample</em> numbers; replace them with your own.
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Buyer Profile & Household Inputs -->
+      <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-5 print-shadow-none">
+        <div class="border-b border-slate-100 pb-3.5">
+          <h2 class="text-base font-bold text-slate-900">Your Household Profile</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Adjust your details to match 2026 HUD &amp; local AMI tiers</p>
+        </div>
+
+        <form id="profile-form" class="space-y-4" onsubmit="return false;">
+          <div>
+            <label for="buyer-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Your Name <span class="normal-case font-normal text-slate-400">(optional, for printing)</span></label>
+            <input id="buyer-name" type="text" value="" placeholder="Optional" autocomplete="name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div>
+              <label for="annual-income" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Gross Annual Household Income ($)</label>
+              <input id="annual-income" type="number" inputmode="numeric" min="0" step="1000" value="92000" aria-describedby="income-help income-error" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <p id="income-help" class="text-[11px] text-slate-500 mt-1">Before taxes, for everyone 18+ who will live in the home.</p>
+              <p id="income-error" class="hidden text-[11px] font-semibold text-rose-700 mt-1" role="alert">Enter an income greater than $0.</p>
+            </div>
+
+            <div>
+              <label for="household-size" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Household Size</label>
+              <select id="household-size" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+                <option value="1">1 Person</option>
+                <option value="2" selected>2 People</option>
+                <option value="3">3 People</option>
+                <option value="4">4 People</option>
+                <option value="5">5 People</option>
+                <option value="6">6 People</option>
+                <option value="7">7 People</option>
+                <option value="8">8+ People</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div>
+              <label for="state-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">State</label>
+              <select id="state-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"></select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="county-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">County / Jurisdiction</label>
+                <span class="text-[11px] text-emerald-700 font-medium">5 jurisdictions</span>
+              </div>
+              <select id="county-select" aria-describedby="county-help" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"></select>
+              <p id="county-help" class="text-[11px] text-slate-500 mt-1">Where you plan to buy. Manassas and Manassas Park: choose Prince William. Fairfax City and Falls Church aren't covered yet.</p>
+            </div>
+          </div>
+
+          <!-- First-Time Homebuyer Toggle -->
+          <div class="pt-1">
+            <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div>
+                <label for="first-time-toggle" class="text-sm font-semibold text-slate-800 cursor-pointer block">First-Time Homebuyer?</label>
+                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">No ownership interest in a primary residence in the past 3 years (or eligible displaced homemaker/single parent).</p>
+              </div>
+              <button id="first-time-toggle" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-emerald-600 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-emerald-500 mt-0.5">
+                <span id="first-time-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Specialty Qualifiers & Local Preference Checkboxes -->
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Specialty Qualifiers &amp; Priority</span>
+              <span id="preference-points-pill" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">5 Fairfax pts</span>
+            </div>
+            <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input id="qual-first-gen" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+                <div>
+                  <span class="font-semibold text-slate-800 block">First-Generation Homebuyer</span>
+                  <span class="text-[11px] text-slate-500">You and your parents haven't owned recently. FirstHome Dream closed to new reservations June 30, 2026.</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 cursor-pointer pt-1.5 border-t border-slate-200/70">
+                <input id="qual-veteran" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+                <div>
+                  <span class="font-semibold text-slate-800 block">Active Duty Military / Veteran</span>
+                  <span class="text-[11px] text-slate-500">Uses a VA loan (0% down) and the Virginia Housing Closing Cost Grant</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 cursor-pointer pt-1.5 border-t border-slate-200/70">
+                <input id="qual-live-work-local" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+                <div>
+                  <span class="font-semibold text-slate-800 block">Live or Work in Selected County</span>
+                  <span class="text-[11px] text-slate-500">Required by Loudoun, Alexandria and Prince William programs; +5 Fairfax preference points</span>
+                </div>
+              </label>
+
+              <label class="flex items-start gap-2.5 cursor-pointer pt-1.5 border-t border-slate-200/70">
+                <input id="qual-dependents" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+                <div>
+                  <span class="font-semibold text-slate-800 block">Child &lt;18 or Dependent with Disability</span>
+                  <span class="text-[11px] text-slate-500">Adds +1 Fairfax FTHB preference point</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <!-- Regional Benchmark Reference Card -->
+        <div class="mt-5 p-3.5 rounded-xl bg-slate-900 text-slate-200 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-white">2026 Metro Base AMI</span>
+            <span id="meta-base-ami" class="font-mono font-bold text-emerald-400">$166,100</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-400">
+            <span>Size Multiplier (<span id="meta-size-label">2 ppl</span>)</span>
+            <span id="meta-multiplier" class="font-mono text-slate-200">0.80x ($132,880)</span>
+          </div>
+          <p id="meta-agency-note" class="text-[11px] text-slate-400 leading-relaxed pt-1 border-t border-slate-800"></p>
+        </div>
+
+        <details class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
+          <summary class="font-semibold text-slate-900 cursor-pointer">What these terms mean</summary>
+          <dl class="mt-2.5 space-y-2 leading-relaxed">
+            <div><dt class="font-semibold">AMI (Area Median Income)</dt><dd>The middle household income for the region, adjusted for household size. Programs set limits as a percent of it (for example, 80% AMI).</dd></div>
+            <div><dt class="font-semibold">ADU / WDU</dt><dd>Affordable / Workforce Dwelling Units: homes sold below market price to income-qualified buyers, with resale limits.</dd></div>
+            <div><dt class="font-semibold">Deferred / shared-equity loan</dt><dd>No monthly payment; you repay when you sell or refinance, sometimes plus a share of the home's gain in value.</dd></div>
+            <div><dt class="font-semibold">SPARC</dt><dd>A 1% interest rate reduction that Virginia Housing gives to local sponsors in limited amounts.</dd></div>
+            <div><dt class="font-semibold">Debt-to-income (DTI)</dt><dd>Monthly debts plus housing payment, divided by gross monthly income. Most programs cap it around 41%–45%.</dd></div>
+            <div><dt class="font-semibold">Bond / non-bond loan</dt><dd>Virginia Housing mortgage types. Bond loans have income and price limits and usually require first-time buyer status.</dd></div>
+          </dl>
+        </details>
+      </section>
+
+      <!-- Right Column: Results, Simulator & Action Checklist -->
+      <section class="lg:col-span-8 space-y-6">
+        <!-- Hero Summary Banner -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-4 print-shadow-none">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-2">
+                <span id="hero-jurisdiction-badge">Fairfax County, VA</span>
+              </span>
+              <h2 id="hero-greeting" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Your Homebuyer Opportunity Report</h2>
+              <p id="hero-subtext" class="text-xs sm:text-sm text-slate-600 mt-1">Based on $92,000 household income for a 2-person household (69.2% of household-adjusted AMI).</p>
+            </div>
+            <div class="flex gap-2.5">
+              <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+                <span id="stat-eligible-count" class="block text-xl font-extrabold text-emerald-700 font-mono">0</span>
+                <span class="text-[11px] font-semibold text-emerald-900">Eligible</span>
+              </div>
+              <div class="px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-center">
+                <span id="stat-conditional-count" class="block text-xl font-extrabold text-amber-700 font-mono">0</span>
+                <span class="text-[11px] font-semibold text-amber-900">Conditional</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AMI Progress Meter -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span>Household AMI Position</span>
+              <span id="ami-percent-label" class="font-mono text-emerald-700 font-bold">69.2% AMI</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden border border-slate-200/80">
+              <div id="ami-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-300" style="width: 58%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 font-mono">
+              <span>$0</span>
+              <span id="meter-low-label">70% FTHB (<span id="meter-70-cap">$93,000</span>)</span>
+              <span id="meter-high-label">120% WDU (<span id="meter-120-cap">$159,450</span>)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Buying Power, Program Stacking & Conflict Advisor -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-5 print-shadow-none">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Buying Power Estimator</h3>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">Estimate</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Combines programs you're likely eligible for, sized to what you actually need</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 no-print" role="group" aria-label="Credit score range">
+              <button type="button" data-credit-tier="620" aria-pressed="false" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">620–639</button>
+              <button type="button" data-credit-tier="640" aria-pressed="false" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">640–679</button>
+              <button type="button" data-credit-tier="680" aria-pressed="true" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer">680+ credit</button>
+            </div>
+          </div>
+
+          <!-- Home Price Slider + Strategy Mode -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+            <div class="md:col-span-7 space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="target-home-price" class="text-xs font-bold uppercase tracking-wider text-slate-600">Target Purchase Price</label>
+                <span id="target-price-display" class="text-sm sm:text-base font-extrabold text-slate-900 font-mono">$425,000</span>
+              </div>
+              <input id="target-home-price" type="range" min="150000" max="800000" step="5000" value="425000" class="w-full accent-emerald-600 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 font-mono">
+                <span>$150k (ADU/WDU)</span>
+                <span>$425k (Townhome/WDU)</span>
+                <span>$800k (VH Cap)</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 space-y-1.5">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-600">Purchase Path</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" data-sim-path="open_market" class="sim-path-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm cursor-pointer">Open Market</button>
+                <button type="button" data-sim-path="below_market" class="sim-path-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">ADU / WDU Unit</button>
+              </div>
+              <p id="sim-path-note" class="text-[11px] text-slate-500 leading-snug"></p>
+            </div>
+          </div>
+
+          <!-- Financing & affordability inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80 no-print">
+            <div class="space-y-1.5 sm:col-span-2 md:col-span-1">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-600">Loan Type</span>
+              <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Loan type">
+                <button type="button" data-loan-type="fha" aria-pressed="true" class="loan-type-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm cursor-pointer">FHA</button>
+                <button type="button" data-loan-type="conv" aria-pressed="false" class="loan-type-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Conventional</button>
+              </div>
+              <p id="loan-type-note" class="text-[11px] text-slate-500 leading-snug"></p>
+            </div>
+            <div>
+              <label for="cash-savings" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Cash You Can Put In ($)</label>
+              <input id="cash-savings" type="number" inputmode="numeric" min="0" step="500" value="15000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="monthly-debts" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Monthly Debt Payments ($)</label>
+              <input id="monthly-debts" type="number" inputmode="numeric" min="0" step="50" value="400" aria-describedby="debts-help" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <p id="debts-help" class="text-[11px] text-slate-500 mt-1">Car, student loans, card minimums</p>
+            </div>
+            <div>
+              <label for="base-rate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Interest Rate (%)</label>
+              <input id="base-rate" type="number" inputmode="decimal" min="0" max="15" step="0.125" value="{{DEFAULT_RATE}}" aria-describedby="rate-help" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <p id="rate-help" class="text-[11px] text-slate-500 mt-1">Recent average: {{RATE_NOTE}} Use your lender's quote.</p>
+            </div>
+            <label class="sm:col-span-2 md:col-span-4 flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+              <input id="include-sparc" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+              <span>Include a 1% SPARC rate reduction <span class="text-slate-500">(only if your lender has reserved SPARC funds; funding is limited and not offered everywhere)</span></span>
+            </label>
+          </div>
+
+          <!-- Recommended Stack Callout & Financial Breakdown -->
+          <div id="simulator-output-card" class="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/50 p-4 sm:p-5 space-y-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+            <p class="text-xs text-slate-500">Save your inputs, estimate and matching programs as a PDF to share with a lender or housing counselor.</p>
+            <button id="print-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-emerald-700 transition cursor-pointer">
+              <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+              Download / Print Report
+            </button>
+          </div>
+        </div>
+
+        <!-- Sponsored partner placement -->
+        <aside aria-label="Sponsored" class="partner-card no-print rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-1.5 max-w-xl">
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-900">Local Mortgage &amp; Realtor Partner</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600">Sponsored</span>
+              </div>
+              <p class="text-sm text-slate-600">Are you a NoVA Loan Officer or Realtor? Feature your contact info here for active local homebuyers.</p>
+            </div>
+            <a href="{{BASE}}partner/" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">Become a partner <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </aside>
+
+        <!-- Filter Tabs & Status Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200/90 shadow-2xs">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">All Programs</button>
+            <button type="button" data-filter="eligible" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Likely Eligible</button>
+            <button type="button" data-filter="conditional" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Conditional</button>
+            <button type="button" data-filter="ineligible" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Not Available</button>
+          </div>
+          <span id="visible-programs-count" class="text-xs font-semibold text-slate-500">Showing 0 programs</span>
+        </div>
+
+        <!-- Program Cards Grid -->
+        <div id="programs-grid" class="space-y-4"></div>
+
+        <!-- Interactive Next-Steps Action Checklist -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-4 print-shadow-none">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Your Personalized Action Plan</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Auto-generated from your matched local &amp; state programs</p>
+            </div>
+            <span id="checklist-progress" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg font-mono">0 / 0 Done</span>
+          </div>
+          <div id="checklist-container" class="space-y-2"></div>
+        </div>
+      </section>
+    </div>
+
+{{GUIDE}}
+  </main>
+
+  <!-- Official Resources Slide-Over Drawer -->
+  <div id="resources-drawer-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden no-print"></div>
+  <aside id="resources-drawer" role="dialog" aria-modal="true" aria-labelledby="resources-drawer-title" class="fixed top-0 right-0 h-full w-full max-w-xl bg-white shadow-2xl z-50 transform translate-x-full invisible transition-transform duration-300 flex flex-col no-print" aria-hidden="true">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
+      <div>
+        <h2 id="resources-drawer-title" class="text-base font-extrabold text-slate-900">Official Program Pages &amp; Contacts</h2>
+        <p class="text-xs text-slate-500">Direct links, intake numbers &amp; housing office addresses</p>
+      </div>
+      <button id="close-resources-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer" aria-label="Close resources drawer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Filter Pills inside Resources Drawer -->
+    <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div class="flex flex-wrap gap-1.5" id="resource-filter-bar">
+        <button type="button" data-res-filter="all" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">All Portals</button>
+        <button type="button" data-res-filter="fairfax" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Fairfax</button>
+        <button type="button" data-res-filter="nova" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Loudoun / Arl / PW / Alex</button>
+        <button type="button" data-res-filter="virginia" class="res-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Virginia Housing</button>
+      </div>
+      <span id="resource-focus-badge" class="hidden text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg"></span>
+    </div>
+
+    <div id="resources-list" class="p-6 overflow-y-auto space-y-3.5 flex-1"></div>
+  </aside>
+
+  <div id="print-summary" class="print-only" aria-hidden="true"></div>
+
+{{FOOTER}}
+
+  <script type="application/json" id="site-data">{{DATA}}</script>
+  <script src="{{BASE}}assets/app.js" defer></script>
+</body>
+</html>

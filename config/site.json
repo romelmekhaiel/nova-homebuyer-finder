@@ -1,0 +1,9 @@
+{
+  "siteName": "NoVA Homebuyer Finder",
+  "siteUrl": "https://romelmekhaiel.github.io/nova-homebuyer-finder",
+  "basePath": "/nova-homebuyer-finder/",
+  "formspreeId": "",
+  "contactEmail": "",
+  "defaultCounty": "fairfax",
+  "countyOrder": ["fairfax", "loudoun", "arlington", "prince_william", "alexandria"]
+}

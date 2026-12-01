@@ -1,0 +1,24 @@
+name: Validate
+
+# Fails a pull request if data/counties.json or content/guides.json is invalid
+# (missing source URLs, bad dates, guides outside 300–500 words) or the build breaks.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: node --check src/app.js && node --check scripts/build.mjs && node --check scripts/check-sources.mjs
+      - name: Validate data and build
+        run: node scripts/build.mjs

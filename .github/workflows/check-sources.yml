@@ -1,0 +1,41 @@
+name: Monthly source check
+
+# Fetches every official program page listed in data/counties.json, compares
+# it with last month's snapshot, and opens a pull request describing what
+# changed. A person updates the numbers in that PR and merges; the deploy
+# workflow then rebuilds the site.
+#
+# One-time setup: Settings → Actions → General → Workflow permissions →
+# enable "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  schedule:
+    - cron: "23 13 1 * *"   # 13:23 UTC on the 1st of every month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check official sources
+        id: check
+        run: node scripts/check-sources.mjs
+      - name: Open or update review pull request
+        if: steps.check.outputs.open_pr == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/source-check
+          delete-branch: true
+          add-paths: data/source-snapshots.json
+          commit-message: "Source check: update snapshots"
+          title: ${{ steps.check.outputs.title }}
+          body-path: .source-check-report.md
+          labels: data-review
