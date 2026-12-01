@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{SITE_NAME}}" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="{{BASE}}assets/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{BASE}}assets/site.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <header class="bg-white border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
+      <a href="{{BASE}}" class="block">
+        <span class="block text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">NoVA Homebuyer Finder</span>
+        <span class="text-[11px] text-slate-500 hidden sm:block">Northern Virginia down payment &amp; homebuyer assistance</span>
+      </a>
+    </div>
+    <nav aria-label="Jurisdictions" class="border-t border-slate-100">
+      <ul class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-1.5 text-xs font-semibold">
+{{NAV}}
+      </ul>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <section class="space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">For Northern Virginia loan officers &amp; Realtors</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Reach first-time buyers while they're checking what they can afford</h1>
+      <p class="text-lg text-slate-600 max-w-3xl">People use this tool when they're working out their budget: they enter their income, see which grants and county programs fit, and estimate cash to close and monthly payment. A local partner card appears right under those results on the county pages.</p>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
+        <h2 class="font-bold">Where you appear</h2>
+        <p class="text-sm text-slate-600">Directly below the payment and assistance estimate on the county pages you choose: Fairfax, Loudoun, Arlington, Prince William or Alexandria.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
+        <h2 class="font-bold">Who sees it</h2>
+        <p class="text-sm text-slate-600">Buyers researching specific programs like the Virginia Housing grant, Fairfax's down payment loan, Loudoun DPCC or Arlington MIPAP, who will need a Virginia Housing-approved lender and a local agent.</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
+        <h2 class="font-bold">What's included</h2>
+        <p class="text-sm text-slate-600">Your name, photo or logo, license or NMLS number, the programs you work with, and a direct phone, email and booking link. The card is clearly labeled Sponsored.</p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+      <h2 class="text-xl font-bold">How sponsorship works</h2>
+      <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+        <li>Flat monthly placement fee per county page. Placements are paid advertising, not referrals; there are no per-lead or per-closing fees.</li>
+        <li>One lender and one Realtor slot per county, so you aren't listed next to a competitor.</li>
+        <li>You're responsible for your own licensing, NMLS and Equal Housing disclosures; we display the ones you provide.</li>
+        <li>Placements never change which programs a buyer sees or how eligibility is calculated.</li>
+      </ul>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5" aria-labelledby="inquiry-title">
+      <div>
+        <h2 id="inquiry-title" class="text-xl font-bold">Request availability &amp; pricing</h2>
+        <p class="text-sm text-slate-600 mt-1">Tell us about you and the counties you serve. We'll reply by email.</p>
+      </div>
+      {{FORM_NOTICE}}
+      <form id="partner-form" action="{{FORM_ACTION}}" method="POST" class="grid gap-4 sm:grid-cols-2">
+        <input type="hidden" name="_subject" value="New NoVA Homebuyer Finder partner inquiry" />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Full name
+          <input required name="name" autocomplete="name" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
+        </label>
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Work email
+          <input required type="email" name="email" autocomplete="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
+        </label>
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Phone
+          <input type="tel" name="phone" autocomplete="tel" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
+        </label>
+        <label class="space-y-1 text-sm font-semibold text-slate-700">I am a
+          <select required name="role" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal bg-white">
+            <option value="">Choose one</option>
+            <option>Loan officer / mortgage lender</option>
+            <option>Realtor / real estate agent</option>
+            <option>Housing counselor / nonprofit</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Company
+          <input name="company" autocomplete="organization" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
+        </label>
+        <label class="space-y-1 text-sm font-semibold text-slate-700">NMLS # or license # <span class="font-normal text-slate-500">(optional)</span>
+          <input name="license" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
+        </label>
+        <fieldset class="sm:col-span-2 space-y-2">
+          <legend class="text-sm font-semibold text-slate-700">Counties you're interested in</legend>
+          <div class="grid gap-2 sm:grid-cols-3">
+                {{COUNTY_CHECKBOXES}}
+          </div>
+        </fieldset>
+        <label class="sm:col-span-2 space-y-1 text-sm font-semibold text-slate-700">Anything else?
+          <textarea name="message" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal"></textarea>
+        </label>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+          <button type="submit" {{FORM_DISABLED}} class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed">Send inquiry</button>
+          <p id="form-status" role="status" class="text-sm text-slate-600"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+{{FOOTER}}
+
+  <script>
+    // Submit to Formspree without leaving the page; falls back to a normal POST if JS fails.
+    (function () {
+      var form = document.getElementById("partner-form");
+      var status = document.getElementById("form-status");
+      if (!form || !form.getAttribute("action")) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        status.textContent = "Sending…";
+        fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+          .then(function (r) {
+            if (!r.ok) throw new Error();
+            form.reset();
+            status.textContent = "Thanks — we'll be in touch by email.";
+          })
+          .catch(function () { status.textContent = "Something went wrong. Please try again in a moment."; });
+      });
+    })();
+  </script>
+</body>
+</html>

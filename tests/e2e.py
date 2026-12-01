@@ -1,0 +1,208 @@
+"""End-to-end checks for the built site (dist/).
+
+Usage:
+    node scripts/build.mjs
+    python3 tests/e2e.py [path-to-chrome]
+
+Serves dist/ under the GitHub Pages base path and drives it with Playwright.
+"""
+import http.server
+import json
+import socketserver
+import sys
+import tempfile
+import threading
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = json.loads((ROOT / "config/site.json").read_text())
+DATA = json.loads((ROOT / "data/counties.json").read_text())
+GUIDES = json.loads((ROOT / "content/guides.json").read_text())
+BASE = CONFIG["basePath"]
+CHROME = sys.argv[1] if len(sys.argv) > 1 else None
+
+# Serve dist/ at BASE (e.g. /nova-homebuyer-finder/) like GitHub Pages does.
+www = Path(tempfile.mkdtemp())
+(www / BASE.strip("/")).symlink_to(ROOT / "dist")
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=str(www), **k)
+
+    def log_message(self, *a):
+        pass
+
+
+httpd = socketserver.TCPServer(("127.0.0.1", 0), Handler)
+PORT = httpd.server_address[1]
+threading.Thread(target=httpd.serve_forever, daemon=True).start()
+ORIGIN = f"http://127.0.0.1:{PORT}"
+
+failures = []
+
+
+def check(cond, msg):
+    print(("  ok   " if cond else "  FAIL ") + msg)
+    if not cond:
+        failures.append(msg)
+
+
+SNAP = """() => {
+  const a = window.__novaApp;
+  const r = a.evaluateEligibility();
+  const sim = a.appState.annualIncome > 0 ? a.runSimulation(r.programs, r.householdAmiPercent) : null;
+  const by = (s) => r.programs.filter(p => p.status === s).map(p => p.id);
+  return { eligible: by('eligible'), conditional: by('conditional'), ineligible: by('ineligible'),
+           sim: sim && { aid: sim.totalAid, need: sim.cashNeededWithoutAid, loan: sim.loanLabel, dti: sim.backDti,
+                         taxes: sim.taxes, stack: sim.stack.map(s => s.name) } };
+}"""
+
+pages = [("home", None)] + [(cid, DATA["counties"][cid]["slug"]) for cid in CONFIG["countyOrder"]]
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox"]) if CHROME else p.chromium.launch()
+    ctx = browser.new_context()
+    ctx.route("**/*", lambda route: route.abort() if not route.request.url.startswith(ORIGIN) else route.continue_())
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def open_page(path):
+        page.goto(ORIGIN + path)
+        page.wait_for_function("window.__novaApp !== undefined")
+
+    print("\n== Page structure & SEO ==")
+    for key, slug in pages:
+        path = BASE + (f"{slug}/" if slug else "")
+        open_page(path)
+        g = GUIDES[key]
+        county = key if slug else CONFIG["defaultCounty"]
+        info = page.evaluate("""() => ({
+          title: document.title,
+          desc: document.querySelector('meta[name=description]').content,
+          canonical: document.querySelector('link[rel=canonical]').href,
+          ogUrl: document.querySelector('meta[property="og:url"]').content,
+          h1: [...document.querySelectorAll('h1')].map(h => h.textContent.trim()),
+          county: document.getElementById('county-select').value,
+          ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
+          guideWords: (document.querySelector('.guide article')?.innerText || '').split(/\\s+/).length,
+          faqs: document.querySelectorAll('.guide details').length,
+          partnerHref: document.querySelector('.partner-card a')?.getAttribute('href'),
+          partnerTitle: document.querySelector('.partner-card h3')?.textContent,
+          badge: document.querySelector('.trust-badge')?.textContent.replace(/\\s+/g, ' ').trim(),
+          footer: document.querySelector('footer')?.innerText || '',
+          reportBtn: !!document.getElementById('print-report-btn'),
+          navCurrent: document.querySelector('nav [aria-current=page]')?.textContent,
+          url: location.pathname + location.search
+        })""")
+        print(f"-- {path}")
+        check(info["title"] == g["title"], f"title = {g['title'][:50]}…")
+        check(info["desc"] == g["description"], "meta description")
+        check(urlparse(info["canonical"]).path == path and info["ogUrl"] == info["canonical"], "canonical + og:url")
+        check(info["h1"] == [g["h1"]], f"single H1: {info['h1']}")
+        check(info["county"] == county, f"county preselected: {info['county']}")
+        ld = json.loads(info["ld"][0]) if info["ld"] else {}
+        faq = [n for n in ld.get("@graph", []) if n.get("@type") == "FAQPage"]
+        check(len(faq) == 1 and len(faq[0]["mainEntity"]) == len(g["faqs"]) == info["faqs"], f"FAQPage JSON-LD with {len(g['faqs'])} questions")
+        if slug:
+            check(300 <= info["guideWords"] <= 520, f"guide length {info['guideWords']} words")
+        check(info["partnerTitle"] == "Local Mortgage & Realtor Partner" and info["partnerHref"] == BASE + "partner/", "partner card → /partner/")
+        check("Program data last verified" in (info["badge"] or ""), f"trust badge: {info['badge']}")
+        check("estimates for planning purposes only" in info["footer"] and "financial" in info["footer"], "footer disclaimer")
+        check(info["reportBtn"], "Download / Print Report button")
+        check(info["url"] == path, f"URL stays clean on load: {info['url']}")
+
+    print("\n== Calculator scenarios ==")
+    def scenario(path, label, setup):
+        open_page(path)
+        page.evaluate("(s) => { Object.assign(window.__novaApp.appState, s); window.__novaApp.updateDashboard(); }", setup)
+        snap = page.evaluate(SNAP)
+        print(f"-- {label}: E={snap['eligible']} C={snap['conditional']}")
+        return snap
+
+    ffx = BASE + "fairfax-county/"
+    s = scenario(ffx, "Fairfax default", {})
+    check(s["sim"]["aid"] <= s["sim"]["need"], "aid never exceeds need")
+    check("va-housing-dpa" in s["eligible"] and "va-firsthome-dream" in s["ineligible"], "DPA eligible, FirstHome Dream closed")
+    check(abs(s["sim"]["taxes"] - 425000 * 0.0112 / 12) < 1, "uses Fairfax $1.12 tax rate")
+    s = scenario(BASE + "loudoun-county/", "Loudoun default", {})
+    check("ldn-dpcc" in s["eligible"] and "ldn-peg" in s["conditional"] and "ldn-sparc" in s["ineligible"], "Loudoun program statuses")
+    check(abs(s["sim"]["taxes"] - 425000 * 0.00805 / 12) < 1, "uses Loudoun $0.805 tax rate")
+    s = scenario(BASE + "arlington-county/", "Arlington $700k", {"targetHomePrice": 700000})
+    check("arl-mipap" in s["ineligible"], "MIPAP blocked above $650k")
+    s = scenario(BASE + "arlington-county/", "Arlington 7 people", {"householdSize": 7})
+    check("arl-mipap" in s["conditional"], "MIPAP 7-person limit unpublished → conditional")
+    s = scenario(BASE + "prince-william-county/", "PWC not local", {"livesOrWorksLocal": False, "annualIncome": 70000, "householdSize": 3})
+    check("pwc-fthb-home" in s["conditional"], "PWC requires local tie")
+    s = scenario(ffx, "Veteran", {"isVeteranOrMilitary": True})
+    check(s["sim"]["loan"] == "VA" and "va-housing-cca" in s["eligible"], "veteran → VA loan + CCA")
+    s = scenario(ffx, "Repeat buyer", {"isFirstTimeBuyer": False})
+    check("va-housing-plus-second" in s["eligible"] and "va-housing-dpa" in s["conditional"], "repeat buyer rules")
+    rate = page.evaluate("document.getElementById('base-rate').value")
+    check(float(rate) == DATA["assumptions"]["defaultRate"], f"default rate from JSON: {rate}")
+
+    print("\n== Shareable URLs ==")
+    open_page(BASE + "loudoun-county/?i=130000&h=4&t=conv")
+    st = page.evaluate("[window.__novaApp.appState.annualIncome, window.__novaApp.appState.householdSize, window.__novaApp.appState.loanType, document.getElementById('county-select').value, document.getElementById('annual-income').value]")
+    check(st == [130000, 4, "conv", "loudoun", "130000"], f"query params restore state: {st}")
+    page.select_option("#county-select", "arlington")
+    url = page.evaluate("location.pathname + location.search")
+    check(url.startswith(BASE + "arlington-county/?") and "i=130000" in url and "h=4" in url, f"switching county updates path + keeps inputs: {url}")
+    page.fill("#annual-income", "88000")
+    url = page.evaluate("location.pathname + location.search")
+    check("i=88000" in url, f"editing income updates URL: {url}")
+    open_page(BASE + "#i=111000&h=3&c=alexandria&p=500000&t=conv")
+    st = page.evaluate("[window.__novaApp.appState.annualIncome, document.getElementById('county-select').value, location.pathname + location.search]")
+    check(st[0] == 111000 and st[1] == "alexandria" and st[2].startswith(BASE + "alexandria/?"), f"legacy #hash links still work and are upgraded: {st}")
+
+    print("\n== Print / PDF report ==")
+    open_page(BASE + "fairfax-county/?i=105000&h=2&sv=30000")
+    page.evaluate("window.__novaApp.buildPrintSummary()")
+    page.emulate_media(media="print")
+    vis = page.evaluate("""() => ({
+      summary: getComputedStyle(document.getElementById('print-summary')).display,
+      main: getComputedStyle(document.querySelector('main')).display,
+      text: document.getElementById('print-summary').innerText
+    })""")
+    check(vis["summary"] == "block" and vis["main"] == "none", "print shows only the report")
+    check("$105,000" in vis["text"] and "Estimated monthly payment" in vis["text"] and "Likely eligible" in vis["text"] and "not financial advice" in vis["text"], "report has inputs, payment, programs, disclaimer")
+    pdf_path = ROOT / "dist" / "sample-report.pdf"
+    page.pdf(path=str(pdf_path), format="Letter")
+    check(pdf_path.stat().st_size > 5000, f"PDF generated ({pdf_path.stat().st_size} bytes)")
+    page.emulate_media(media="screen")
+
+    print("\n== Partner page ==")
+    page.goto(ORIGIN + BASE + "partner/")
+    pinfo = page.evaluate("""() => ({
+      h1: document.querySelector('h1').textContent,
+      disabled: document.querySelector('#partner-form button[type=submit]').disabled,
+      action: document.getElementById('partner-form').getAttribute('action'),
+      counties: document.querySelectorAll('input[name=counties]').length,
+      honeypot: !!document.querySelector('input[name=_gotcha]'),
+      required: [...document.querySelectorAll('#partner-form [required]')].map(e => e.name)
+    })""")
+    check(pinfo["counties"] == 5 and pinfo["honeypot"], "form has county checkboxes + spam honeypot")
+    check(set(pinfo["required"]) == {"name", "email", "role"}, f"required fields: {pinfo['required']}")
+    if CONFIG["formspreeId"]:
+        check(not pinfo["disabled"] and "formspree.io/f/" in pinfo["action"], "form posts to Formspree")
+    else:
+        check(pinfo["disabled"], "form disabled until formspreeId is configured")
+
+    print("\n== Sitemap, robots, 404 ==")
+    sm = ET.fromstring((ROOT / "dist/sitemap.xml").read_text())
+    locs = [e.text for e in sm.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    check(len(locs) == 7 and all(l.startswith(CONFIG["siteUrl"]) for l in locs), f"sitemap has {len(locs)} URLs")
+    check("Sitemap: " + CONFIG["siteUrl"] + "/sitemap.xml" in (ROOT / "dist/robots.txt").read_text(), "robots.txt points to sitemap")
+    check("Page not found" in (ROOT / "dist/404.html").read_text(), "404 page")
+
+    check(not errors, f"no JavaScript errors {errors}")
+    browser.close()
+
+httpd.shutdown()
+print("\nFAILURES:", failures if failures else "none")
+sys.exit(1 if failures else 0)
