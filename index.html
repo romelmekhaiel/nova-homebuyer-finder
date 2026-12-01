@@ -545,7 +545,10 @@
               "Complete the free Virginia Housing Homebuyer Education course.",
               "Apply through a Virginia Housing-approved lender."
             ],
-            checklistTasks: VH_CHECKLIST
+            checklistTasks: [
+              ...VH_CHECKLIST,
+              { id: "vh-dpa-request", onlyIfEligible: true, skipIfVeteran: true, label: "Ask your lender to apply for the Virginia Housing DPA Grant (2.5% with an FHA bond loan, 2% with a Conventional bond loan)" }
+            ]
           },
           {
             id: "va-housing-cca",
@@ -571,7 +574,10 @@
               "Get your VA Certificate of Eligibility (or confirm USDA property eligibility).",
               "Complete homebuyer education and apply through a Virginia Housing-approved lender."
             ],
-            checklistTasks: VH_CHECKLIST
+            checklistTasks: [
+              ...VH_CHECKLIST,
+              { id: "vh-cca-request", onlyIfEligible: true, label: "Ask your lender to apply for the Virginia Housing Closing Cost Assistance Grant with your VA or USDA bond loan" }
+            ]
           },
           {
             id: "va-housing-plus-second",
@@ -596,7 +602,10 @@
               "Complete Virginia Housing Homebuyer Education.",
               "Ask a Virginia Housing-approved lender to compare the Plus Second against the DPA Grant for your situation."
             ],
-            checklistTasks: VH_CHECKLIST
+            checklistTasks: [
+              ...VH_CHECKLIST,
+              { id: "vh-plus-request", onlyIfEligible: true, skipIfVeteran: true, label: "Ask your lender to apply for the Virginia Housing Plus Second Mortgage (3%–5% of price; a loan with a monthly payment)", labelIfDpaEligible: "Ask your lender to compare the Plus Second Mortgage (a loan with a monthly payment) with the DPA Grant — you can use one, not both" }
+            ]
           },
           {
             id: "va-firsthome-dream",
@@ -1439,9 +1448,13 @@
       const progressBadge = document.getElementById("checklist-progress");
       const taskMap = new Map();
 
+      const dpaEligible = evaluatedPrograms.some((p) => p.id === "va-housing-dpa" && p.status === "eligible");
       evaluatedPrograms.filter((p) => p.status !== "ineligible").forEach((prog) => {
         (prog.checklistTasks || []).forEach((task) => {
-          if (!taskMap.has(task.id)) taskMap.set(task.id, task);
+          if (task.onlyIfEligible && prog.status !== "eligible") return;
+          if (task.skipIfVeteran && appState.isVeteranOrMilitary) return;
+          const label = task.labelIfDpaEligible && dpaEligible ? task.labelIfDpaEligible : task.label;
+          if (!taskMap.has(task.id)) taskMap.set(task.id, { ...task, label });
         });
       });
 
