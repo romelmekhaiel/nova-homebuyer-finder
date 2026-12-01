@@ -14,10 +14,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - name: Check JavaScript syntax
         run: node --check src/app.js && node --check scripts/build.mjs && node --check scripts/check-sources.mjs
       - name: Validate data and build
