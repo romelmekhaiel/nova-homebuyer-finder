@@ -33,6 +33,7 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <button id="copy-link-btn" type="button" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Copy share link</button>
         <button id="open-resources-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer flex items-center gap-1.5">
           <span>Official Portals &amp; Contacts</span>
         </button>
@@ -45,6 +46,12 @@
 
   <!-- Main Workspace -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div role="note" class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+      <strong>Estimates only — not a loan approval or financial advice.</strong>
+      Program details were checked against official agency pages on <span class="data-verified-date">November 30, 2026</span>, but limits, funding and availability change often.
+      Confirm everything with the program and a Virginia Housing-approved lender before you make decisions.
+      The form starts with <em>sample</em> numbers; replace them with your own.
+    </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Left Column: Buyer Profile & Household Inputs -->
       <section class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-5 print-shadow-none">
@@ -55,14 +62,16 @@
 
         <form id="profile-form" class="space-y-4" onsubmit="return false;">
           <div>
-            <label for="buyer-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Your Name</label>
-            <input id="buyer-name" type="text" value="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <label for="buyer-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Your Name <span class="normal-case font-normal text-slate-400">(optional, for printing)</span></label>
+            <input id="buyer-name" type="text" value="" placeholder="Optional" autocomplete="name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
             <div>
               <label for="annual-income" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Gross Annual Household Income ($)</label>
-              <input id="annual-income" type="number" min="0" step="1000" value="92000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="annual-income" type="number" inputmode="numeric" min="0" step="1000" value="92000" aria-describedby="income-help income-error" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <p id="income-help" class="text-[11px] text-slate-500 mt-1">Before taxes, for everyone 18+ who will live in the home.</p>
+              <p id="income-error" class="hidden text-[11px] font-semibold text-rose-700 mt-1" role="alert">Enter an income greater than $0.</p>
             </div>
 
             <div>
@@ -89,9 +98,10 @@
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label for="county-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-600">County / Jurisdiction</label>
-                <span class="text-[11px] text-emerald-700 font-medium">5 NoVA Counties Active</span>
+                <span class="text-[11px] text-emerald-700 font-medium">5 jurisdictions</span>
               </div>
-              <select id="county-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"></select>
+              <select id="county-select" aria-describedby="county-help" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"></select>
+              <p id="county-help" class="text-[11px] text-slate-500 mt-1">Where you plan to buy. Manassas and Manassas Park: choose Prince William. Fairfax City and Falls Church aren't covered yet.</p>
             </div>
           </div>
 
@@ -112,14 +122,14 @@
           <div class="pt-1 space-y-2">
             <div class="flex items-center justify-between">
               <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Specialty Qualifiers &amp; Priority</span>
-              <span id="preference-points-pill" class="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">6/9 Priority Pts</span>
+              <span id="preference-points-pill" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">5 Fairfax pts</span>
             </div>
             <div class="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
               <label class="flex items-start gap-2.5 cursor-pointer">
                 <input id="qual-first-gen" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
                 <div>
                   <span class="font-semibold text-slate-800 block">First-Generation Homebuyer</span>
-                  <span class="text-[11px] text-slate-500">Unlocks FirstHome Dream 2.00% rate cut</span>
+                  <span class="text-[11px] text-slate-500">You and your parents haven't owned recently. FirstHome Dream closed to new reservations June 30, 2026.</span>
                 </div>
               </label>
 
@@ -127,7 +137,7 @@
                 <input id="qual-veteran" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
                 <div>
                   <span class="font-semibold text-slate-800 block">Active Duty Military / Veteran</span>
-                  <span class="text-[11px] text-slate-500">Unlocks VA Bond + 2.0% Closing Cost Grant</span>
+                  <span class="text-[11px] text-slate-500">Uses a VA loan (0% down) and the Virginia Housing Closing Cost Grant</span>
                 </div>
               </label>
 
@@ -135,7 +145,7 @@
                 <input id="qual-live-work-local" type="checkbox" checked class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
                 <div>
                   <span class="font-semibold text-slate-800 block">Live or Work in Selected County</span>
-                  <span class="text-[11px] text-slate-500">Adds +5 Fairfax FTHB / local lottery preference pts</span>
+                  <span class="text-[11px] text-slate-500">Required by Loudoun, Alexandria and Prince William programs; +5 Fairfax preference points</span>
                 </div>
               </label>
 
@@ -160,10 +170,20 @@
             <span>Size Multiplier (<span id="meta-size-label">2 ppl</span>)</span>
             <span id="meta-multiplier" class="font-mono text-slate-200">0.80x ($132,880)</span>
           </div>
-          <p id="meta-agency-note" class="text-[11px] text-slate-400 leading-relaxed pt-1 border-t border-slate-800">
-            Official 2026 Fairfax County HCD/FCRHA &amp; Virginia Housing (eff. Aug 1, 2026) tables applied.
-          </p>
+          <p id="meta-agency-note" class="text-[11px] text-slate-400 leading-relaxed pt-1 border-t border-slate-800"></p>
         </div>
+
+        <details class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
+          <summary class="font-semibold text-slate-900 cursor-pointer">What these terms mean</summary>
+          <dl class="mt-2.5 space-y-2 leading-relaxed">
+            <div><dt class="font-semibold">AMI (Area Median Income)</dt><dd>The middle household income for the region, adjusted for household size. Programs set limits as a percent of it (for example, 80% AMI).</dd></div>
+            <div><dt class="font-semibold">ADU / WDU</dt><dd>Affordable / Workforce Dwelling Units: homes sold below market price to income-qualified buyers, with resale limits.</dd></div>
+            <div><dt class="font-semibold">Deferred / shared-equity loan</dt><dd>No monthly payment; you repay when you sell or refinance, sometimes plus a share of the home's gain in value.</dd></div>
+            <div><dt class="font-semibold">SPARC</dt><dd>A 1% interest rate reduction that Virginia Housing gives to local sponsors in limited amounts.</dd></div>
+            <div><dt class="font-semibold">Debt-to-income (DTI)</dt><dd>Monthly debts plus housing payment, divided by gross monthly income. Most programs cap it around 41%–45%.</dd></div>
+            <div><dt class="font-semibold">Bond / non-bond loan</dt><dd>Virginia Housing mortgage types. Bond loans have income and price limits and usually require first-time buyer status.</dd></div>
+          </dl>
+        </details>
       </section>
 
       <!-- Right Column: Results, Simulator & Action Checklist -->
@@ -175,7 +195,7 @@
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-2">
                 <span id="hero-jurisdiction-badge">Fairfax County, VA</span>
               </span>
-              <h2 id="hero-greeting" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Homebuyer Opportunity Report for Alex Morgan</h2>
+              <h2 id="hero-greeting" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Your Homebuyer Opportunity Report</h2>
               <p id="hero-subtext" class="text-xs sm:text-sm text-slate-600 mt-1">Based on $92,000 household income for a 2-person household (69.2% of household-adjusted AMI).</p>
             </div>
             <div class="flex gap-2.5">
@@ -212,15 +232,15 @@
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <div class="flex items-center gap-2">
-                <h3 class="text-base sm:text-lg font-bold text-slate-900">Buying Power &amp; Program Stacking Simulator</h3>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Conflict-Checked</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">Buying Power Estimator</h3>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">Estimate</span>
               </div>
-              <p class="text-xs text-slate-500 mt-0.5">Simulate target home price, credit tier, and conflict-free program combinations</p>
+              <p class="text-xs text-slate-500 mt-0.5">Combines programs you're likely eligible for, sized to what you actually need</p>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 no-print">
-              <button type="button" data-credit-tier="620" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">620–639</button>
-              <button type="button" data-credit-tier="640" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">640–679</button>
-              <button type="button" data-credit-tier="680" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer">680+ FICO</button>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80 no-print" role="group" aria-label="Credit score range">
+              <button type="button" data-credit-tier="620" aria-pressed="false" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">620–639</button>
+              <button type="button" data-credit-tier="640" aria-pressed="false" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">640–679</button>
+              <button type="button" data-credit-tier="680" aria-pressed="true" class="credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer">680+ credit</button>
             </div>
           </div>
 
@@ -245,8 +265,38 @@
                 <button type="button" data-sim-path="open_market" class="sim-path-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm cursor-pointer">Open Market</button>
                 <button type="button" data-sim-path="below_market" class="sim-path-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">ADU / WDU Unit</button>
               </div>
-              <p id="sim-path-note" class="text-[11px] text-slate-500 leading-snug">Open-market listings allow local $50k/MIPAP/HPAP loans + VA Housing grants.</p>
+              <p id="sim-path-note" class="text-[11px] text-slate-500 leading-snug"></p>
             </div>
+          </div>
+
+          <!-- Financing & affordability inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/80 no-print">
+            <div class="space-y-1.5 sm:col-span-2 md:col-span-1">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-600">Loan Type</span>
+              <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Loan type">
+                <button type="button" data-loan-type="fha" aria-pressed="true" class="loan-type-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm cursor-pointer">FHA</button>
+                <button type="button" data-loan-type="conv" aria-pressed="false" class="loan-type-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Conventional</button>
+              </div>
+              <p id="loan-type-note" class="text-[11px] text-slate-500 leading-snug"></p>
+            </div>
+            <div>
+              <label for="cash-savings" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Cash You Can Put In ($)</label>
+              <input id="cash-savings" type="number" inputmode="numeric" min="0" step="500" value="15000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="monthly-debts" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Monthly Debt Payments ($)</label>
+              <input id="monthly-debts" type="number" inputmode="numeric" min="0" step="50" value="400" aria-describedby="debts-help" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <p id="debts-help" class="text-[11px] text-slate-500 mt-1">Car, student loans, card minimums</p>
+            </div>
+            <div>
+              <label for="base-rate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Interest Rate (%)</label>
+              <input id="base-rate" type="number" inputmode="decimal" min="0" max="15" step="0.125" value="6.25" aria-describedby="rate-help" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <p id="rate-help" class="text-[11px] text-slate-500 mt-1">Placeholder — use your lender's quote</p>
+            </div>
+            <label class="sm:col-span-2 md:col-span-4 flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer">
+              <input id="include-sparc" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+              <span>Include a 1% SPARC rate reduction <span class="text-slate-500">(only if your lender has reserved SPARC funds; funding is limited and not offered everywhere)</span></span>
+            </label>
           </div>
 
           <!-- Recommended Stack Callout & Financial Breakdown -->
@@ -256,10 +306,10 @@
         <!-- Filter Tabs & Status Legend -->
         <div class="flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200/90 shadow-2xs">
-            <button type="button" data-filter="all" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">All Programs</button>
-            <button type="button" data-filter="eligible" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Eligible Matches</button>
-            <button type="button" data-filter="conditional" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Conditional</button>
-            <button type="button" data-filter="ineligible" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Out of Range</button>
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer">All Programs</button>
+            <button type="button" data-filter="eligible" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Likely Eligible</button>
+            <button type="button" data-filter="conditional" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Conditional</button>
+            <button type="button" data-filter="ineligible" aria-pressed="false" class="filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">Not Available</button>
           </div>
           <span id="visible-programs-count" class="text-xs font-semibold text-slate-500">Showing 0 programs</span>
         </div>
@@ -284,10 +334,10 @@
 
   <!-- Official Resources Slide-Over Drawer -->
   <div id="resources-drawer-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden no-print"></div>
-  <aside id="resources-drawer" class="fixed top-0 right-0 h-full w-full max-w-xl bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col no-print" aria-hidden="true">
+  <aside id="resources-drawer" role="dialog" aria-modal="true" aria-labelledby="resources-drawer-title" class="fixed top-0 right-0 h-full w-full max-w-xl bg-white shadow-2xl z-50 transform translate-x-full invisible transition-transform duration-300 flex flex-col no-print" aria-hidden="true">
     <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0">
       <div>
-        <h2 class="text-base font-extrabold text-slate-900">Official 2026 Program Portals &amp; Contacts</h2>
+        <h2 id="resources-drawer-title" class="text-base font-extrabold text-slate-900">Official Program Pages &amp; Contacts</h2>
         <p class="text-xs text-slate-500">Direct links, intake numbers &amp; housing office addresses</p>
       </div>
       <button id="close-resources-btn" type="button" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 cursor-pointer" aria-label="Close resources drawer">
@@ -314,7 +364,22 @@
   <script>
     /**
      * ============================================================================
-     * OFFICIAL 2026 RESOURCES DIRECTORY
+     * DATA PROVENANCE
+     * Every program below was checked against its official page on DATA_VERIFIED.
+     * Each program carries a sourceUrl so users can confirm details themselves.
+     * Programs change often (funding rounds, closures, new limits) — re-verify
+     * before relying on any figure.
+     * ============================================================================
+     */
+    const DATA_VERIFIED = "November 30, 2026";
+
+    const VH_GRANT_LIMITS = { small: 148000, large: 174000 };   // VH DPA / CCA grant limits, Northern Virginia
+    const VH_BOND_LIMITS = { small: 186000, large: 217000 };    // VH standard / bond limits, Northern Virginia
+    const VH_PRICE_LIMIT_NOVA = 800000;
+
+    /**
+     * ============================================================================
+     * OFFICIAL RESOURCES DIRECTORY
      * ============================================================================
      */
     const OFFICIAL_RESOURCES = [
@@ -323,114 +388,131 @@
         agency: "fairfax",
         agencyLabel: "Fairfax County HCD / FCRHA",
         programIds: ["ffx-fthb-adu", "ffx-wdu-workforce"],
-        title: "Fairfax County First-Time Homebuyers (FTHB) & WDU Portal",
-        url: "https://www.fairfaxcounty.gov/housing/homeownership",
+        title: "Fairfax County First-Time Homebuyers (FTHB) & WDU Programs",
+        url: "https://www.fairfaxcounty.gov/housing/homeownership/firsttimehomebuyers",
         phone: "703-246-5087",
         email: "FTHB@fairfaxcounty.gov",
         address: "3700 Pender Drive, Suite 300, Fairfax, VA 22030",
-        summary: "Watch the mandatory FTHB orientation video, check 2026 AMI income tables, and apply for ADU and Workforce Dwelling Unit (WDU) certificates."
+        summary: "Orientation video, income limits, and applications for the First-Time Homebuyers (ADU) and Workforce Dwelling Unit programs."
       },
       {
         id: "res-ffx-fcdpl",
         agency: "fairfax",
         agencyLabel: "Fairfax County HCD",
         programIds: ["ffx-dpa-loan"],
-        title: "Fairfax County Down Payment Loan (FCDPL — Up to $50,000)",
-        url: "https://www.fairfaxcounty.gov/housing/homeownership/downpayment",
-        phone: "703-246-5087",
-        email: "FTHB@fairfaxcounty.gov",
+        title: "Fairfax County Down Payment Loan (FCDPL)",
+        url: "https://www.fairfaxcounty.gov/housing/homeownership/downpaymentloan",
+        phone: "703-246-5000",
+        email: "FCDPL@fairfaxcounty.gov",
         address: "3700 Pender Drive, Suite 300, Fairfax, VA 22030",
-        summary: "0% interest deferred shared-equity loan up to $50,000 paired with a Virginia Housing first mortgage for open-market purchases in Fairfax County."
+        summary: "Shared-equity down payment loan for first-time buyers at or below 80% AMI, paired with a Virginia Housing first mortgage. Not usable on Fairfax ADU/WDU homes."
       },
       {
         id: "res-vh-education",
         agency: "virginia",
         agencyLabel: "Virginia Housing",
-        programIds: ["va-housing-dpa", "va-housing-cca", "va-housing-plus-second", "va-housing-sparc", "ffx-fthb-adu", "ffx-wdu-workforce", "ffx-dpa-loan"],
+        programIds: ["va-housing-dpa", "va-housing-cca", "va-housing-plus-second", "ffx-fthb-adu", "ffx-wdu-workforce", "ffx-dpa-loan"],
         title: "Free Virginia Housing Homebuyer Education Course",
         url: "https://www.virginiahousing.com/homebuyers/homebuyer-education",
         phone: "877-843-2123",
         email: null,
         address: null,
-        summary: "Mandatory certificate for Virginia Housing DPA/CCA Grants, Plus Second Mortgages, and Fairfax County FTHB/WDU programs (valid for 2 years)."
+        summary: "Required for first-time buyers using Virginia Housing loans and grants, and for most local programs."
       },
       {
         id: "res-vh-programs",
         agency: "virginia",
         agencyLabel: "Virginia Housing",
-        programIds: ["va-housing-dpa", "va-housing-cca", "va-housing-plus-second", "va-housing-sparc"],
-        title: "Virginia Housing Grants, Plus Second & SPARC / FirstHome Dream",
-        url: "https://www.virginiahousing.com/homebuyers",
+        programIds: ["va-housing-dpa", "va-housing-cca", "va-housing-plus-second", "va-firsthome-dream"],
+        title: "Virginia Housing Income & Sales Price Limits",
+        url: "https://www.virginiahousing.com/LoanLimits",
         phone: "877-843-2123",
         email: null,
         address: "601 S. Belvidere Street, Richmond, VA 23220",
-        summary: "Official 2026 Northern Virginia income & sales price limits ($800,000 cap), 2.0%–2.5% DPA Grants, 3.5%–5.0% Plus Second, and FirstHome Dream 2.00% rate cut."
+        summary: "Northern Virginia: $148,000 / $174,000 income limits with a DPA or CCA Grant; $186,000 / $217,000 standard (bond) limits; $800,000 sales price limit."
       },
       {
         id: "res-vh-lender",
         agency: "virginia",
         agencyLabel: "Virginia Housing",
-        programIds: ["va-housing-dpa", "va-housing-cca", "va-housing-plus-second", "va-housing-sparc", "ffx-dpa-loan", "ldn-peg-loan", "arl-mipap", "pwc-fthb-home", "alx-hpap"],
-        title: "Find a Virginia Housing-Approved Participating Lender",
+        programIds: ["va-housing-dpa", "va-housing-cca", "va-housing-plus-second", "ffx-dpa-loan", "ldn-dpcc", "ldn-dpcc-plus", "ldn-peg", "arl-mipap", "arl-sparc", "pwc-fthb-home", "alx-fhap", "alx-sparc"],
+        title: "Find a Virginia Housing-Approved Lender",
         url: "https://www.virginiahousing.com/homebuyers/find-a-lender",
         phone: "877-843-2123",
         email: null,
         address: null,
-        summary: "Search approved Northern Virginia loan officers authorized to originate Virginia Housing Bond loans, DPA/CCA Grants, Plus Second Mortgages, SPARC/FirstHome Dream, and local county loan packages."
+        summary: "Grants, Plus Second Mortgages, SPARC rate reductions and most county loans must go through a Virginia Housing-approved lender."
       },
       {
         id: "res-loudoun-housing",
         agency: "nova",
         agencyLabel: "Loudoun County DHCD",
-        programIds: ["ldn-adu-program", "ldn-peg-loan"],
-        title: "Loudoun County Homeownership Programs (ADU & PEG)",
-        url: "https://www.loudoun.gov/homeownership",
+        programIds: ["ldn-adu-program", "ldn-dpcc", "ldn-dpcc-plus", "ldn-peg", "ldn-sparc"],
+        title: "Loudoun County Homeownership Loan Programs (DPCC, DPCC Plus, PEG, SPARC)",
+        url: "https://www.loudoun.gov/1800",
         phone: "703-737-8323",
         email: "housing@loudoun.gov",
         address: "106 Catoctin Circle, SE, Leesburg, VA 20175",
-        summary: "Official Loudoun County Affordable Dwelling Unit (ADU) purchase program (30%–70% AMI) and Public Employee Grant (PEG) up to $10,000 for county/school employees."
+        summary: "DPCC and DPCC Plus loans up to 10% of price or $70,000 (forgiven over 15 years), the $25,000 Public Employee Grant, and SPARC status. Applications go through Neighborly."
       },
       {
         id: "res-arlington-mipap",
         agency: "nova",
-        agencyLabel: "Arlington County Housing",
-        programIds: ["arl-mipap"],
-        title: "Arlington County Moderate-Income Purchase Assistance (MIPAP)",
-        url: "https://www.arlingtonva.us/Government/Programs/Housing/Homeownership",
+        agencyLabel: "Arlington County Housing Division",
+        programIds: ["arl-mipap", "arl-sparc"],
+        title: "Arlington County MIPAP & SPARC",
+        url: "https://www.arlingtonva.us/Government/Programs/Housing/Housing-Assistance/Home-Ownership/MIPAP",
         phone: "703-228-3765",
         email: "housing@arlingtonva.us",
         address: "2100 Clarendon Blvd, Suite 700, Arlington, VA 22201",
-        summary: "Arlington County MIPAP deferred-payment, 0% interest shared-appreciation down payment & closing cost loan up to 25% of purchase price (up to $115,000)."
+        summary: "MIPAP: need-based shared-appreciation loan up to 25% of price (max $120,000 for 1–3 people, $130,000 for 4+), $650,000 price limit. SPARC: 1% rate reduction, first come, first served."
       },
       {
         id: "res-pwc-housing",
         agency: "nova",
         agencyLabel: "Prince William County OHCD",
         programIds: ["pwc-fthb-home"],
-        title: "Prince William County First-Time Homebuyer (FTHB) Program",
-        url: "https://www.pwcva.gov/department/housing-community-development",
-        phone: "703-792-7530",
-        email: "housing@pwcgov.org",
+        title: "Prince William Area First-Time Homebuyer (FTHB) Program",
+        url: "https://www.pwcva.gov/department/housing-community-development/First%20Time%20Homebuyers%20Program",
+        phone: "703-492-2303",
+        email: null,
         address: "15941 Donald Curtis Dr, Suite 112, Woodbridge, VA 22191",
-        summary: "Prince William County HOME/ADDI down payment and closing cost assistance (up to $35,000 / 10% of purchase price) for buyers at or below 80% HUD Area Median Income."
+        summary: "Down payment and closing cost loans for buyers at or below 80% AMI who live or work in Prince William County, Manassas or Manassas Park."
       },
       {
-        id: "res-alexandria-hpap",
+        id: "res-alexandria-fhap",
         agency: "nova",
         agencyLabel: "City of Alexandria Office of Housing",
-        programIds: ["alx-hpap", "alx-sparc"],
-        title: "City of Alexandria Homeownership Assistance (HPAP & SPARC)",
-        url: "https://www.alexandriava.gov/housing/homeownership",
+        programIds: ["alx-fhap", "alx-sparc"],
+        title: "City of Alexandria Homeownership Programs (FHAP & SPARC)",
+        url: "https://www.alexandriava.gov/go/1941",
         phone: "703-746-4990",
         email: "housing@alexandriava.gov",
         address: "421 King Street, Suite 215, Alexandria, VA 22314",
-        summary: "City of Alexandria HPAP no-interest deferred down payment loans (up to $50,000) and City SPARC 1.00% mortgage interest rate reduction allocations."
+        summary: "Flexible Homeownership Assistance Program shared-equity loans up to $50,000 and City SPARC 1% rate reductions."
       }
+    ];
+
+    const VH_CHECKLIST = [
+      { id: "vh-class", label: "Complete the free Virginia Housing Homebuyer Education class" },
+      { id: "vh-lender", label: "Get pre-approved by a Virginia Housing-approved lender" }
     ];
 
     /**
      * ============================================================================
-     * EXTENSIBLE MULTI-STATE / MULTI-COUNTY HOUSING REGISTRY (2026 LIMITS)
+     * HOUSING REGISTRY
+     *
+     * Program fields used by the engine:
+     *   requiresFirstTimeBuyer  – repeat buyers are out of range...
+     *   repeatBuyerNote         – ...unless this is set (then they become "conditional")
+     *   requiresLocalTie        – conditional until "Live or work locally" is checked
+     *   gate                    – an approval outside the buyer's control (lottery,
+     *                             employer, limited funds): always "conditional"
+     *   closed                  – program not taking applications: out of range
+     *   minIncomeBySize / maxIncomeBySize  (null value = limit not published)
+     *   maxIncomeSmall / maxIncomeLarge    (1–2 people / 3+ people)
+     *   maxPurchasePrice
+     *   sim                     – how the simulator may use the program
      * ============================================================================
      */
     const HOUSING_REGISTRY = {
@@ -441,110 +523,100 @@
         statewidePrograms: [
           {
             id: "va-housing-dpa",
-            scope: "Statewide (Virginia Housing • Eff. Aug 1, 2026)",
+            scope: "Statewide (Virginia Housing)",
             name: "Virginia Housing Down Payment Assistance (DPA) Grant",
-            type: "True Non-Repayable Grant (2.0% – 2.5% of Purchase Price)",
-            highlightValue: "Up to 2.5% Grant",
+            type: "Non-repayable grant: 2.5% with an FHA bond loan, 2% with a Conventional bond loan",
+            highlightValue: "2%–2.5% Grant",
+            sourceUrl: "https://www.virginiahousing.com/homebuyers/down-payment-assistance-grant",
             requiresFirstTimeBuyer: true,
-            maxPurchasePrice: 800000,
-            minIncome: 0,
-            maxIncomeSmall: 121900, // 1-2 person NoVA cap
-            maxIncomeLarge: 141900, // 3+ person NoVA cap
-            amiLabel: "VH Grant Tier",
+            repeatBuyerNote: "Repeat buyers qualify only when buying in a Virginia Housing Area of Economic Opportunity.",
+            maxPurchasePrice: VH_PRICE_LIMIT_NOVA,
+            maxIncomeSmall: VH_GRANT_LIMITS.small,
+            maxIncomeLarge: VH_GRANT_LIMITS.large,
+            amiLabel: "VH Grant Limit",
+            specialtyCondition: "Requires a Virginia Housing FHA or Conventional bond first mortgage; you contribute at least 1% of the price. Cannot be combined with the Plus Second Mortgage or CCA Grant.",
+            sim: { kind: "vh_grant" },
             benefits: [
-              "Non-repayable grant: 2.0% of purchase price (640+ FICO) or 2.5% (620–639 FICO) with zero monthly payment or lien.",
-              "Pairs with Virginia Housing FHA, Conventional, or Conventional No-MI first mortgages.",
-              "Can be stacked with SPARC or FirstHome Dream interest rate reductions."
+              "True grant: never repaid, no lien.",
+              "2.5% of the price with a Virginia Housing FHA bond loan, or 2% with a Conventional bond loan — down to about 1% down.",
+              "Can be paired with non-Virginia Housing assistance such as county loans, and with SPARC where available."
             ],
             steps: [
               "Complete the free Virginia Housing Homebuyer Education course.",
-              "Apply through a Virginia Housing Participating Lender before ratifying a contract."
+              "Apply through a Virginia Housing-approved lender."
             ],
-            checklistTasks: [
-              { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-              { id: "vh-lender", label: "Obtain pre-approval from an approved Virginia Housing Participating Lender" }
-            ]
+            checklistTasks: VH_CHECKLIST
           },
           {
             id: "va-housing-cca",
-            scope: "Statewide (Virginia Housing • Eff. Aug 1, 2026)",
+            scope: "Statewide (Virginia Housing)",
             name: "Virginia Housing Closing Cost Assistance (CCA) Grant",
-            type: "True Non-Repayable Grant (Up to 2.0% for VA / USDA Bond Loans)",
-            highlightValue: "Up to 2.0% Closing Grant",
+            type: "Non-repayable grant up to 2% for VA or USDA/RHS bond loans",
+            highlightValue: "Up to 2% Grant",
+            sourceUrl: "https://www.virginiahousing.com/homebuyers/closing-cost-assistance-grant",
             requiresFirstTimeBuyer: true,
+            repeatBuyerNote: "Repeat buyers qualify only when buying in a Virginia Housing Area of Economic Opportunity.",
             unlocksWithVeteran: true,
-            specialtyCondition: "Requires Eligible Veteran/Military (VA Bond Loan) or Rural-Eligible Property (USDA/RHS Bond Loan)",
-            maxPurchasePrice: 800000,
-            minIncome: 0,
-            maxIncomeSmall: 121900,
-            maxIncomeLarge: 141900,
-            amiLabel: "VH VA/USDA Tier",
+            gate: "Only available with a Virginia Housing VA bond loan (eligible veterans/service members) or a USDA/RHS bond loan (rural-eligible properties).",
+            maxPurchasePrice: VH_PRICE_LIMIT_NOVA,
+            maxIncomeSmall: VH_GRANT_LIMITS.small,
+            maxIncomeLarge: VH_GRANT_LIMITS.large,
+            amiLabel: "VH Grant Limit",
+            sim: { kind: "vh_cca" },
             benefits: [
-              "Provides up to 2.0% of purchase price as a true non-repayable grant specifically for closing costs and prepaids.",
-              "Pairs with zero-down VA Bond loans for eligible Veterans and active-duty service members.",
-              "Eliminates almost all out-of-pocket cash needed at settlement."
+              "Up to 2% of the price toward closing costs; never repaid.",
+              "Pairs with zero-down VA bond loans for eligible veterans and service members."
             ],
             steps: [
-              "Verify VA Certificate of Eligibility (COE) or USDA property eligibility.",
-              "Complete Virginia Housing homebuyer education and apply via a participating lender."
+              "Get your VA Certificate of Eligibility (or confirm USDA property eligibility).",
+              "Complete homebuyer education and apply through a Virginia Housing-approved lender."
             ],
-            checklistTasks: [
-              { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-              { id: "vh-lender", label: "Obtain pre-approval from an approved Virginia Housing Participating Lender" }
-            ]
+            checklistTasks: VH_CHECKLIST
           },
           {
             id: "va-housing-plus-second",
-            scope: "Statewide (Virginia Housing • Eff. Aug 1, 2026)",
+            scope: "Statewide (Virginia Housing)",
             name: "Virginia Housing Plus Second Mortgage",
-            type: "30-Year Fixed Second Mortgage (3.5% – 5.0% of Price)",
-            highlightValue: "Up to 5.0% Aid",
-            requiresFirstTimeBuyer: true,
-            maxPurchasePrice: 800000,
-            minIncome: 0,
-            maxIncomeSmall: 152500, // 1-2 person NoVA Bond cap
-            maxIncomeLarge: 177500, // 3+ person NoVA Bond cap
-            amiLabel: "VH Bond Tier",
+            type: "30-year fixed second mortgage that covers the down payment (3%–5% of price)",
+            highlightValue: "Up to 5% Loan",
+            sourceUrl: "https://www.virginiahousing.com/homebuyers/plus-second-mortgage",
+            requiresFirstTimeBuyer: false,
+            maxPurchasePrice: VH_PRICE_LIMIT_NOVA,
+            maxIncomeSmall: VH_BOND_LIMITS.small,
+            maxIncomeLarge: VH_BOND_LIMITS.large,
+            amiLabel: "VH Standard Limit",
+            specialtyCondition: "This is a loan with a monthly payment, not a grant. Cannot be combined with the DPA or CCA Grant. Repeat buyers must use a non-bond first mortgage.",
+            sim: { kind: "vh_plus" },
             benefits: [
-              "Covers 100% of your 3.5% minimum down payment (620+ FICO) and up to 1.5% toward closing costs (680+ FICO).",
-              "Higher income ceiling ($152,500 / $177,500) than the DPA Grant.",
-              "Matches the exact interest rate and 30-year term of your Virginia Housing first mortgage."
+              "FHA: 3.5% (620+ credit) or 5% (680+, adds 1.5% toward closing). Conventional: 3% (640+).",
+              "Higher income limits than the grants ($186,000 / $217,000 in Northern Virginia).",
+              "Open to first-time and repeat buyers."
             ],
             steps: [
               "Complete Virginia Housing Homebuyer Education.",
-              "Request a Plus Second pre-approval from a Virginia Housing Participating Lender."
+              "Ask a Virginia Housing-approved lender to compare the Plus Second against the DPA Grant for your situation."
             ],
-            checklistTasks: [
-              { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-              { id: "vh-lender", label: "Obtain pre-approval from an approved Virginia Housing Participating Lender" }
-            ]
+            checklistTasks: VH_CHECKLIST
           },
           {
-            id: "va-housing-sparc",
-            scope: "Statewide / Local Sponsor (2026 Guidelines)",
-            name: "Virginia Housing SPARC & FirstHome Dream Rate Reductions",
-            type: "Mortgage Interest Rate Cut (1.00% SPARC / 2.00% FirstHome Dream)",
-            highlightValue: "1.00%–2.00% Rate Cut",
+            id: "va-firsthome-dream",
+            scope: "Statewide (Virginia Housing)",
+            name: "Virginia Housing FirstHome Dream (First-Generation Rate Reduction)",
+            type: "2.00% interest rate reduction for first-generation buyers",
+            highlightValue: "Closed",
+            sourceUrl: "https://www.virginiahousing.com/partners/lenders/guidelines",
             requiresFirstTimeBuyer: true,
-            unlocksWithFirstGen: true,
-            specialtyCondition: "SPARC requires local sponsor allocation (1.00% rate cut); FirstHome Dream (expanded statewide in 2026) requires First-Generation Homebuyer status (2.00% rate cut). Cannot combine SPARC & FirstHome Dream together.",
-            maxPurchasePrice: 800000,
-            minIncome: 0,
-            maxIncomeSmall: 152500,
-            maxIncomeLarge: 177500,
-            amiLabel: "VH Bond Tier",
+            closed: "Virginia Housing closed FirstHome Dream to new reservations on June 30, 2026. Check back for a new funding round.",
+            maxIncomeSmall: VH_BOND_LIMITS.small,
+            maxIncomeLarge: VH_BOND_LIMITS.large,
+            amiLabel: "VH Standard Limit",
+            sim: { kind: "none" },
             benefits: [
-              "Lowers your 30-year fixed mortgage interest rate by 1.00% (SPARC) or 2.00% (FirstHome Dream).",
-              "Saves $200–$480+ per month in interest and boosts maximum purchasing power.",
-              "Stacks directly with Virginia Housing DPA Grants or Plus Second Mortgages."
+              "When open: a rate two percentage points below Virginia Housing's posted rate for buyers who have never owned and whose parents have not owned in the last 3 years.",
+              "Cannot be combined with SPARC."
             ],
-            steps: [
-              "Ask your Virginia Housing lender to reserve SPARC or verify First-Generation status for FirstHome Dream.",
-              "Lock rate after contract ratification."
-            ],
-            checklistTasks: [
-              { id: "vh-lender", label: "Obtain pre-approval from an approved Virginia Housing Participating Lender" }
-            ]
+            steps: ["Watch Virginia Housing announcements for reopening."],
+            checklistTasks: []
           }
         ],
         counties: {
@@ -552,93 +624,94 @@
             id: "fairfax",
             name: "Fairfax County",
             active: true,
-            metroArea: "Washington-Arlington-Alexandria HUD Metro",
-            agencyNote: "Official 2026 Fairfax County HCD/FCRHA & Virginia Housing (eff. Aug 1, 2026) tables applied.",
             baseAmi2026: 166100,
             householdMultipliers: { 1: 0.70, 2: 0.80, 3: 0.90, 4: 1.00, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32 },
-            lowTierLabel: "70% FTHB",
-            highTierLabel: "120% WDU",
+            usesPreferencePoints: true,
+            agencyNote: "Fairfax County HCD/FCRHA limits and Virginia Housing Northern Virginia limits applied.",
             localPrograms: [
               {
                 id: "ffx-fthb-adu",
-                scope: "Fairfax County Local (HCD / FCRHA)",
-                name: "Fairfax County First-Time Homebuyers (FTHB) Program (ADU/WDU)",
-                type: "Below-Market Priced Homes ($95,000 / Low $100ks – ~$300,000)",
-                highlightValue: "$95k–$300k Homes",
+                scope: "Fairfax County (HCD / FCRHA)",
+                name: "Fairfax County First-Time Homebuyers (FTHB) Program",
+                type: "Below-market homes priced from about $95,000 to the low $200,000s",
+                highlightValue: "~$95k–low $200ks",
+                sourceUrl: "https://www.fairfaxcounty.gov/housing/homeownership/firsttimehomebuyers",
                 requiresFirstTimeBuyer: true,
                 isBelowMarketUnit: true,
-                specialtyCondition: "30-year occupancy/resale covenant applies. Preference points (up to 9): live/work in Fairfax (5 pts), child <18 or dependent with disability (1 pt), annual participation (up to 3 pts).",
+                gate: "Homes are offered by drawing using preference points (live/work in Fairfax 5, child under 18 or dependent with disability 1, yearly participation up to 3).",
+                specialtyCondition: "2% down plus closing costs and at least one month of savings; 30-year resale and occupancy controls.",
                 minIncome: 25000,
-                maxIncomeBySize: { 1: 81400, 2: 93000, 3: 104650, 4: 116250, 5: 125550, 6: 134850, 7: 144150, 8: 153450 },
-                amiLabel: "70% AMI (FTHB)",
+                maxIncomeBySize: { 1: 81400, 2: 93000, 3: 104600, 4: 116250, 5: 125550, 6: 134850, 7: 144150, 8: 153450 },
+                amiLabel: "70% AMI",
+                sim: { kind: "bmr_unit" },
                 benefits: [
-                  "Access below-market condos and townhomes across Fairfax County priced from ~$95k to ~$300k.",
-                  "Only 2% minimum down payment required (can use Virginia Housing DPA Grant).",
-                  "Priority selection awarded via Fairfax County's 9-point residency/employment system."
+                  "Condos and townhomes priced well below market.",
+                  "2% minimum down payment; can be combined with the Virginia Housing DPA Grant.",
+                  "Up to $10,000 in CDBG down payment assistance may be available, depending on funding."
                 ],
                 steps: [
-                  "Watch the mandatory Fairfax County FTHB Recorded Orientation Video & submit survey.",
+                  "Watch the mandatory FTHB orientation video and submit the survey.",
                   "Complete the free Virginia Housing Homebuyer Education class.",
-                  "Obtain lender pre-approval and submit your Fairfax County FTHB application."
+                  "Get lender pre-approval and submit your FTHB application."
                 ],
                 checklistTasks: [
-                  { id: "ffx-orientation", label: "Watch the mandatory Fairfax County FTHB Recorded Orientation Video & complete survey" },
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "ffx-fthb-app", label: "Submit Fairfax County FTHB Certificate application with lender pre-approval" }
+                  { id: "ffx-orientation", label: "Watch the Fairfax County FTHB orientation video and complete the survey" },
+                  { id: "vh-class", label: "Complete the free Virginia Housing Homebuyer Education class" },
+                  { id: "ffx-fthb-app", label: "Submit the Fairfax County FTHB application with lender pre-approval" }
                 ]
               },
               {
                 id: "ffx-dpa-loan",
-                scope: "Fairfax County Local (HCD • Launched April 2026)",
+                scope: "Fairfax County (HCD • launched April 2026)",
                 name: "Fairfax County Down Payment Loan (FCDPL)",
-                type: "0% Interest Deferred Shared-Equity Loan (Up to $50,000)",
-                highlightValue: "Up to $50,000 (0% APR)",
+                type: "Deferred shared-equity second loan — no monthly payments",
+                highlightValue: "Shared-Equity Loan",
+                sourceUrl: "https://www.fairfaxcounty.gov/housing/homeownership/downpaymentloan",
                 requiresFirstTimeBuyer: true,
-                maxAssistanceDollar: 50000,
-                specialtyCondition: "Must pair with a Virginia Housing first mortgage through a pre-qualified Virginia Housing lender; apply BEFORE going under contract. Cannot be used on Fairfax County ADU or WDU properties.",
+                specialtyCondition: "Must use a Virginia Housing first mortgage from a pre-qualified lender; home must remain your primary residence; not usable on Fairfax ADU/WDU homes. At payoff the County receives the principal plus a share of net equity.",
                 minIncome: 0,
                 maxIncomeBySize: { 1: 91750, 2: 104900, 3: 118000, 4: 131100, 5: 141600, 6: 152100, 7: 162550, 8: 173050 },
-                amiLabel: "80% AMI (FCDPL)",
+                amiLabel: "80% AMI",
+                sim: { kind: "local_loan", maxDollar: 50000, maxDollarIsAssumed: true, label: "Fairfax Down Payment Loan" },
                 benefits: [
-                  "Up to $50,000 at 0% interest with zero monthly payments toward down payment and closing costs on open-market Fairfax homes.",
-                  "Repaid only when you sell, refinance, or transfer the home (with proportional equity share).",
-                  "Stacks with Virginia Housing DPA Grant and SPARC / FirstHome Dream rate cuts."
+                  "No monthly payments; repay when you sell, refinance, or pay off early.",
+                  "County share is a percentage of net equity set from the original price (the County's example: a $50,000 loan = 12.5%).",
+                  "No maximum is published; the County's example uses $50,000."
                 ],
                 steps: [
-                  "Complete Virginia Housing homebuyer education and get pre-qualified with a participating lender.",
-                  "Submit your FCDPL reservation application BEFORE ratifying a purchase contract."
+                  "Complete homebuyer education and get pre-qualified with a Virginia Housing lender.",
+                  "Contact FCDPL@fairfaxcounty.gov to confirm funding and apply."
                 ],
                 checklistTasks: [
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "ffx-fcdpl-apply", label: "Apply for Fairfax County $50k Down Payment Loan (FCDPL) before going under contract" }
+                  { id: "vh-class", label: "Complete the free Virginia Housing Homebuyer Education class" },
+                  { id: "ffx-fcdpl-apply", label: "Contact Fairfax County about the Down Payment Loan and apply with your lender" }
                 ]
               },
               {
                 id: "ffx-wdu-workforce",
-                scope: "Fairfax County Local (HCD / FCRHA)",
-                name: "Fairfax County Workforce Dwelling Unit (WDU) Homebuyer Program",
-                type: "Below-Market Workforce Homes ($200,000 – High $400,000s)",
+                scope: "Fairfax County (HCD / FCRHA)",
+                name: "Fairfax County Workforce Dwelling Unit (WDU) Program",
+                type: "Below-market workforce homes for moderate incomes",
                 highlightValue: "70%–120% AMI Homes",
+                sourceUrl: "https://www.fairfaxcounty.gov/housing/homeownership/firsttimehomebuyers",
                 requiresFirstTimeBuyer: false,
-                noOwnershipAtClosingOnly: true,
                 isBelowMarketUnit: true,
-                specialtyCondition: "Tiered across 70%, 80%, 100%, and 120% AMI brackets; must not own any other residential real estate at closing; 30-year occupancy/resale covenant applies.",
+                gate: "You must find an available WDU and obtain a Certificate of Qualification; you may not own other residential property at closing.",
                 minIncomeBySize: { 1: 58150, 2: 66450, 3: 74750, 4: 83050, 5: 89700, 6: 96350, 7: 103000, 8: 109600 },
                 maxIncomeBySize: { 1: 139500, 2: 159450, 3: 179400, 4: 199300, 5: 215250, 6: 231200, 7: 247150, 8: 263100 },
-                amiLabel: "70%–120% AMI (WDU)",
+                amiLabel: "70%–120% AMI",
+                sim: { kind: "bmr_unit" },
                 benefits: [
-                  "Open to moderate- and middle-income buyers earning up to 120% AMI (even repeat buyers who sell prior to closing).",
-                  "Purchase newly constructed or resale Workforce Dwelling Units in Tysons, Reston, Merrifield, and Herndon.",
-                  "Significant discount off comparable market-rate townhomes and condos."
+                  "Price-controlled homes for households up to 120% AMI.",
+                  "Repeat buyers may qualify if they sell before closing."
                 ],
                 steps: [
-                  "Watch the Fairfax County FTHB/WDU Orientation Video and complete Virginia Housing education.",
-                  "Apply for a Fairfax County WDU Certificate of Qualification."
+                  "Watch the FTHB/WDU orientation video and complete Virginia Housing education.",
+                  "Apply for a WDU Certificate of Qualification."
                 ],
                 checklistTasks: [
-                  { id: "ffx-orientation", label: "Watch the mandatory Fairfax County FTHB Recorded Orientation Video & complete survey" },
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "wdu-cert", label: "Apply for Fairfax County Workforce Dwelling Unit (WDU) Certificate of Qualification" }
+                  { id: "ffx-orientation", label: "Watch the Fairfax County FTHB orientation video and complete the survey" },
+                  { id: "wdu-cert", label: "Apply for a Fairfax County WDU Certificate of Qualification" }
                 ]
               }
             ]
@@ -647,66 +720,131 @@
             id: "loudoun",
             name: "Loudoun County",
             active: true,
-            metroArea: "Washington-Arlington-Alexandria HUD Metro",
-            agencyNote: "Official 2026 Loudoun County DHCD (30%–70% ADU & PEG) & Virginia Housing limits applied.",
             baseAmi2026: 166100,
             householdMultipliers: { 1: 0.70, 2: 0.80, 3: 0.90, 4: 1.00, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32 },
-            lowTierLabel: "70% ADU Cap",
-            highTierLabel: "100% PEG Cap",
+            agencyNote: "Loudoun County DHCD homeownership loan limits (same for all household sizes) and Virginia Housing limits applied.",
             localPrograms: [
               {
-                id: "ldn-adu-program",
-                scope: "Loudoun County Local (DHCD)",
-                name: "Loudoun County Affordable Dwelling Unit (ADU) Purchase Program",
-                type: "Below-Market Condos & Townhomes (30% – 70% AMI)",
-                highlightValue: "Below-Market ADUs",
+                id: "ldn-dpcc",
+                scope: "Loudoun County (DHCD)",
+                name: "Loudoun Down Payment / Closing Cost Assistance (DPCC)",
+                type: "0% loan, forgiven over 15 years (up to 10% of price or $70,000)",
+                highlightValue: "Up to $70,000",
+                sourceUrl: "https://www.loudoun.gov/dpcc",
                 requiresFirstTimeBuyer: true,
-                isBelowMarketUnit: true,
-                specialtyCondition: "Requires 1-year Loudoun County residency or employment; minimum 620 credit score; 15-year covenants apply.",
-                minIncomeBySize: { 1: 34900, 2: 39900, 3: 44850, 4: 49850, 5: 53850, 6: 57850, 7: 61800, 8: 65800 },
-                maxIncomeBySize: { 1: 81400, 2: 93000, 3: 104600, 4: 116250, 5: 125550, 6: 134850, 7: 144150, 8: 153450 },
-                amiLabel: "70% AMI (ADU)",
+                requiresLocalTie: true,
+                localTieText: "Must have lived and/or worked in Loudoun County for at least six months.",
+                specialtyCondition: "Must use a Virginia Housing bond first mortgage. Funding is first come, first served.",
+                minIncomeBySize: { 1: 49850, 2: 49850, 3: 49850, 4: 49850, 5: 49850, 6: 49850, 7: 49850, 8: 49850 },
+                maxIncomeBySize: { 1: 116299, 2: 116299, 3: 116299, 4: 116299, 5: 116299, 6: 116299, 7: 116299, 8: 116299 },
+                amiLabel: "30%–70% AMI",
+                sim: { kind: "local_loan", maxDollar: 70000, maxPercent: 0.10, label: "Loudoun DPCC" },
                 benefits: [
-                  "Purchase newly built or resale below-market condos and townhomes in Ashburn, Leesburg, and Sterling.",
-                  "Prices capped well below open-market Loudoun valuations.",
-                  "Can be paired with Virginia Housing DPA Grant or SPARC/FirstHome Dream."
+                  "Borrow up to 10% of the price or $70,000, whichever is less.",
+                  "No interest; forgiven over 15 years.",
+                  "Works for ADUs or market-rate homes in Loudoun."
                 ],
                 steps: [
-                  "Complete the free Virginia Housing Homebuyer Education course.",
-                  "Verify 1+ year of Loudoun County residency or employment.",
-                  "Submit your Loudoun ADU eligibility intake packet with lender pre-approval."
+                  "Complete HUD-approved counseling and a Virginia Housing homebuyer class.",
+                  "Apply through Loudoun's Neighborly portal."
                 ],
                 checklistTasks: [
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "ldn-adu-intake", label: "Submit Loudoun County ADU Purchase Program intake packet & residency/work proof" }
+                  { id: "vh-class", label: "Complete the free Virginia Housing Homebuyer Education class" },
+                  { id: "ldn-dpcc-apply", label: "Apply for Loudoun DPCC / DPCC Plus through Neighborly" }
                 ]
               },
               {
-                id: "ldn-peg-loan",
-                scope: "Loudoun County Local (DHCD)",
-                name: "Loudoun Public Employee Grant (PEG) Homeownership Loan",
-                type: "Forgivable 5-Year Down Payment & Closing Loan ($10,000)",
-                highlightValue: "$10,000 Forgivable",
-                requiresFirstTimeBuyer: false,
-                maxAssistanceDollar: 10000,
-                specialtyCondition: "Requires full-time or part-time employment with Loudoun County Government, LCPS (Public Schools), or Courts.",
-                minIncome: 0,
-                maxIncomeBySize: { 1: 116250, 2: 132900, 3: 149500, 4: 166100, 5: 179400, 6: 192700, 7: 205950, 8: 219250 },
-                amiLabel: "100% AMI (PEG)",
+                id: "ldn-dpcc-plus",
+                scope: "Loudoun County (DHCD)",
+                name: "Loudoun DPCC Plus",
+                type: "0% loan, forgiven over 15 years (up to 10% of price or $70,000)",
+                highlightValue: "Up to $70,000",
+                sourceUrl: "https://www.loudoun.gov/1800",
+                requiresFirstTimeBuyer: true,
+                requiresLocalTie: true,
+                localTieText: "Must have lived and/or worked in Loudoun County for at least six months.",
+                specialtyCondition: "Must use a Virginia Housing bond first mortgage. Funding is first come, first served.",
+                minIncomeBySize: { 1: 116300, 2: 116300, 3: 116300, 4: 116300, 5: 116300, 6: 116300, 7: 116300, 8: 116300 },
+                maxIncomeBySize: { 1: 166100, 2: 166100, 3: 166100, 4: 166100, 5: 166100, 6: 166100, 7: 166100, 8: 166100 },
+                amiLabel: "70%–100% AMI",
+                sim: { kind: "local_loan", maxDollar: 70000, maxPercent: 0.10, label: "Loudoun DPCC Plus" },
                 benefits: [
-                  "$10,000 toward down payment and closing costs on a primary residence in Loudoun County.",
-                  "0% interest and completely forgiven at 20% per year over 5 years of continuous county employment and occupancy.",
-                  "Available to both first-time and repeat public-sector buyers."
+                  "Same terms as DPCC for moderate incomes (70%–100% AMI).",
+                  "Usable for ADUs, Affordable Market Purchase Program homes, or market-rate homes."
                 ],
                 steps: [
-                  "Verify active employment with Loudoun County Government, LCPS, or Courts.",
-                  "Complete Virginia Housing homebuyer education class.",
-                  "Apply through Loudoun DHCD prior to loan closing."
+                  "Complete HUD-approved counseling and a Virginia Housing homebuyer class.",
+                  "Apply through Loudoun's Neighborly portal."
                 ],
                 checklistTasks: [
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "ldn-peg-apply", label: "Submit Loudoun Public Employee Grant (PEG) employment verification & loan packet" }
+                  { id: "vh-class", label: "Complete the free Virginia Housing Homebuyer Education class" },
+                  { id: "ldn-dpcc-apply", label: "Apply for Loudoun DPCC / DPCC Plus through Neighborly" }
                 ]
+              },
+              {
+                id: "ldn-peg",
+                scope: "Loudoun County (DHCD)",
+                name: "Loudoun Public Employee Homeownership Grant (PEG)",
+                type: "$25,000 secured loan, forgiven over 5 years",
+                highlightValue: "$25,000",
+                sourceUrl: "https://www.loudoun.gov/1800",
+                requiresFirstTimeBuyer: true,
+                gate: "Only for employees (20+ hours/week) of Loudoun County Government, the Courts and Constitutional Officers, or Loudoun County Public Schools.",
+                minIncomeBySize: { 1: 49850, 2: 49850, 3: 49850, 4: 49850, 5: 49850, 6: 49850, 7: 49850, 8: 49850 },
+                maxIncomeBySize: { 1: 116300, 2: 116300, 3: 116300, 4: 116300, 5: 116300, 6: 116300, 7: 116300, 8: 116300 },
+                amiLabel: "30%–70% AMI",
+                sim: { kind: "local_loan", maxDollar: 25000, label: "Loudoun PEG" },
+                benefits: ["$25,000 toward buying a home in Loudoun, forgiven over five years."],
+                steps: ["Confirm your employer is eligible, then apply through Loudoun DHCD."],
+                checklistTasks: [
+                  { id: "ldn-peg-apply", label: "Confirm Loudoun public-employee eligibility and apply for PEG" }
+                ]
+              },
+              {
+                id: "ldn-adu-program",
+                scope: "Loudoun County (DHCD)",
+                name: "Loudoun Affordable Dwelling Unit (ADU) Purchase Program",
+                type: "Below-market condos and townhomes",
+                highlightValue: "Below-Market Homes",
+                sourceUrl: "https://www.loudoun.gov/1800",
+                requiresFirstTimeBuyer: true,
+                isBelowMarketUnit: true,
+                requiresLocalTie: true,
+                localTieText: "Requires living and/or working in Loudoun County.",
+                gate: "Units are limited and assigned through the County's ADU process.",
+                minIncomeBySize: { 1: 34900, 2: 39900, 3: 44850, 4: 49850, 5: 53850, 6: 57850, 7: 61800, 8: 65800 },
+                maxIncomeBySize: { 1: 81400, 2: 93000, 3: 104600, 4: 116250, 5: 125550, 6: 134850, 7: 144150, 8: 153450 },
+                amiLabel: "30%–70% AMI",
+                sim: { kind: "bmr_unit" },
+                benefits: [
+                  "Price-controlled homes well below market.",
+                  "Can be combined with Loudoun DPCC and the Virginia Housing DPA Grant."
+                ],
+                steps: [
+                  "Complete homebuyer education.",
+                  "Submit the Loudoun ADU eligibility packet with lender pre-approval."
+                ],
+                checklistTasks: [
+                  { id: "ldn-adu-intake", label: "Submit the Loudoun ADU eligibility packet" }
+                ]
+              },
+              {
+                id: "ldn-sparc",
+                scope: "Loudoun County (DHCD)",
+                name: "Loudoun SPARC Low-Interest Mortgage",
+                type: "1% interest rate reduction on Virginia Housing loans",
+                highlightValue: "Not Funded",
+                sourceUrl: "https://www.loudoun.gov/sparc",
+                requiresFirstTimeBuyer: true,
+                closed: "Loudoun reports that SPARC funding for Fiscal Year 2026 is not available.",
+                maxIncomeSmall: 186000,
+                maxIncomeLarge: 217000,
+                maxPurchasePrice: 750000,
+                amiLabel: "SPARC Limit",
+                sim: { kind: "none" },
+                benefits: ["When funded: 1% below Virginia Housing's rate for first-time buyers who live/work in Loudoun (homes up to $750,000)."],
+                steps: ["Check Loudoun's SPARC page for a new allocation."],
+                checklistTasks: []
               }
             ]
           },
@@ -714,39 +852,60 @@
             id: "arlington",
             name: "Arlington County",
             active: true,
-            metroArea: "Washington-Arlington-Alexandria HUD Metro",
-            agencyNote: "Official 2026 Arlington County Housing Division (MIPAP 80% AMI) & Virginia Housing limits applied.",
             baseAmi2026: 166100,
             householdMultipliers: { 1: 0.70, 2: 0.80, 3: 0.90, 4: 1.00, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32 },
-            lowTierLabel: "80% MIPAP Cap",
-            highTierLabel: "120% Bond Tier",
+            agencyNote: "Arlington County 2026 MIPAP and SPARC limits and Virginia Housing limits applied.",
             localPrograms: [
               {
                 id: "arl-mipap",
-                scope: "Arlington County Local (CPHD Housing Division)",
+                scope: "Arlington County (CPHD Housing Division)",
                 name: "Arlington Moderate-Income Purchase Assistance Program (MIPAP)",
-                type: "0% Deferred Shared-Appreciation Loan (Up to 25% of Price)",
-                highlightValue: "Up to 25% Assistance",
+                type: "Deferred 0% shared-appreciation loan, up to 25% of price (need-based)",
+                highlightValue: "Up to $120k–$130k",
+                sourceUrl: "https://www.arlingtonva.us/Government/Programs/Housing/Housing-Assistance/Home-Ownership/MIPAP",
                 requiresFirstTimeBuyer: true,
-                maxAssistancePercent: 0.25,
-                maxAssistanceDollar: 115000,
-                specialtyCondition: "Buyer must contribute at least 1%–3% of own funds; deferred 0% interest loan repaid with proportional share of appreciation at sale/refinance.",
+                maxPurchasePrice: 650000,
+                specialtyCondition: "Need-based: the full 25% is not guaranteed. You contribute at least 1%; debt-to-income up to 45%, housing ratio up to 38%. Repay the loan plus a share of appreciation (up to 25%) at sale or refinance.",
                 minIncome: 0,
-                maxIncomeBySize: { 1: 91750, 2: 104900, 3: 118000, 4: 131100, 5: 141600, 6: 152100, 7: 162550, 8: 173050 },
-                amiLabel: "80% AMI (MIPAP)",
+                maxIncomeBySize: { 1: 93040, 2: 106320, 3: 119600, 4: 132880, 5: 144520, 6: 154160, 7: null, 8: null },
+                amiLabel: "MIPAP 2026 Limit",
+                sim: { kind: "local_loan", maxPercent: 0.25, maxDollarBySize: (size) => (size >= 4 ? 130000 : 120000), label: "Arlington MIPAP" },
                 benefits: [
-                  "Provides up to 25% of the purchase price toward down payment and closing costs on a home in Arlington County.",
-                  "Zero monthly payments and 0% interest while you occupy the home as your primary residence.",
-                  "Dramatically reduces the first mortgage principal needed to buy in Arlington."
+                  "Up to 25% of the price, capped at $120,000 (1–3 people) or $130,000 (4+ people).",
+                  "No monthly payments and 0% interest while you live in the home.",
+                  "Homes up to $650,000."
                 ],
                 steps: [
-                  "Complete Virginia Housing homebuyer education + Arlington pre-purchase counseling.",
-                  "Get pre-approved by a MIPAP participating lender.",
-                  "Submit MIPAP reservation package with your ratified Arlington purchase contract."
+                  "Get approved by a mortgage lender first.",
+                  "Submit the MIPAP pre-approval application (review can take up to 60 days)."
                 ],
                 checklistTasks: [
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "arl-mipap-apply", label: "Complete Arlington MIPAP counseling & lender reservation package" }
+                  { id: "vh-class", label: "Complete the free Virginia Housing Homebuyer Education class" },
+                  { id: "arl-mipap-apply", label: "Submit the Arlington MIPAP pre-approval application" }
+                ]
+              },
+              {
+                id: "arl-sparc",
+                scope: "Arlington County (CPHD Housing Division)",
+                name: "Arlington SPARC Low-Interest Mortgage",
+                type: "1% below Virginia Housing's first-time homebuyer rate",
+                highlightValue: "-1.00% Rate",
+                sourceUrl: "https://www.arlingtonva.us/Government/Programs/Housing/Housing-Assistance/Home-Ownership/Low-Interest-Mortgage-Program",
+                requiresFirstTimeBuyer: true,
+                gate: "Funds are limited and reserved first come, first served by your lender.",
+                specialtyCondition: "Lower income limits apply if you also use a Virginia Housing grant ($129,000 for 1–2 people / $151,000 for 3+).",
+                maxIncomeSmall: 162000,
+                maxIncomeLarge: 189000,
+                maxPurchasePrice: 665000,
+                amiLabel: "SPARC Limit",
+                sim: { kind: "rate_cut", cut: 1.0, label: "Arlington SPARC" },
+                benefits: ["1% interest rate reduction on Virginia Housing mortgages for homes in Arlington up to $665,000."],
+                steps: [
+                  "Complete homebuyer education and financial counseling.",
+                  "Ask your Virginia Housing lender to request SPARC."
+                ],
+                checklistTasks: [
+                  { id: "sparc-req", label: "Ask your lender to reserve SPARC funds" }
                 ]
               }
             ]
@@ -755,38 +914,35 @@
             id: "prince_william",
             name: "Prince William County",
             active: true,
-            metroArea: "Washington-Arlington-Alexandria HUD Metro",
-            agencyNote: "Official 2026 Prince William County OHCD (80% AMI FTHB) & Virginia Housing limits applied.",
             baseAmi2026: 166100,
             householdMultipliers: { 1: 0.70, 2: 0.80, 3: 0.90, 4: 1.00, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32 },
-            lowTierLabel: "80% PWC Cap",
-            highTierLabel: "120% Bond Tier",
+            agencyNote: "Prince William Area (County, Manassas, Manassas Park) 80% AMI limits and Virginia Housing limits applied.",
             localPrograms: [
               {
                 id: "pwc-fthb-home",
-                scope: "Prince William County Local (OHCD)",
-                name: "Prince William County First-Time Homebuyer (FTHB) Assistance",
-                type: "0% Deferred Down Payment & Closing Loan (Up to $35,000 / 10%)",
-                highlightValue: "Up to $35,000 (0% APR)",
+                scope: "Prince William Area (OHCD)",
+                name: "Prince William Area First-Time Homebuyer (FTHB) Program",
+                type: "Deferred second-trust loan for down payment and closing costs",
+                highlightValue: "20%–30% of Price",
+                sourceUrl: "https://www.pwcva.gov/department/housing-community-development/First%20Time%20Homebuyers%20Program",
                 requiresFirstTimeBuyer: true,
-                maxAssistanceDollar: 35000,
-                specialtyCondition: "Covers Prince William County, City of Manassas, and Manassas Park; 5-to-15 year affordability period applies.",
+                requiresLocalTie: true,
+                localTieText: "Must currently live or work in Prince William County, Manassas or Manassas Park, and buy there.",
+                specialtyCondition: "Assistance is set by OHCD and your lender based on income; secured by a 30-year second deed of trust. A maximum sales price applies — confirm the current figure with OHCD.",
                 minIncome: 0,
                 maxIncomeBySize: { 1: 91750, 2: 104900, 3: 118000, 4: 131100, 5: 141600, 6: 152100, 7: 162550, 8: 173050 },
-                amiLabel: "80% AMI (PWC)",
+                amiLabel: "80% AMI",
+                sim: { kind: "local_loan", percentByAmi: true, label: "Prince William FTHB" },
                 benefits: [
-                  "Up to $35,000 (or up to 10% of purchase price) in 0% interest deferred down payment and closing cost assistance.",
-                  "Zero monthly payments; forgiven after the required primary residency period.",
-                  "Can be layered with Virginia Housing first mortgages and SPARC/FirstHome Dream."
+                  "About 20% of the price for households at 60%–80% AMI, or 30% at or below 60% AMI.",
+                  "No monthly payments on the assistance."
                 ],
                 steps: [
-                  "Complete an 8-hour HUD-approved / Virginia Housing homebuyer education course.",
-                  "Obtain pre-approval from a participating Prince William County lender.",
-                  "Submit your FTHB application packet to PWC OHCD prior to closing."
+                  "Complete the Virginia Cooperative Extension homebuyer seminar.",
+                  "Get pre-approved by a participating lender and submit the FTHB application packet."
                 ],
                 checklistTasks: [
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "pwc-fthb-apply", label: "Submit Prince William County OHCD FTHB application & pre-approval" }
+                  { id: "pwc-fthb-apply", label: "Submit the Prince William FTHB application packet with lender pre-approval" }
                 ]
               }
             ]
@@ -795,87 +951,68 @@
             id: "alexandria",
             name: "City of Alexandria",
             active: true,
-            metroArea: "Washington-Arlington-Alexandria HUD Metro",
-            agencyNote: "Official 2026 City of Alexandria Office of Housing (HPAP & SPARC) & Virginia Housing limits applied.",
             baseAmi2026: 166100,
             householdMultipliers: { 1: 0.70, 2: 0.80, 3: 0.90, 4: 1.00, 5: 1.08, 6: 1.16, 7: 1.24, 8: 1.32 },
-            lowTierLabel: "80% HPAP Cap",
-            highTierLabel: "110% SPARC Cap",
+            agencyNote: "City of Alexandria Office of Housing limits and Virginia Housing limits applied.",
             localPrograms: [
               {
-                id: "alx-hpap",
-                scope: "City of Alexandria Local (Office of Housing)",
-                name: "Alexandria Homeownership Assistance Program (HPAP)",
-                type: "0% Deferred Shared-Equity Loan (Up to $50,000)",
-                highlightValue: "Up to $50,000 (0% APR)",
+                id: "alx-fhap",
+                scope: "City of Alexandria (Office of Housing)",
+                name: "Alexandria Flexible Homeownership Assistance Program (FHAP)",
+                type: "Deferred 0% shared-equity second loan (need-based, up to $50,000)",
+                highlightValue: "Up to $50,000",
+                sourceUrl: "https://www.alexandriava.gov/go/1941",
                 requiresFirstTimeBuyer: true,
-                maxAssistanceDollar: 50000,
-                specialtyCondition: "Buyer must live or work in the City of Alexandria; minimum $2,000 buyer contribution required.",
+                requiresLocalTie: true,
+                localTieText: "Must live or work in the City of Alexandria.",
+                specialtyCondition: "Amount = the price you can afford minus the largest first mortgage you can carry, up to the maximum ($40,000 in the lower tier). You pay at least $2,000–$3,000 toward settlement and down payment.",
                 minIncome: 0,
                 maxIncomeBySize: { 1: 91750, 2: 104900, 3: 118000, 4: 131100, 5: 141600, 6: 152100, 7: 162550, 8: 173050 },
-                amiLabel: "80% AMI (HPAP)",
+                amiLabel: "80% AMI",
+                sim: { kind: "local_loan", maxDollar: 50000, label: "Alexandria FHAP" },
                 benefits: [
-                  "Up to $50,000 in 0% interest deferred down payment and closing cost assistance for homes inside the City of Alexandria.",
-                  "No monthly payments; repaid with a proportional equity share upon sale or transfer.",
-                  "Can be paired with City of Alexandria SPARC 1.00% interest rate reduction."
+                  "Up to $50,000 with no monthly payments.",
+                  "Can be paired with City SPARC and the Virginia Housing DPA Grant."
                 ],
                 steps: [
-                  "Verify City of Alexandria residency or employment.",
-                  "Complete Virginia Housing homebuyer education + Alexandria pre-purchase counseling.",
-                  "Apply through a participating HPAP lender."
+                  "Complete a HUD-approved homebuyer course.",
+                  "Apply with a City-approved lender."
                 ],
                 checklistTasks: [
-                  { id: "vh-class", label: "Complete free Virginia Housing Homebuyer Education Class (required for grants & FTHB)" },
-                  { id: "alx-hpap-apply", label: "Submit City of Alexandria HPAP counseling certificate & lender package" }
+                  { id: "vh-class", label: "Complete the free Virginia Housing Homebuyer Education class" },
+                  { id: "alx-fhap-apply", label: "Apply for Alexandria FHAP with a City-approved lender" }
                 ]
               },
               {
                 id: "alx-sparc",
-                scope: "City of Alexandria Local (Office of Housing)",
-                name: "City of Alexandria SPARC 1.00% Rate Reduction",
-                type: "Mortgage Interest Rate Cut (1.00% Off Virginia Housing Rate)",
-                highlightValue: "1.00% Rate Cut",
+                scope: "City of Alexandria (Office of Housing)",
+                name: "City of Alexandria SPARC Low-Interest Mortgage",
+                type: "1% below Virginia Housing's first-time homebuyer rate",
+                highlightValue: "-1.00% Rate",
+                sourceUrl: "https://www.alexandriava.gov/go/1941",
                 requiresFirstTimeBuyer: true,
-                specialtyCondition: "Must purchase within the City of Alexandria using a Virginia Housing first mortgage.",
+                gate: "Funds are limited; the City must approve each reservation.",
+                specialtyCondition: "Must buy in the City of Alexandria with a Virginia Housing first mortgage.",
                 minIncome: 0,
                 maxIncomeBySize: { 1: 127850, 2: 146150, 3: 164400, 4: 182700, 5: 197300, 6: 211950, 7: 226550, 8: 241200 },
-                amiLabel: "110% AMI (SPARC)",
-                benefits: [
-                  "Reduces your Virginia Housing 30-year fixed mortgage rate by a full 1.00%.",
-                  "Saves roughly $200–$320/month in interest on a typical Alexandria condo or townhome.",
-                  "Stacks directly with Alexandria HPAP or Virginia Housing DPA Grant."
-                ],
+                amiLabel: "SPARC Limit",
+                sim: { kind: "rate_cut", cut: 1.0, label: "Alexandria SPARC" },
+                benefits: ["1% interest rate reduction on your Virginia Housing first mortgage."],
                 steps: [
-                  "Obtain pre-approval from a Virginia Housing participating lender.",
-                  "Request a City of Alexandria SPARC allocation reservation upon contract ratification."
+                  "Get pre-approved by a Virginia Housing lender.",
+                  "Ask the lender to request a City SPARC reservation."
                 ],
                 checklistTasks: [
-                  { id: "vh-lender", label: "Obtain pre-approval from an approved Virginia Housing Participating Lender" },
-                  { id: "alx-sparc-req", label: "Reserve City of Alexandria SPARC 1.00% rate cut through lender" }
+                  { id: "sparc-req", label: "Ask your lender to reserve SPARC funds" }
                 ]
               }
             ]
           }
         }
       },
-      MD: {
-        code: "MD",
-        name: "Maryland",
-        active: false,
-        comingSoonLabel: "Coming Soon (Maryland Mortgage Program)"
-      },
-      DC: {
-        code: "DC",
-        name: "Washington, D.C.",
-        active: false,
-        comingSoonLabel: "Coming Soon (HPAP / Open Doors)"
-      },
-      NC: {
-        code: "NC",
-        name: "North Carolina",
-        active: false,
-        comingSoonLabel: "Coming Soon (NC Home Advantage)"
-      }
+      MD: { code: "MD", name: "Maryland", active: false, comingSoonLabel: "Coming Soon" },
+      DC: { code: "DC", name: "Washington, D.C.", active: false, comingSoonLabel: "Coming Soon" },
+      NC: { code: "NC", name: "North Carolina", active: false, comingSoonLabel: "Coming Soon" }
     };
 
     /**
@@ -884,7 +1021,7 @@
      * ============================================================================
      */
     const appState = {
-      fullName: "Alex Morgan",
+      fullName: "",
       annualIncome: 92000,
       householdSize: 2,
       selectedState: "VA",
@@ -896,11 +1033,17 @@
       hasEligibleDependents: false,
       targetHomePrice: 425000,
       creditScoreTier: 680,
+      loanType: "fha",
+      cashSavings: 15000,
+      monthlyDebts: 400,
+      baseRate: 6.25,
+      includeSparc: false,
       simPath: "open_market",
       activeFilter: "all",
       completedTasks: {},
       resourceFilter: "all",
-      focusedProgramId: null
+      focusedProgramId: null,
+      lastFocusBeforeDrawer: null
     };
 
     function formatCurrency(val) {
@@ -925,263 +1068,329 @@
      * ELIGIBILITY EVALUATION ENGINE
      * ============================================================================
      */
+    function incomeLimitsFor(prog, size) {
+      if (prog.maxIncomeBySize) {
+        return {
+          min: prog.minIncomeBySize ? prog.minIncomeBySize[size] : (prog.minIncome || 0),
+          max: prog.maxIncomeBySize[size],
+          label: `${size}-person limit`
+        };
+      }
+      const large = size >= 3;
+      return {
+        min: prog.minIncome || 0,
+        max: large ? prog.maxIncomeLarge : prog.maxIncomeSmall,
+        label: large ? "3+ person limit" : "1–2 person limit"
+      };
+    }
+
+    function evaluateProgram(prog, countyData) {
+      const size = appState.householdSize;
+      const income = appState.annualIncome;
+      const { min, max, label } = incomeLimitsFor(prog, size);
+      const price = appState.targetHomePrice;
+
+      const thresholdDisplay = max == null
+        ? "Limit not published for this household size"
+        : `${min > 0 ? formatCurrency(min) + " – " : "Up to "}${formatCurrency(max)} (${prog.amiLabel})${prog.maxPurchasePrice ? ` • Max price ${formatCurrency(prog.maxPurchasePrice)}` : ""}`;
+
+      const result = (status, statusReason) => ({ ...prog, status, statusReason, thresholdDisplay });
+      const requirements = prog.specialtyCondition ? ` ${prog.specialtyCondition}` : "";
+
+      if (prog.closed) {
+        return result("ineligible", `Not currently available. ${prog.closed}`);
+      }
+      if (prog.requiresFirstTimeBuyer && !appState.isFirstTimeBuyer && !prog.repeatBuyerNote) {
+        return result("ineligible", "Requires first-time homebuyer status (no ownership interest in a home in the past 3 years).");
+      }
+      if (income < min) {
+        return result("ineligible", `Income (${formatCurrency(income)}) is ${formatCurrency(min - income)} below the ${formatCurrency(min)} program minimum.`);
+      }
+      if (max != null && income > max) {
+        return result("ineligible", `Income (${formatCurrency(income)}) is ${formatCurrency(income - max)} over the ${formatCurrency(max)} ${label}.`);
+      }
+      if (prog.maxPurchasePrice && price > prog.maxPurchasePrice) {
+        return result("ineligible", `Your target price (${formatCurrency(price)}) is above this program's ${formatCurrency(prog.maxPurchasePrice)} price limit.`);
+      }
+
+      const incomeText = max == null
+        ? `This program has not published a limit for a ${size}-person household — confirm with the agency.`
+        : `Income (${formatCurrency(income)}) is within the ${formatCurrency(max)} ${label}.`;
+
+      if (max == null) {
+        return result("conditional", `${incomeText}${requirements}`);
+      }
+      if (prog.requiresFirstTimeBuyer && !appState.isFirstTimeBuyer && prog.repeatBuyerNote) {
+        return result("conditional", `${incomeText} ${prog.repeatBuyerNote}`);
+      }
+      if (prog.gate && !(prog.unlocksWithVeteran && appState.isVeteranOrMilitary)) {
+        return result("conditional", `${incomeText} ${prog.gate}${requirements}`);
+      }
+      if (prog.requiresLocalTie && !appState.livesOrWorksLocal) {
+        return result("conditional", `${incomeText} ${prog.localTieText || `Must live or work in ${countyData.name}.`}${requirements}`);
+      }
+      return result("eligible", `${incomeText}${requirements}`);
+    }
+
     function evaluateEligibility() {
       const stateData = HOUSING_REGISTRY[appState.selectedState];
       const countyData = stateData.counties[appState.selectedCounty];
       const size = appState.householdSize;
-      const income = appState.annualIncome;
       const sizeMultiplier = countyData.householdMultipliers[size] || 1.0;
       const adjustedAmi100 = Math.round(countyData.baseAmi2026 * sizeMultiplier);
-      const householdAmiPercent = adjustedAmi100 > 0 ? (income / adjustedAmi100) * 100 : 0;
+      const householdAmiPercent = adjustedAmi100 > 0 ? (appState.annualIncome / adjustedAmi100) * 100 : 0;
 
-      const evaluated = [];
-
-      // 1. Evaluate County Local Programs
-      countyData.localPrograms.forEach((prog) => {
-        const minCap = prog.minIncomeBySize ? prog.minIncomeBySize[size] : (prog.minIncome || 0);
-        const maxCap = prog.maxIncomeBySize[size];
-        let status = "eligible";
-        let statusReason = `Income (${formatCurrency(income)}) falls within the ${prog.amiLabel} limit of ${formatCurrency(maxCap)} for a ${size}-person household.`;
-
-        if (prog.requiresFirstTimeBuyer && !appState.isFirstTimeBuyer) {
-          status = "ineligible";
-          statusReason = "Requires First-Time Homebuyer status (no primary residence ownership in the past 3 years).";
-        } else if (income < minCap) {
-          status = "ineligible";
-          statusReason = `Income (${formatCurrency(income)}) is ${formatCurrency(minCap - income)} below the ${formatCurrency(minCap)} program minimum for a ${size}-person household.`;
-        } else if (income > maxCap) {
-          status = "ineligible";
-          statusReason = `Income (${formatCurrency(income)}) exceeds the ${formatCurrency(maxCap)} ${prog.amiLabel} cap by ${formatCurrency(income - maxCap)}.`;
-        } else if (prog.specialtyCondition) {
-          status = "conditional";
-          statusReason = `Income qualifies (${formatCurrency(income)} vs. ${formatCurrency(maxCap)} cap). ${prog.specialtyCondition}`;
-        }
-
-        evaluated.push({
-          ...prog,
-          status,
-          statusReason,
-          thresholdDisplay: `${minCap > 0 ? formatCurrency(minCap) + " – " : "Up to "}${formatCurrency(maxCap)} (${prog.amiLabel})`
-        });
-      });
-
-      // 2. Evaluate Statewide Programs
-      const isLargeHousehold = size >= 3;
-      const sizeGroupLabel = isLargeHousehold ? "3+ Person Cap" : "1–2 Person Cap";
-
-      stateData.statewidePrograms.forEach((prog) => {
-        const maxCap = isLargeHousehold ? prog.maxIncomeLarge : prog.maxIncomeSmall;
-        let status = "eligible";
-        let statusReason = `Income (${formatCurrency(income)}) is within Virginia Housing's ${formatCurrency(maxCap)} ${sizeGroupLabel} for Northern Virginia.`;
-
-        if (prog.requiresFirstTimeBuyer && !appState.isFirstTimeBuyer) {
-          status = "ineligible";
-          statusReason = "Requires First-Time Homebuyer status (no primary residence ownership in the past 3 years).";
-        } else if (income > maxCap) {
-          status = "ineligible";
-          statusReason = `Income (${formatCurrency(income)}) exceeds Virginia Housing's ${formatCurrency(maxCap)} ${sizeGroupLabel} by ${formatCurrency(income - maxCap)}.`;
-        } else if (prog.specialtyCondition) {
-          if (prog.unlocksWithFirstGen && appState.isFirstGenBuyer) {
-            status = "eligible";
-            statusReason = `Unlocked! As a First-Generation Homebuyer earning ${formatCurrency(income)}, you qualify for FirstHome Dream's 2.00% interest rate reduction.`;
-          } else if (prog.unlocksWithVeteran && appState.isVeteranOrMilitary) {
-            status = "eligible";
-            statusReason = `Unlocked! Active Duty / Veteran status qualifies you for a zero-down VA Bond loan + up to 2.0% non-repayable Closing Cost Grant.`;
-          } else {
-            status = "conditional";
-            statusReason = `Income qualifies (${formatCurrency(income)} vs. ${formatCurrency(maxCap)} cap). ${prog.specialtyCondition}`;
-          }
-        }
-
-        evaluated.push({
-          ...prog,
-          status,
-          statusReason,
-          thresholdDisplay: `Up to ${formatCurrency(maxCap)} (${sizeGroupLabel}) • Max Home ${formatCurrency(prog.maxPurchasePrice)}`
-        });
-      });
-
-      // Auto-unlock local residency/employment programs when checked
-      evaluated.forEach((prog) => {
-        if (prog.status === "conditional" && (prog.id === "alx-hpap" || prog.id === "ldn-adu-program") && appState.livesOrWorksLocal) {
-          prog.status = "eligible";
-          prog.statusReason = `Unlocked! Living or working locally plus income (${formatCurrency(income)}) satisfies ${prog.name} guidelines.`;
-        }
-      });
+      const evaluated = [
+        ...countyData.localPrograms.map((p) => evaluateProgram(p, countyData)),
+        ...stateData.statewidePrograms.map((p) => evaluateProgram(p, countyData))
+      ];
 
       const rankOrder = { eligible: 1, conditional: 2, ineligible: 3 };
       evaluated.sort((a, b) => rankOrder[a.status] - rankOrder[b.status]);
 
-      return {
-        stateData,
-        countyData,
-        adjustedAmi100,
-        sizeMultiplier,
-        householdAmiPercent,
-        programs: evaluated
-      };
+      return { stateData, countyData, adjustedAmi100, sizeMultiplier, householdAmiPercent, programs: evaluated };
     }
 
     /**
      * ============================================================================
-     * BUYING POWER, PROGRAM STACKING & CONFLICT SIMULATOR ENGINE
+     * BUYING POWER & STACKING SIMULATOR
+     *
+     * Principles:
+     *  - Only programs with status "eligible" are counted. Programs needing an
+     *    outside approval (lottery, employer, limited funds) are listed separately.
+     *  - Assistance is sized to the buyer's actual cash gap, never the program max.
+     *  - The VH DPA Grant, CCA Grant and Plus Second are mutually exclusive.
+     *  - Payment includes estimated taxes, insurance and mortgage insurance, and
+     *    is checked against income (debt-to-income).
      * ============================================================================
      */
+    const SIM_ASSUMPTIONS = {
+      closingCostPct: 0.028,
+      propertyTaxPct: 0.0105,
+      insurancePct: 0.0035,
+      fhaAnnualMipPct: 0.0055,
+      convMiPct: 0.005,
+      buyerMinContributionPct: 0.01
+    };
+
     function calculateMonthlyPI(loanAmount, annualRatePercent) {
       if (loanAmount <= 0) return 0;
       const monthlyRate = (annualRatePercent / 100) / 12;
-      const n = 360;
-      return (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -n));
+      if (monthlyRate === 0) return loanAmount / 360;
+      return (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -360));
     }
 
-    function renderSimulator(evaluatedPrograms, countyData) {
-      const container = document.getElementById("simulator-output-card");
+    function runSimulation(evaluatedPrograms, householdAmiPercent) {
       const price = appState.targetHomePrice;
       const fico = appState.creditScoreTier;
       const isBelowMarket = appState.simPath === "below_market";
+      const income = appState.annualIncome;
+      const savings = Math.max(0, appState.cashSavings);
+      const notes = [];
 
-      document.getElementById("target-price-display").textContent = formatCurrency(price);
+      const eligible = (id) => evaluatedPrograms.find((p) => p.id === id && p.status === "eligible");
+      const byKind = (kind, statuses = ["eligible"]) => evaluatedPrograms.filter((p) => p.sim && p.sim.kind === kind && statuses.includes(p.status));
+
+      // Loan type
+      let loanType = appState.isVeteranOrMilitary ? "va" : appState.loanType;
+      if (loanType === "conv" && fico < 640) {
+        loanType = "fha";
+        notes.push("Virginia Housing Conventional loans need a 640+ credit score, so this estimate uses FHA.");
+      }
+      const loanLabel = { fha: "FHA", conv: "Conventional", va: "VA" }[loanType];
+
+      const downPct = isBelowMarket ? 0.02 : ({ fha: 0.035, conv: 0.03, va: 0 }[loanType]);
+      const downPayment = Math.round(price * downPct);
+      const closingCosts = Math.round(price * SIM_ASSUMPTIONS.closingCostPct);
+      const cashNeededWithoutAid = downPayment + closingCosts;
+      const buyerMinimum = Math.round(price * SIM_ASSUMPTIONS.buyerMinContributionPct);
+
+      const stack = [];
+      let grantAmt = 0;
+      let plusAmt = 0;
+      let localAmt = 0;
+
+      // 1. Virginia Housing grant OR Plus Second (mutually exclusive)
+      if (price > VH_PRICE_LIMIT_NOVA) {
+        notes.push(`Above Virginia Housing's ${formatCurrency(VH_PRICE_LIMIT_NOVA)} Northern Virginia price limit — no Virginia Housing assistance.`);
+      } else if (loanType === "va" && eligible("va-housing-cca")) {
+        grantAmt = Math.min(Math.round(price * 0.02), closingCosts);
+        stack.push({ name: "Virginia Housing CCA Grant (2%)", amount: grantAmt, badge: "Grant" });
+      } else if (loanType !== "va" && eligible("va-housing-dpa")) {
+        const pct = loanType === "fha" ? 0.025 : 0.02;
+        // Grant covers down payment; buyer still puts in at least 1%.
+        grantAmt = Math.max(0, Math.min(Math.round(price * pct), downPayment - buyerMinimum));
+        stack.push({ name: `Virginia Housing DPA Grant (${(pct * 100).toFixed(1)}%, ${loanLabel})`, amount: grantAmt, badge: "Grant" });
+        if (eligible("va-housing-plus-second")) {
+          notes.push("You also qualify for the Plus Second Mortgage, but it can't be combined with the DPA Grant. The grant is shown because it never has to be repaid.");
+        }
+      } else if (loanType !== "va" && eligible("va-housing-plus-second")) {
+        let pct = 0;
+        if (loanType === "fha") pct = fico >= 680 ? 0.05 : 0.035;
+        if (loanType === "conv") pct = fico >= 640 ? 0.03 : 0;
+        plusAmt = Math.round(price * pct);
+        if (plusAmt > 0) {
+          stack.push({ name: `Virginia Housing Plus Second (${(pct * 100).toFixed(1)}%)`, amount: plusAmt, badge: "Loan with payment" });
+        }
+      }
+
+      // 2. One local down payment loan, sized to the remaining gap
+      if (!isBelowMarket) {
+        const local = byKind("local_loan")[0];
+        if (local) {
+          const s = local.sim;
+          let cap = Infinity;
+          if (s.maxDollar) cap = Math.min(cap, s.maxDollar);
+          if (s.maxDollarBySize) cap = Math.min(cap, s.maxDollarBySize(appState.householdSize));
+          if (s.maxPercent) cap = Math.min(cap, Math.round(price * s.maxPercent));
+          if (s.percentByAmi) cap = Math.min(cap, Math.round(price * (householdAmiPercent <= 60 ? 0.30 : 0.20)));
+          const gap = cashNeededWithoutAid - grantAmt - plusAmt - Math.max(savings, buyerMinimum);
+          localAmt = Math.max(0, Math.min(cap, gap));
+          if (localAmt > 0) {
+            stack.push({ name: local.sim.label, amount: localAmt, badge: "Deferred loan" });
+            if (s.maxDollarIsAssumed && localAmt >= s.maxDollar) {
+              notes.push(`${local.sim.label}: no maximum is published; this estimate caps it at the County's $50,000 example.`);
+            }
+          } else {
+            notes.push(`${local.sim.label} not needed in this scenario — your savings and other aid already cover the cash required. These programs lend based on need.`);
+          }
+        }
+      } else {
+        if (eligible("ffx-dpa-loan")) notes.push("The Fairfax Down Payment Loan can't be used on Fairfax ADU/WDU homes.");
+        const unit = byKind("bmr_unit", ["eligible", "conditional"])[0];
+        if (unit) stack.push({ name: `${unit.name.replace(/\s*\(.*\)$/, "")} pricing`, amount: 0, badge: "2% down" });
+      }
+
+      // 3. Rate reduction — only if the user says it is reserved
+      let rateCut = 0;
+      const sparc = byKind("rate_cut", ["eligible", "conditional"])[0];
+      if (sparc && appState.includeSparc && price <= VH_PRICE_LIMIT_NOVA) {
+        rateCut = sparc.sim.cut;
+        stack.push({ name: `${sparc.sim.label} (if reserved)`, amount: 0, badge: `-${rateCut.toFixed(2)}% rate` });
+      }
+
+      // Cash to close
+      const totalAid = grantAmt + plusAmt + localAmt;
+      const cashToClose = Math.max(0, cashNeededWithoutAid - totalAid);
+      const shortfall = Math.max(0, cashToClose - savings);
+
+      // Monthly payment
+      const firstMortgage = Math.max(0, price - downPayment);
+      const rate = Math.max(0, appState.baseRate - rateCut);
+      const firstPI = calculateMonthlyPI(firstMortgage, rate);
+      const plusPI = calculateMonthlyPI(plusAmt, rate);
+      const taxes = (price * SIM_ASSUMPTIONS.propertyTaxPct) / 12;
+      const insurance = (price * SIM_ASSUMPTIONS.insurancePct) / 12;
+      let mi = 0;
+      if (loanType === "fha") mi = (firstMortgage * SIM_ASSUMPTIONS.fhaAnnualMipPct) / 12;
+      if (loanType === "conv" && firstMortgage / price > 0.8) mi = (firstMortgage * SIM_ASSUMPTIONS.convMiPct) / 12;
+      const housingPayment = firstPI + plusPI + taxes + insurance + mi;
+      const basePI = calculateMonthlyPI(firstMortgage, appState.baseRate) + calculateMonthlyPI(plusAmt, appState.baseRate);
+      const rateSavings = Math.max(0, basePI - (firstPI + plusPI));
+
+      const monthlyIncome = income / 12;
+      const frontDti = monthlyIncome > 0 ? (housingPayment / monthlyIncome) * 100 : null;
+      const backDti = monthlyIncome > 0 ? ((housingPayment + Math.max(0, appState.monthlyDebts)) / monthlyIncome) * 100 : null;
+
+      if (backDti != null && backDti > 45 && byKind("local_loan").length && !isBelowMarket) {
+        notes.push("County loans are sized by need: some (like Arlington MIPAP and Alexandria FHAP) may lend more to shrink your first mortgage when the payment is too high. The agency decides the amount.");
+      }
+
+      const notCounted = evaluatedPrograms
+        .filter((p) => p.status === "conditional" && p.sim && ["local_loan", "vh_grant", "vh_plus"].includes(p.sim.kind))
+        .map((p) => p.name);
+
+      return {
+        loanLabel, rate, rateCut, downPayment, closingCosts, cashNeededWithoutAid, totalAid, cashToClose, shortfall,
+        firstMortgage, firstPI, plusPI, taxes, insurance, mi, housingPayment, rateSavings, frontDti, backDti,
+        stack, notes, notCounted, savings
+      };
+    }
+
+    function renderSimulator(evaluatedPrograms, householdAmiPercent) {
+      const container = document.getElementById("simulator-output-card");
+      const isBelowMarket = appState.simPath === "below_market";
+
+      document.getElementById("target-price-display").textContent = formatCurrency(appState.targetHomePrice);
       document.getElementById("sim-path-note").textContent = isBelowMarket
-        ? "ADU/WDU units require 2% down; local $50k FCDPL cannot be stacked on ADU/WDU units."
-        : "Open-market listings allow local $50k/MIPAP/HPAP loans + VA Housing grants.";
+        ? "Below-market ADU/WDU homes require 2% down. County down payment loans may not apply."
+        : "Market-rate homes can combine one county loan with one Virginia Housing product.";
 
       document.querySelectorAll(".sim-path-btn").forEach((btn) => {
         const active = btn.getAttribute("data-sim-path") === appState.simPath;
+        btn.setAttribute("aria-pressed", String(active));
         btn.className = active
           ? "sim-path-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm cursor-pointer"
           : "sim-path-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer";
       });
+      document.querySelectorAll(".loan-type-btn").forEach((btn) => {
+        const active = !appState.isVeteranOrMilitary && btn.getAttribute("data-loan-type") === appState.loanType;
+        btn.disabled = appState.isVeteranOrMilitary;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = active
+          ? "loan-type-btn py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm cursor-pointer"
+          : "loan-type-btn py-2 px-2.5 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+      });
+      document.getElementById("loan-type-note").textContent = appState.isVeteranOrMilitary
+        ? "Using a VA loan (0% down) because Military / Veteran is checked."
+        : "The DPA Grant is 2.5% with FHA and 2% with Conventional.";
 
-      const usablePrograms = evaluatedPrograms.filter((p) => p.status !== "ineligible");
-      const hasProg = (id) => usablePrograms.some((p) => p.id === id);
-
-      const stackedItems = [];
-      const conflictNotes = [];
-      let totalAssistance = 0;
-      let rateCutPercent = 0;
-      const minDownPercent = isBelowMarket ? 0.02 : (appState.isVeteranOrMilitary ? 0.00 : 0.035);
-      const estClosingCosts = Math.round(price * 0.028);
-
-      // 1. Local Down Payment / Shared Equity Loans
-      if (!isBelowMarket) {
-        if (hasProg("ffx-dpa-loan")) {
-          const amt = 50000;
-          totalAssistance += amt;
-          stackedItems.push({ name: "Fairfax $50k Down Payment Loan (0% APR)", amount: amt, badge: "0% Deferred Loan" });
-        } else if (hasProg("arl-mipap")) {
-          const amt = Math.min(115000, Math.round(price * 0.25));
-          totalAssistance += amt;
-          stackedItems.push({ name: "Arlington MIPAP (25% Shared-Appreciation)", amount: amt, badge: "0% Deferred Loan" });
-        } else if (hasProg("alx-hpap")) {
-          const amt = 50000;
-          totalAssistance += amt;
-          stackedItems.push({ name: "Alexandria HPAP (0% Deferred Loan)", amount: amt, badge: "0% Deferred Loan" });
-        } else if (hasProg("pwc-fthb-home")) {
-          const amt = Math.min(35000, Math.round(price * 0.10));
-          totalAssistance += amt;
-          stackedItems.push({ name: "Prince William FTHB Assistance (0% APR)", amount: amt, badge: "0% Deferred Loan" });
-        } else if (hasProg("ldn-peg-loan")) {
-          const amt = 10000;
-          totalAssistance += amt;
-          stackedItems.push({ name: "Loudoun Public Employee Grant (Forgivable)", amount: amt, badge: "5-Yr Forgivable" });
-        }
-      } else {
-        if (hasProg("ffx-dpa-loan")) {
-          conflictNotes.push("Conflict Guard: Fairfax $50k FCDPL cannot be used on Fairfax ADU/WDU properties (switch to Open Market to stack it).");
-        }
-        if (hasProg("ffx-fthb-adu") || hasProg("ffx-wdu-workforce") || hasProg("ldn-adu-program")) {
-          stackedItems.push({ name: `${countyData.name} Below-Market ADU/WDU Pricing`, amount: 0, badge: "2% Down Required" });
-        }
+      if (appState.annualIncome <= 0) {
+        container.innerHTML = `<p class="text-sm text-slate-700">Enter your gross annual household income to estimate assistance and monthly payments.</p>`;
+        return;
       }
 
-      // 2. Virginia Housing Grants vs Plus Second
-      if (price <= 800000) {
-        if (appState.isVeteranOrMilitary && hasProg("va-housing-cca")) {
-          const ccaAmt = Math.round(price * 0.02);
-          totalAssistance += ccaAmt;
-          stackedItems.push({ name: "Virginia Housing 2.0% Closing Cost Grant (VA)", amount: ccaAmt, badge: "Non-Repayable Grant" });
-        } else if (hasProg("va-housing-dpa")) {
-          const dpaRate = fico >= 640 ? 0.02 : 0.025;
-          const dpaAmt = Math.round(price * dpaRate);
-          totalAssistance += dpaAmt;
-          stackedItems.push({ name: `Virginia Housing ${(dpaRate * 100).toFixed(1)}% DPA Grant`, amount: dpaAmt, badge: "Non-Repayable Grant" });
-        } else if (hasProg("va-housing-plus-second")) {
-          const plusRate = fico >= 680 ? 0.05 : 0.035;
-          const plusAmt = Math.round(price * plusRate);
-          totalAssistance += plusAmt;
-          stackedItems.push({ name: `Virginia Housing Plus Second (${(plusRate * 100).toFixed(1)}%)`, amount: plusAmt, badge: fico >= 680 ? "Includes +1.5% Closing" : "30-Yr Fixed 2nd" });
-        }
-
-        // 3. Rate Reductions (FirstHome Dream 2.00% vs SPARC 1.00%)
-        if (hasProg("va-housing-sparc") || hasProg("alx-sparc")) {
-          if (appState.isFirstGenBuyer && hasProg("va-housing-sparc")) {
-            rateCutPercent = 2.00;
-            stackedItems.push({ name: "FirstHome Dream 2.00% Interest Rate Cut", amount: 0, badge: "-2.00% Rate Cut" });
-            conflictNotes.push("Conflict Guard: FirstHome Dream (2.00% cut) selected automatically over SPARC (1.00% cut) because the two rate cuts cannot be combined.");
-          } else {
-            rateCutPercent = 1.00;
-            stackedItems.push({ name: "SPARC 1.00% Interest Rate Cut", amount: 0, badge: "-1.00% Rate Cut" });
-          }
-        }
-      } else {
-        conflictNotes.push("Target price exceeds Virginia Housing's $800,000 Northern Virginia sales price limit.");
-      }
-
-      const requiredDownDollar = Math.round(price * minDownPercent);
-      const totalCashNeededBeforeAid = requiredDownDollar + estClosingCosts;
-      const minBuyerSkinInGame = Math.round(price * 0.01);
-      const estimatedCashToClose = Math.max(minBuyerSkinInGame, totalCashNeededBeforeAid - totalAssistance);
-
-      const downPaymentCoveredByAid = Math.min(totalAssistance, requiredDownDollar);
-      const effectiveDown = Math.max(requiredDownDollar, downPaymentCoveredByAid);
-      const firstMortgagePrincipal = Math.max(0, price - effectiveDown);
-      const baseRate = 6.25;
-      const effectiveRate = Math.max(3.5, baseRate - rateCutPercent);
-      const baseMonthlyPI = calculateMonthlyPI(firstMortgagePrincipal, baseRate);
-      const effectiveMonthlyPI = calculateMonthlyPI(firstMortgagePrincipal, effectiveRate);
-      const monthlyRateSavings = Math.max(0, Math.round(baseMonthlyPI - effectiveMonthlyPI));
+      const r = runSimulation(evaluatedPrograms, householdAmiPercent);
+      const dtiTone = r.backDti == null ? "slate" : r.backDti > 45 ? "rose" : r.backDti > 41 ? "amber" : "emerald";
+      const dtiMessage = r.backDti == null ? "" : r.backDti > 45
+        ? "Above the 45% most programs allow — lenders are unlikely to approve this payment."
+        : r.backDti > 41 ? "Tight — near the upper limit many lenders allow." : "Within typical lender limits.";
+      const toneClasses = {
+        rose: "text-rose-700", amber: "text-amber-700", emerald: "text-emerald-700", slate: "text-slate-700"
+      };
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-200/80">
           <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Optimal Conflict-Free Stack</span>
-            <h4 class="text-sm sm:text-base font-bold text-slate-900">
-              ${stackedItems.length > 0 ? `${stackedItems.length} Stacked Benefits Applied` : "Standard Market Financing (Adjust Income or Path)"}
-            </h4>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Estimated best combination</span>
+            <h4 class="text-sm sm:text-base font-bold text-slate-900">${r.stack.length ? `${r.stack.length} program${r.stack.length > 1 ? "s" : ""} applied • ${escapeHtml(r.loanLabel)} loan` : `No assistance applied • ${escapeHtml(r.loanLabel)} loan`}</h4>
           </div>
-          <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow-sm">
-            ${formatCurrency(totalAssistance)} Total Down Payment / Closing Aid
-          </span>
+          <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shadow-sm">${formatCurrency(r.totalAid)} assistance used</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="bg-white rounded-xl p-3.5 border border-slate-200/90">
-            <span class="text-[11px] font-semibold text-slate-500 block">Est. Cash-to-Close</span>
-            <span class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono">${formatCurrency(estimatedCashToClose)}</span>
-            <span class="text-[11px] text-slate-500 block mt-0.5">vs. ${formatCurrency(totalCashNeededBeforeAid)} without aid</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Est. cash to close</span>
+            <span class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono">${formatCurrency(r.cashToClose)}</span>
+            <span class="text-[11px] text-slate-500 block mt-0.5">vs. ${formatCurrency(r.cashNeededWithoutAid)} without aid</span>
+            ${r.shortfall > 0
+              ? `<span class="text-[11px] font-semibold text-rose-700 block mt-1">${formatCurrency(r.shortfall)} more than your savings</span>`
+              : `<span class="text-[11px] font-semibold text-emerald-700 block mt-1">Covered by your savings</span>`}
           </div>
 
           <div class="bg-white rounded-xl p-3.5 border border-slate-200/90">
-            <span class="text-[11px] font-semibold text-slate-500 block">Est. 1st Mortgage P&amp;I</span>
-            <span class="text-lg sm:text-xl font-extrabold text-emerald-700 font-mono">${formatCurrency(Math.round(effectiveMonthlyPI))}/mo</span>
-            <span class="text-[11px] text-slate-500 block mt-0.5">At ${effectiveRate.toFixed(2)}% (${rateCutPercent > 0 ? `-${rateCutPercent.toFixed(2)}% cut` : "posted bond rate"})</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Est. monthly housing payment</span>
+            <span class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono">${formatCurrency(Math.round(r.housingPayment))}/mo</span>
+            <span class="text-[11px] text-slate-500 block mt-0.5">P&amp;I ${formatCurrency(Math.round(r.firstPI + r.plusPI))} at ${r.rate.toFixed(2)}% + taxes, insurance${r.mi > 0 ? ", mortgage insurance" : ""}</span>
+            ${r.rateSavings > 0 ? `<span class="text-[11px] font-semibold text-sky-700 block mt-1">Saves ${formatCurrency(Math.round(r.rateSavings))}/mo in principal &amp; interest</span>` : ""}
           </div>
 
           <div class="bg-white rounded-xl p-3.5 border border-slate-200/90">
-            <span class="text-[11px] font-semibold text-slate-500 block">Monthly Rate Savings</span>
-            <span class="text-lg sm:text-xl font-extrabold text-sky-700 font-mono">${monthlyRateSavings > 0 ? `+${formatCurrency(monthlyRateSavings)}/mo` : "$0/mo"}</span>
-            <span class="text-[11px] text-slate-500 block mt-0.5">${monthlyRateSavings > 0 ? `${formatCurrency(monthlyRateSavings * 12)}/yr interest saved` : "Toggle 1st-Gen or SPARC"}</span>
+            <span class="text-[11px] font-semibold text-slate-500 block">Debt-to-income</span>
+            <span class="text-lg sm:text-xl font-extrabold font-mono ${toneClasses[dtiTone]}">${r.backDti == null ? "—" : r.backDti.toFixed(0) + "%"}</span>
+            <span class="text-[11px] text-slate-500 block mt-0.5">Housing alone: ${r.frontDti == null ? "—" : r.frontDti.toFixed(0) + "%"} of gross income</span>
+            <span class="text-[11px] font-semibold block mt-1 ${toneClasses[dtiTone]}">${escapeHtml(dtiMessage)}</span>
           </div>
         </div>
 
-        ${stackedItems.length > 0 ? `
+        ${r.stack.length ? `
           <div class="space-y-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Combined Programs in This Stack</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Programs in this estimate</span>
             <div class="flex flex-wrap gap-2">
-              ${stackedItems.map((item) => `
-                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-xs font-semibold text-slate-800 shadow-2xs">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>${escapeHtml(item.name)}</span>
+              ${r.stack.map((item) => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-emerald-200 text-xs font-semibold text-slate-800">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                  <span>${escapeHtml(item.name)}${item.amount > 0 ? ` — ${formatCurrency(item.amount)}` : ""}</span>
                   <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800">${escapeHtml(item.badge)}</span>
                 </span>
               `).join("")}
@@ -1189,11 +1398,19 @@
           </div>
         ` : ""}
 
-        ${conflictNotes.length > 0 ? `
+        ${r.notCounted.length ? `
+          <p class="text-xs text-slate-600"><strong>Not counted (needs an approval you don't control yet):</strong> ${r.notCounted.map(escapeHtml).join("; ")}.</p>
+        ` : ""}
+
+        ${r.notes.length ? `
           <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 space-y-1">
-            ${conflictNotes.map((n) => `<p class="leading-relaxed"><strong>Advisor Note:</strong> ${escapeHtml(n)}</p>`).join("")}
+            ${r.notes.map((n) => `<p class="leading-relaxed">${escapeHtml(n)}</p>`).join("")}
           </div>
         ` : ""}
+
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Assumptions: closing costs ${(SIM_ASSUMPTIONS.closingCostPct * 100).toFixed(1)}% of price; property tax ${(SIM_ASSUMPTIONS.propertyTaxPct * 100).toFixed(2)}%/yr; insurance ${(SIM_ASSUMPTIONS.insurancePct * 100).toFixed(2)}%/yr; FHA mortgage insurance ${(SIM_ASSUMPTIONS.fhaAnnualMipPct * 100).toFixed(2)}%/yr; 30-year fixed. HOA dues and FHA upfront premium are not included. Use your lender's rate quote for accuracy.
+        </p>
       `;
     }
 
@@ -1224,16 +1441,14 @@
 
       evaluatedPrograms.filter((p) => p.status !== "ineligible").forEach((prog) => {
         (prog.checklistTasks || []).forEach((task) => {
-          if (!taskMap.has(task.id)) {
-            taskMap.set(task.id, task);
-          }
+          if (!taskMap.has(task.id)) taskMap.set(task.id, task);
         });
       });
 
       const tasks = Array.from(taskMap.values());
       if (tasks.length === 0) {
         progressBadge.textContent = "0 / 0 Done";
-        container.innerHTML = `<p class="text-xs text-slate-500 p-3 rounded-xl bg-slate-50 border border-slate-200/80">Adjust your income or qualifiers above to generate tailored homebuyer next steps.</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-500 p-3 rounded-xl bg-slate-50 border border-slate-200/80">Adjust your details above to generate next steps.</p>`;
         return;
       }
 
@@ -1252,8 +1467,7 @@
 
       container.querySelectorAll(".task-checkbox").forEach((cb) => {
         cb.addEventListener("change", (e) => {
-          const id = e.target.getAttribute("data-task-id");
-          appState.completedTasks[id] = e.target.checked;
+          appState.completedTasks[e.target.getAttribute("data-task-id")] = e.target.checked;
           renderChecklist(evaluatedPrograms);
         });
       });
@@ -1261,20 +1475,22 @@
 
     function openResourcesDrawer(programId = null) {
       appState.focusedProgramId = programId;
+      appState.lastFocusBeforeDrawer = document.activeElement;
       const drawer = document.getElementById("resources-drawer");
-      const backdrop = document.getElementById("resources-drawer-backdrop");
-      backdrop.classList.remove("hidden");
-      drawer.classList.remove("translate-x-full");
+      document.getElementById("resources-drawer-backdrop").classList.remove("hidden");
+      drawer.classList.remove("translate-x-full", "invisible");
       drawer.setAttribute("aria-hidden", "false");
       renderResourcesList();
+      document.getElementById("close-resources-btn").focus();
     }
 
     function closeResourcesDrawer() {
       const drawer = document.getElementById("resources-drawer");
-      const backdrop = document.getElementById("resources-drawer-backdrop");
-      backdrop.classList.add("hidden");
-      drawer.classList.add("translate-x-full");
+      if (drawer.getAttribute("aria-hidden") === "true") return;
+      document.getElementById("resources-drawer-backdrop").classList.add("hidden");
+      drawer.classList.add("translate-x-full", "invisible");
       drawer.setAttribute("aria-hidden", "true");
+      if (appState.lastFocusBeforeDrawer && appState.lastFocusBeforeDrawer.focus) appState.lastFocusBeforeDrawer.focus();
     }
 
     function renderResourcesList() {
@@ -1309,10 +1525,7 @@
           ${res.address ? `<p class="text-[11px] text-slate-500">Office: ${escapeHtml(res.address)}</p>` : ""}
           <div class="pt-1 flex flex-wrap items-center gap-2">
             <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-emerald-700 transition">
-              <span>Visit Official Portal</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
-              </svg>
+              <span>Visit official page</span><span aria-hidden="true">↗</span>
             </a>
             ${res.email ? `<a href="mailto:${escapeHtml(res.email)}" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100">${escapeHtml(res.email)}</a>` : ""}
           </div>
@@ -1323,116 +1536,198 @@
     function updateDashboard() {
       const { stateData, countyData, adjustedAmi100, sizeMultiplier, householdAmiPercent, programs } = evaluateEligibility();
       const sizeVal = appState.householdSize;
-      const displayName = appState.fullName.trim() || "Homebuyer";
+      const name = appState.fullName.trim();
+      const hasIncome = appState.annualIncome > 0;
 
-      // Update Regional Benchmark Meta Card
+      // Regional benchmark card
       document.getElementById("meta-base-ami").textContent = formatCurrency(countyData.baseAmi2026);
       document.getElementById("meta-size-label").textContent = `${sizeVal} ${sizeVal === 1 ? "person" : "ppl"}`;
       document.getElementById("meta-multiplier").textContent = `${sizeMultiplier.toFixed(2)}x (${formatCurrency(adjustedAmi100)})`;
-      document.getElementById("meta-agency-note").textContent = countyData.agencyNote;
+      document.getElementById("meta-agency-note").textContent = `${countyData.agencyNote} Program data checked ${DATA_VERIFIED}.`;
 
-      // Update Preference Points Badge
-      const prefPts = (appState.livesOrWorksLocal ? 5 : 0) + (appState.hasEligibleDependents ? 1 : 0) + (appState.isFirstTimeBuyer ? 1 : 0);
-      document.getElementById("preference-points-pill").textContent = `${prefPts}/9 Priority Pts`;
+      // Fairfax preference points (only meaningful in Fairfax)
+      const pill = document.getElementById("preference-points-pill");
+      if (countyData.usesPreferencePoints) {
+        const pts = (appState.livesOrWorksLocal ? 5 : 0) + (appState.hasEligibleDependents ? 1 : 0);
+        pill.textContent = `${pts} Fairfax pts (+ up to 3 yearly)`;
+        pill.classList.remove("hidden");
+      } else {
+        pill.classList.add("hidden");
+      }
 
-      // Update Hero Banner
+      // Hero banner
       document.getElementById("hero-jurisdiction-badge").textContent = `${countyData.name}, ${stateData.code}`;
-      document.getElementById("hero-greeting").textContent = `Homebuyer Opportunity Report for ${displayName}`;
-      document.getElementById("hero-subtext").textContent = `Based on ${formatCurrency(appState.annualIncome)} household income for a ${sizeVal}-person household (${householdAmiPercent.toFixed(1)}% of household-adjusted AMI).`;
+      document.getElementById("hero-greeting").textContent = name ? `Homebuyer Opportunity Report for ${name}` : "Your Homebuyer Opportunity Report";
+      document.getElementById("hero-subtext").textContent = hasIncome
+        ? `Based on ${formatCurrency(appState.annualIncome)} household income for a ${sizeVal}-person household (about ${householdAmiPercent.toFixed(0)}% of area median income for your household size).`
+        : "Enter your gross annual household income to see which programs fit.";
+      document.getElementById("income-error").classList.toggle("hidden", hasIncome);
+      document.getElementById("annual-income").setAttribute("aria-invalid", String(!hasIncome));
 
-      const eligibleCount = programs.filter((p) => p.status === "eligible").length;
-      const conditionalCount = programs.filter((p) => p.status === "conditional").length;
+      const eligibleCount = hasIncome ? programs.filter((p) => p.status === "eligible").length : 0;
+      const conditionalCount = hasIncome ? programs.filter((p) => p.status === "conditional").length : 0;
       document.getElementById("stat-eligible-count").textContent = String(eligibleCount);
       document.getElementById("stat-conditional-count").textContent = String(conditionalCount);
-      document.getElementById("ami-percent-label").textContent = `${householdAmiPercent.toFixed(1)}% AMI`;
+      document.getElementById("ami-percent-label").textContent = hasIncome ? `${householdAmiPercent.toFixed(0)}% AMI` : "—";
 
-      // Update Progress Bar & Caps
-      const localProgs = countyData.localPrograms;
-      const lowCap = localProgs[0] ? localProgs[0].maxIncomeBySize[sizeVal] : Math.round(adjustedAmi100 * 0.70);
-      const highCap = localProgs[localProgs.length - 1] ? localProgs[localProgs.length - 1].maxIncomeBySize[sizeVal] : Math.round(adjustedAmi100 * 1.20);
-      document.getElementById("meter-low-label").innerHTML = `${escapeHtml(countyData.lowTierLabel || "70% FTHB")} (<span id="meter-70-cap">${formatCurrency(lowCap)}</span>)`;
-      document.getElementById("meter-high-label").innerHTML = `${escapeHtml(countyData.highTierLabel || "120% WDU")} (<span id="meter-120-cap">${formatCurrency(highCap)}</span>)`;
+      // AMI meter: 80% and 120% of household-adjusted median
+      const lowCap = Math.round(adjustedAmi100 * 0.8);
+      const highCap = Math.round(adjustedAmi100 * 1.2);
+      document.getElementById("meter-low-label").textContent = `80% AMI (${formatCurrency(lowCap)})`;
+      document.getElementById("meter-high-label").textContent = `120% AMI (${formatCurrency(highCap)})`;
+      document.getElementById("ami-progress-bar").style.width = `${Math.min(100, Math.max(2, (appState.annualIncome / Math.max(highCap, 1)) * 100))}%`;
 
-      const barPercent = Math.min(100, Math.max(4, (appState.annualIncome / Math.max(highCap, 1)) * 100));
-      document.getElementById("ami-progress-bar").style.width = `${barPercent}%`;
-
-      // Render Simulator
-      renderSimulator(programs, countyData);
-
-      // Filter Cards
-      const filteredPrograms = appState.activeFilter === "all"
-        ? programs
-        : programs.filter((p) => p.status === appState.activeFilter);
-
-      document.getElementById("visible-programs-count").textContent = `Showing ${filteredPrograms.length} of ${programs.length} programs`;
+      renderSimulator(programs, householdAmiPercent);
 
       const grid = document.getElementById("programs-grid");
-      grid.innerHTML = filteredPrograms.map((prog) => {
-        const badgeStyles = {
-          eligible: "bg-emerald-100 text-emerald-800 border-emerald-200",
-          conditional: "bg-amber-100 text-amber-800 border-amber-200",
-          ineligible: "bg-slate-100 text-slate-600 border-slate-200"
-        };
-        const badgeLabels = {
-          eligible: "Eligible Match",
-          conditional: "Conditional Match",
-          ineligible: "Out of Range"
-        };
-        const cardOpacity = prog.status === "ineligible" ? "opacity-80" : "";
+      if (!hasIncome) {
+        document.getElementById("visible-programs-count").textContent = `${programs.length} programs available to check`;
+        grid.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-700">Enter your income to check eligibility for ${programs.length} programs in ${escapeHtml(countyData.name)}.</div>`;
+        renderChecklist([]);
+        syncUrl();
+        return;
+      }
 
-        return `
-          <article class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-4 transition ${cardOpacity} print-shadow-none">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="space-y-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyles[prog.status]}">${badgeLabels[prog.status]}</span>
-                  <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(prog.scope)}</span>
-                </div>
-                <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(prog.name)}</h3>
-                <p class="text-xs font-medium text-slate-600">${escapeHtml(prog.type)}</p>
-              </div>
-              <div class="text-right">
-                <span class="inline-block px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-extrabold font-mono">${escapeHtml(prog.highlightValue)}</span>
-                <span class="block text-[11px] text-slate-500 mt-1 font-mono">${escapeHtml(prog.thresholdDisplay)}</span>
-              </div>
-            </div>
+      const filteredPrograms = appState.activeFilter === "all" ? programs : programs.filter((p) => p.status === appState.activeFilter);
+      document.getElementById("visible-programs-count").textContent = `Showing ${filteredPrograms.length} of ${programs.length} programs`;
 
-            <div class="p-3 rounded-xl ${prog.status === "eligible" ? "bg-emerald-50/70 border border-emerald-200/80 text-emerald-950" : prog.status === "conditional" ? "bg-amber-50/70 border border-amber-200/80 text-amber-950" : "bg-slate-50 border border-slate-200 text-slate-700"} text-xs leading-relaxed">
-              <strong>Assessment:</strong> ${escapeHtml(prog.statusReason)}
-            </div>
+      const badgeStyles = {
+        eligible: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        conditional: "bg-amber-100 text-amber-800 border-amber-200",
+        ineligible: "bg-slate-100 text-slate-600 border-slate-200"
+      };
+      const badgeLabels = { eligible: "Likely Eligible", conditional: "Conditional", ineligible: "Not Available / Out of Range" };
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-              <div>
-                <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Key Benefits</h4>
-                <ul class="space-y-1.5 text-xs text-slate-700">
-                  ${prog.benefits.map((b) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">•</span><span>${escapeHtml(b)}</span></li>`).join("")}
-                </ul>
+      grid.innerHTML = filteredPrograms.map((prog) => `
+        <article class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-4 transition ${prog.status === "ineligible" ? "opacity-80" : ""} print-shadow-none">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyles[prog.status]}">${badgeLabels[prog.status]}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(prog.scope)}</span>
               </div>
-              <div>
-                <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">How to Qualify &amp; Apply</h4>
-                <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside">
-                  ${prog.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
-                </ol>
-              </div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(prog.name)}</h3>
+              <p class="text-xs font-medium text-slate-600">${escapeHtml(prog.type)}</p>
             </div>
+            <div class="text-right">
+              <span class="inline-block px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-extrabold font-mono">${escapeHtml(prog.highlightValue)}</span>
+              <span class="block text-[11px] text-slate-500 mt-1 font-mono">${escapeHtml(prog.thresholdDisplay)}</span>
+            </div>
+          </div>
 
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 no-print">
-              <span class="text-[11px] text-slate-400">Official 2026 Program Guidelines</span>
-              <button type="button" data-prog-res="${escapeHtml(prog.id)}" class="prog-res-btn px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition cursor-pointer">
-                Official Portal &amp; Contacts &rarr;
-              </button>
+          <div class="p-3 rounded-xl ${prog.status === "eligible" ? "bg-emerald-50/70 border border-emerald-200/80 text-emerald-950" : prog.status === "conditional" ? "bg-amber-50/70 border border-amber-200/80 text-amber-950" : "bg-slate-50 border border-slate-200 text-slate-700"} text-xs leading-relaxed">
+            <strong>Assessment:</strong> ${escapeHtml(prog.statusReason)}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Key Benefits</h4>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                ${prog.benefits.map((b) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold" aria-hidden="true">•</span><span>${escapeHtml(b)}</span></li>`).join("")}
+              </ul>
             </div>
-          </article>
-        `;
-      }).join("");
+            <div>
+              <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">How to Qualify &amp; Apply</h4>
+              <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside">
+                ${prog.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+              </ol>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <a href="${escapeHtml(prog.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2">Official program page ↗ <span class="text-slate-400 no-underline">(checked ${escapeHtml(DATA_VERIFIED)})</span></a>
+            <button type="button" data-prog-res="${escapeHtml(prog.id)}" class="prog-res-btn no-print px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition cursor-pointer">
+              Contacts &rarr;
+            </button>
+          </div>
+        </article>
+      `).join("");
 
       grid.querySelectorAll(".prog-res-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openResourcesDrawer(btn.getAttribute("data-prog-res"));
-        });
+        btn.addEventListener("click", () => openResourcesDrawer(btn.getAttribute("data-prog-res")));
       });
 
       renderChecklist(programs);
+      syncUrl();
+    }
+
+    /**
+     * ============================================================================
+     * SHAREABLE URL STATE (name is never put in the URL)
+     * ============================================================================
+     */
+    const URL_KEYS = {
+      i: ["annualIncome", Number], h: ["householdSize", Number], c: ["selectedCounty", String],
+      f: ["isFirstTimeBuyer", (v) => v === "1"], g: ["isFirstGenBuyer", (v) => v === "1"],
+      v: ["isVeteranOrMilitary", (v) => v === "1"], l: ["livesOrWorksLocal", (v) => v === "1"],
+      d: ["hasEligibleDependents", (v) => v === "1"], p: ["targetHomePrice", Number],
+      s: ["creditScoreTier", Number], t: ["loanType", String], sv: ["cashSavings", Number],
+      db: ["monthlyDebts", Number], r: ["baseRate", Number], sp: ["includeSparc", (v) => v === "1"],
+      m: ["simPath", String]
+    };
+
+    function syncUrl() {
+      const params = new URLSearchParams();
+      Object.entries(URL_KEYS).forEach(([key, [field]]) => {
+        const val = appState[field];
+        params.set(key, typeof val === "boolean" ? (val ? "1" : "0") : String(val));
+      });
+      try { history.replaceState(null, "", `#${params.toString()}`); } catch (e) { /* ignore */ }
+    }
+
+    function loadFromUrl() {
+      if (!location.hash || location.hash.length < 2) return;
+      const params = new URLSearchParams(location.hash.slice(1));
+      const counties = HOUSING_REGISTRY.VA.counties;
+      Object.entries(URL_KEYS).forEach(([key, [field, parse]]) => {
+        if (!params.has(key)) return;
+        const val = parse(params.get(key));
+        if (typeof val === "number" && !Number.isFinite(val)) return;
+        appState[field] = val;
+      });
+      if (!counties[appState.selectedCounty]) appState.selectedCounty = "fairfax";
+      appState.householdSize = Math.min(8, Math.max(1, Math.round(appState.householdSize) || 2));
+      appState.annualIncome = Math.max(0, appState.annualIncome);
+      appState.targetHomePrice = Math.min(800000, Math.max(150000, appState.targetHomePrice));
+      if (![620, 640, 680].includes(appState.creditScoreTier)) appState.creditScoreTier = 680;
+      if (!["fha", "conv"].includes(appState.loanType)) appState.loanType = "fha";
+      if (!["open_market", "below_market"].includes(appState.simPath)) appState.simPath = "open_market";
+    }
+
+    function syncFormFromState() {
+      document.getElementById("annual-income").value = appState.annualIncome || "";
+      document.getElementById("household-size").value = String(appState.householdSize);
+      document.getElementById("qual-first-gen").checked = appState.isFirstGenBuyer;
+      document.getElementById("qual-veteran").checked = appState.isVeteranOrMilitary;
+      document.getElementById("qual-live-work-local").checked = appState.livesOrWorksLocal;
+      document.getElementById("qual-dependents").checked = appState.hasEligibleDependents;
+      document.getElementById("target-home-price").value = appState.targetHomePrice;
+      document.getElementById("cash-savings").value = appState.cashSavings;
+      document.getElementById("monthly-debts").value = appState.monthlyDebts;
+      document.getElementById("base-rate").value = appState.baseRate;
+      document.getElementById("include-sparc").checked = appState.includeSparc;
+      setFthbToggle();
+      setCreditButtons();
+    }
+
+    function setFthbToggle() {
+      const toggle = document.getElementById("first-time-toggle");
+      const knob = document.getElementById("first-time-knob");
+      toggle.setAttribute("aria-checked", String(appState.isFirstTimeBuyer));
+      toggle.classList.toggle("bg-emerald-600", appState.isFirstTimeBuyer);
+      toggle.classList.toggle("bg-slate-300", !appState.isFirstTimeBuyer);
+      knob.classList.toggle("translate-x-5", appState.isFirstTimeBuyer);
+      knob.classList.toggle("translate-x-0", !appState.isFirstTimeBuyer);
+    }
+
+    function setCreditButtons() {
+      document.querySelectorAll(".credit-tier-btn").forEach((b) => {
+        const active = Number(b.getAttribute("data-credit-tier")) === appState.creditScoreTier;
+        b.setAttribute("aria-pressed", String(active));
+        b.className = active
+          ? "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer"
+          : "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
+      });
     }
 
     /**
@@ -1441,62 +1736,50 @@
      * ============================================================================
      */
     window.addEventListener("DOMContentLoaded", () => {
+      loadFromUrl();
       populateLocationSelects();
+      syncFormFromState();
+      document.querySelectorAll(".data-verified-date").forEach((el) => { el.textContent = DATA_VERIFIED; });
+
+      const numberInput = (id, field, { min = 0, fallback = 0 } = {}) => {
+        document.getElementById(id).addEventListener("input", (e) => {
+          const n = Number(e.target.value);
+          appState[field] = Number.isFinite(n) && e.target.value !== "" ? Math.max(min, n) : fallback;
+          updateDashboard();
+        });
+      };
 
       document.getElementById("buyer-name").addEventListener("input", (e) => {
         appState.fullName = e.target.value;
         updateDashboard();
       });
-
-      document.getElementById("annual-income").addEventListener("input", (e) => {
-        appState.annualIncome = Math.max(0, Number(e.target.value) || 0);
-        updateDashboard();
-      });
+      numberInput("annual-income", "annualIncome");
+      numberInput("cash-savings", "cashSavings");
+      numberInput("monthly-debts", "monthlyDebts");
+      numberInput("base-rate", "baseRate", { fallback: 6.25 });
 
       document.getElementById("household-size").addEventListener("change", (e) => {
         appState.householdSize = Number(e.target.value) || 1;
         updateDashboard();
       });
-
       document.getElementById("county-select").addEventListener("change", (e) => {
         appState.selectedCounty = e.target.value;
         updateDashboard();
       });
 
-      const fthbToggle = document.getElementById("first-time-toggle");
-      const fthbKnob = document.getElementById("first-time-knob");
-      fthbToggle.addEventListener("click", () => {
+      document.getElementById("first-time-toggle").addEventListener("click", () => {
         appState.isFirstTimeBuyer = !appState.isFirstTimeBuyer;
-        fthbToggle.setAttribute("aria-checked", String(appState.isFirstTimeBuyer));
-        if (appState.isFirstTimeBuyer) {
-          fthbToggle.classList.remove("bg-slate-300");
-          fthbToggle.classList.add("bg-emerald-600");
-          fthbKnob.classList.remove("translate-x-0");
-          fthbKnob.classList.add("translate-x-5");
-        } else {
-          fthbToggle.classList.remove("bg-emerald-600");
-          fthbToggle.classList.add("bg-slate-300");
-          fthbKnob.classList.remove("translate-x-5");
-          fthbKnob.classList.add("translate-x-0");
-        }
+        setFthbToggle();
         updateDashboard();
       });
 
-      document.getElementById("qual-first-gen").addEventListener("change", (e) => {
-        appState.isFirstGenBuyer = e.target.checked;
-        updateDashboard();
-      });
-      document.getElementById("qual-veteran").addEventListener("change", (e) => {
-        appState.isVeteranOrMilitary = e.target.checked;
-        updateDashboard();
-      });
-      document.getElementById("qual-live-work-local").addEventListener("change", (e) => {
-        appState.livesOrWorksLocal = e.target.checked;
-        updateDashboard();
-      });
-      document.getElementById("qual-dependents").addEventListener("change", (e) => {
-        appState.hasEligibleDependents = e.target.checked;
-        updateDashboard();
+      [["qual-first-gen", "isFirstGenBuyer"], ["qual-veteran", "isVeteranOrMilitary"],
+       ["qual-live-work-local", "livesOrWorksLocal"], ["qual-dependents", "hasEligibleDependents"],
+       ["include-sparc", "includeSparc"]].forEach(([id, field]) => {
+        document.getElementById(id).addEventListener("change", (e) => {
+          appState[field] = e.target.checked;
+          updateDashboard();
+        });
       });
 
       document.getElementById("target-home-price").addEventListener("input", (e) => {
@@ -1507,10 +1790,14 @@
       document.querySelectorAll(".credit-tier-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           appState.creditScoreTier = Number(btn.getAttribute("data-credit-tier"));
-          document.querySelectorAll(".credit-tier-btn").forEach((b) => {
-            b.className = "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
-          });
-          btn.className = "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer";
+          setCreditButtons();
+          updateDashboard();
+        });
+      });
+
+      document.querySelectorAll(".loan-type-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.loanType = btn.getAttribute("data-loan-type");
           updateDashboard();
         });
       });
@@ -1530,8 +1817,10 @@
         tab.addEventListener("click", () => {
           appState.activeFilter = tab.getAttribute("data-filter");
           document.querySelectorAll(".filter-tab").forEach((t) => {
+            t.setAttribute("aria-pressed", "false");
             t.className = "filter-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
           });
+          tab.setAttribute("aria-pressed", "true");
           tab.className = "filter-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white cursor-pointer";
           updateDashboard();
         });
@@ -1540,6 +1829,9 @@
       document.getElementById("open-resources-btn").addEventListener("click", () => openResourcesDrawer(null));
       document.getElementById("close-resources-btn").addEventListener("click", closeResourcesDrawer);
       document.getElementById("resources-drawer-backdrop").addEventListener("click", closeResourcesDrawer);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeResourcesDrawer();
+      });
 
       document.querySelectorAll(".res-filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1554,6 +1846,16 @@
       });
 
       document.getElementById("print-summary-btn").addEventListener("click", () => window.print());
+      document.getElementById("copy-link-btn").addEventListener("click", async () => {
+        const btn = document.getElementById("copy-link-btn");
+        try {
+          await navigator.clipboard.writeText(location.href);
+          btn.textContent = "Link copied";
+        } catch (e) {
+          btn.textContent = "Copy from address bar";
+        }
+        setTimeout(() => { btn.textContent = "Copy share link"; }, 2000);
+      });
 
       updateDashboard();
     });
