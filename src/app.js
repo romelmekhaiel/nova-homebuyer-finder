@@ -29,7 +29,7 @@
      */
     const appState = {
       fullName: "",
-      annualIncome: 92000,
+      annualIncome: 0,
       householdSize: 2,
       selectedState: "VA",
       selectedCounty: SITE.counties[PAGE.county] ? PAGE.county : "fairfax",
@@ -41,8 +41,8 @@
       targetHomePrice: 425000,
       creditScoreTier: 680,
       loanType: "fha",
-      cashSavings: 15000,
-      monthlyDebts: 400,
+      cashSavings: 0,
+      monthlyDebts: 0,
       baseRate: SIM_ASSUMPTIONS.defaultRate,
       includeSparc: false,
       simPath: "open_market",
@@ -367,7 +367,9 @@
             <span class="text-[11px] font-semibold text-slate-500 block">Est. cash to close</span>
             <span class="text-lg sm:text-xl font-extrabold text-slate-900 font-mono">${formatCurrency(r.cashToClose)}</span>
             <span class="text-[11px] text-slate-500 block mt-0.5">vs. ${formatCurrency(r.cashNeededWithoutAid)} without aid</span>
-            ${r.shortfall > 0
+            ${appState.cashSavings <= 0
+              ? `<span class="text-[11px] text-slate-500 block mt-1">Enter the cash you can put in to compare</span>`
+              : r.shortfall > 0
               ? `<span class="text-[11px] font-semibold text-rose-700 block mt-1">${formatCurrency(r.shortfall)} more than your savings</span>`
               : `<span class="text-[11px] font-semibold text-emerald-700 block mt-1">Covered by your savings</span>`}
           </div>
@@ -569,8 +571,10 @@
       document.getElementById("hero-subtext").textContent = hasIncome
         ? `Based on ${formatCurrency(appState.annualIncome)} household income for a ${sizeVal}-person household (about ${householdAmiPercent.toFixed(0)}% of area median income for your household size).`
         : "Enter your gross annual household income to see which programs fit.";
-      document.getElementById("income-error").classList.toggle("hidden", hasIncome);
-      document.getElementById("annual-income").setAttribute("aria-invalid", String(!hasIncome));
+      // Only flag a missing income after the person has typed in the field.
+      const showIncomeError = !hasIncome && incomeTouched;
+      document.getElementById("income-error").classList.toggle("hidden", !showIncomeError);
+      document.getElementById("annual-income").setAttribute("aria-invalid", String(showIncomeError));
 
       const eligibleCount = hasIncome ? programs.filter((p) => p.status === "eligible").length : 0;
       const conditionalCount = hasIncome ? programs.filter((p) => p.status === "conditional").length : 0;
@@ -674,17 +678,25 @@
       m: ["simPath", String]
     };
 
-    // County lives in the path (/fairfax-county/); everything else in ?query.
-    // Only values that differ from the defaults are written, so links stay short.
+    // Privacy: the address bar only ever shows the county page (/fairfax-county/).
+    // Income and other inputs go into a link ONLY when the person clicks
+    // "Copy share link". Links that arrive with inputs are applied, then the
+    // numbers are removed from the address bar so they aren't re-shared by accident.
     const DEFAULT_STATE = { ...appState };
-    let urlSyncEnabled = false;
+    let incomeTouched = false;
 
     function countyPath(countyId) {
       return `${BASE_PATH}${SITE.counties[countyId].slug}/`;
     }
 
     function syncUrl() {
-      if (!urlSyncEnabled) return;
+      const target = countyPath(appState.selectedCounty);
+      const onHomePage = location.pathname === BASE_PATH && appState.selectedCounty === DEFAULT_STATE.selectedCounty;
+      if (onHomePage || (location.pathname === target && !location.search && !location.hash)) return;
+      try { history.replaceState(null, "", target); } catch (e) { /* ignore */ }
+    }
+
+    function buildShareUrl() {
       const params = new URLSearchParams();
       Object.entries(URL_KEYS).forEach(([key, [field]]) => {
         if (field === "selectedCounty") return;
@@ -693,7 +705,7 @@
         params.set(key, typeof val === "boolean" ? (val ? "1" : "0") : String(val));
       });
       const query = params.toString();
-      try { history.replaceState(null, "", `${countyPath(appState.selectedCounty)}${query ? "?" + query : ""}`); } catch (e) { /* ignore */ }
+      return `${location.origin}${countyPath(appState.selectedCounty)}${query ? "?" + query : ""}`;
     }
 
     function loadFromUrl() {
@@ -715,9 +727,7 @@
       if (![620, 640, 680].includes(appState.creditScoreTier)) appState.creditScoreTier = 680;
       if (!["fha", "conv"].includes(appState.loanType)) appState.loanType = "fha";
       if (!["open_market", "below_market"].includes(appState.simPath)) appState.simPath = "open_market";
-      if (location.hash.length > 1 && location.search.length <= 1) {
-        urlSyncEnabled = true;   // rewrite a legacy #link into the new ?format
-      }
+      if (appState.annualIncome > 0) incomeTouched = true;
     }
 
     /**
@@ -771,8 +781,8 @@
       document.getElementById("qual-live-work-local").checked = appState.livesOrWorksLocal;
       document.getElementById("qual-dependents").checked = appState.hasEligibleDependents;
       document.getElementById("target-home-price").value = appState.targetHomePrice;
-      document.getElementById("cash-savings").value = appState.cashSavings;
-      document.getElementById("monthly-debts").value = appState.monthlyDebts;
+      document.getElementById("cash-savings").value = appState.cashSavings || "";
+      document.getElementById("monthly-debts").value = appState.monthlyDebts || "";
       document.getElementById("base-rate").value = appState.baseRate;
       document.getElementById("include-sparc").checked = appState.includeSparc;
       setFthbToggle();
@@ -833,7 +843,6 @@
       });
       document.getElementById("county-select").addEventListener("change", (e) => {
         appState.selectedCounty = e.target.value;
-        urlSyncEnabled = true;
         updateDashboard();
       });
 
@@ -919,23 +928,24 @@
       document.getElementById("print-summary-btn").addEventListener("click", printReport);
       document.getElementById("print-report-btn").addEventListener("click", printReport);
       window.addEventListener("beforeprint", buildPrintSummary);
-      // Any user edit turns on URL syncing (keeps first-visit URLs clean).
-      document.querySelector("main").addEventListener("input", () => { urlSyncEnabled = true; }, true);
-      document.querySelector("main").addEventListener("click", (e) => { if (e.target.closest("button")) urlSyncEnabled = true; }, true);
-      document.getElementById("copy-link-btn").addEventListener("click", async () => {
-        const btn = document.getElementById("copy-link-btn");
-        try {
-          await navigator.clipboard.writeText(location.href);
-          btn.textContent = "Link copied";
-        } catch (e) {
-          btn.textContent = "Copy from address bar";
-        }
-        setTimeout(() => { btn.textContent = "Copy share link"; }, 2000);
+      document.getElementById("annual-income").addEventListener("input", () => { incomeTouched = true; }, true);
+      document.querySelectorAll(".copy-link-btn").forEach((btn) => {
+        const label = btn.textContent;
+        btn.addEventListener("click", async () => {
+          const url = buildShareUrl();
+          try {
+            await navigator.clipboard.writeText(url);
+            btn.textContent = "Link copied — it includes your numbers";
+          } catch (e) {
+            window.prompt("Copy this link (it includes your numbers):", url);
+          }
+          setTimeout(() => { btn.textContent = label; }, 3000);
+        });
       });
 
       updateDashboard();
     });
 
     // Read-only hook for automated tests (tests/e2e.py). Not used by the page.
-    window.__novaApp = { appState, evaluateEligibility, runSimulation, updateDashboard, buildPrintSummary };
+    window.__novaApp = { appState, evaluateEligibility, runSimulation, updateDashboard, buildPrintSummary, buildShareUrl };
 })();

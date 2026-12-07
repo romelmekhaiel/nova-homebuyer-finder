@@ -41,7 +41,7 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <button id="copy-link-btn" type="button" class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Copy share link</button>
+        <button id="copy-link-btn" type="button" title="Creates a link that includes the numbers you entered" class="copy-link-btn hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Copy share link</button>
         <button id="open-resources-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition cursor-pointer flex items-center gap-1.5">
           <span>Official Portals &amp; Contacts</span>
         </button>
@@ -73,7 +73,7 @@
       <strong>Estimates only — not a loan approval or financial advice.</strong>
       Program details were checked against official agency pages on <span class="data-verified-date">{{VERIFIED_LONG}}</span>, but limits, funding and availability change often.
       Confirm everything with the program and a Virginia Housing-approved lender before you make decisions.
-      The form starts with <em>sample</em> numbers; replace them with your own.
+      Nothing you enter is saved or sent anywhere; it stays in this browser tab. Your numbers only go into a link if you click <strong>Copy share link</strong>.
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Left Column: Buyer Profile & Household Inputs -->
@@ -92,7 +92,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
             <div>
               <label for="annual-income" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Gross Annual Household Income ($)</label>
-              <input id="annual-income" type="number" inputmode="numeric" min="0" step="1000" value="92000" aria-describedby="income-help income-error" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="annual-income" type="number" inputmode="numeric" min="0" step="1000" value="" placeholder="e.g. 92000" aria-describedby="income-help income-error" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <p id="income-help" class="text-[11px] text-slate-500 mt-1">Before taxes, for everyone 18+ who will live in the home.</p>
               <p id="income-error" class="hidden text-[11px] font-semibold text-rose-700 mt-1" role="alert">Enter an income greater than $0.</p>
             </div>
@@ -304,11 +304,11 @@
             </div>
             <div>
               <label for="cash-savings" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Cash You Can Put In ($)</label>
-              <input id="cash-savings" type="number" inputmode="numeric" min="0" step="500" value="15000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="cash-savings" type="number" inputmode="numeric" min="0" step="500" value="" placeholder="e.g. 15000" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
               <label for="monthly-debts" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Monthly Debt Payments ($)</label>
-              <input id="monthly-debts" type="number" inputmode="numeric" min="0" step="50" value="400" aria-describedby="debts-help" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="monthly-debts" type="number" inputmode="numeric" min="0" step="50" value="" placeholder="e.g. 400" aria-describedby="debts-help" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <p id="debts-help" class="text-[11px] text-slate-500 mt-1">Car, student loans, card minimums</p>
             </div>
             <div>
@@ -326,11 +326,14 @@
           <div id="simulator-output-card" class="rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/50 p-4 sm:p-5 space-y-4"></div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 no-print">
-            <p class="text-xs text-slate-500">Save your inputs, estimate and matching programs as a PDF to share with a lender or housing counselor.</p>
-            <button id="print-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-emerald-700 transition cursor-pointer">
-              <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
-              Download / Print Report
-            </button>
+            <p class="text-xs text-slate-500">Save a PDF for a lender or housing counselor, or copy a link that reopens these numbers.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" title="Creates a link that includes the numbers you entered" class="copy-link-btn inline-flex items-center px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-sm font-bold hover:bg-slate-100 transition cursor-pointer">Copy share link</button>
+              <button id="print-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-emerald-700 transition cursor-pointer">
+                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+                Download / Print Report
+              </button>
+            </div>
           </div>
         </div>
 
