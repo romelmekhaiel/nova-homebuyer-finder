@@ -106,7 +106,7 @@
         "heading": "Public Employee Grant, ADUs and SPARC",
         "paragraphs": [
           "The Public Employee Homeownership Grant (PEG) provides $25,000, structured as a secured loan forgiven over five years, to employees working at least 20 hours a week for Loudoun County Government, the Courts and Constitutional Officers, or Loudoun County Public Schools, with incomes from $49,850 to $116,300.",
-          "Loudoun's Affordable Dwelling Unit program sells price-controlled homes to lower-income buyers who live or work in the county, and DPCC can be used on ADUs. Loudoun has also sponsored SPARC, a 1% interest rate reduction from Virginia Housing, but the County reports that SPARC funding for fiscal year 2026 is not available."
+          "Loudoun's Affordable Dwelling Unit program sells price-controlled homes to lower-income buyers who live or work in the county, and DPCC can be used on ADUs. Loudoun also sponsors SPARC, a 1% interest rate reduction on Virginia Housing loans for first-time buyers who live or work in the county. The County's SPARC page lists its fiscal year 2025 allotment but not how much remains, so ask a Virginia Housing lender before counting on it."
         ]
       },
       {
@@ -132,7 +132,7 @@
       },
       {
         "q": "Is Loudoun's SPARC rate reduction available?",
-        "a": "Loudoun reports that SPARC funding for fiscal year 2026 is not available. Check the County's SPARC page for a new allocation."
+        "a": "Possibly. The County's SPARC page lists its fiscal year 2025 allotment but doesn't say whether funds remain. A Virginia Housing-approved lender can check and reserve SPARC funds for you."
       },
       {
         "q": "Do I need to live in Loudoun County to get help?",
@@ -238,27 +238,27 @@
   },
   "alexandria": {
     "title": "Alexandria, VA First-Time Homebuyer Programs: FHAP & SPARC (2026)",
-    "description": "City of Alexandria homebuyer help: Flexible Homeownership Assistance Program loans up to $50,000, City SPARC rate reductions and Virginia Housing grants.",
+    "description": "City of Alexandria homebuyer help: FHAP loans up to $50,000 for the City's affordable homes, City SPARC rate reductions and Virginia Housing grants.",
     "h1": "City of Alexandria First-Time Homebuyer Assistance",
     "lead": "Check eligibility for Alexandria's Flexible Homeownership Assistance Program, City SPARC and Virginia Housing grants, and estimate your payment.",
     "sections": [
       {
         "heading": "Flexible Homeownership Assistance Program (FHAP)",
         "paragraphs": [
-          "The City of Alexandria's main program for first-time buyers is the Flexible Homeownership Assistance Program. FHAP provides a deferred, shared-equity second loan of up to $50,000, with a $40,000 maximum in its lower tier, and no monthly payments. The amount is based on need: the City looks at the price you can afford and the largest first mortgage you can carry, and fills part of the gap.",
+          "The City of Alexandria's main program for first-time buyers is the Flexible Homeownership Assistance Program. It is tied to the City's own affordable homes: FHAP is used to buy through the Affordable Set-Aside, Neighborhood Stabilization or Resale Restricted homeownership programs, not for market-rate listings. FHAP provides a deferred, shared-equity second loan of up to $50,000, with a $40,000 maximum in its lower tier, and no monthly payments. The amount is based on need: the City looks at the price you can afford and the largest first mortgage you can carry, and fills part of the gap.",
           "FHAP is for first-time buyers with incomes at or below 80% of area median income who live or work in the City of Alexandria. You contribute at least $2,000 to $3,000 of your own money toward the down payment and settlement costs, complete a HUD-approved homebuyer course, and apply through a City-approved lender."
         ]
       },
       {
         "heading": "City SPARC and Virginia Housing",
         "paragraphs": [
-          "Alexandria also sponsors SPARC, which reduces the interest rate on a Virginia Housing first mortgage by one percentage point. SPARC funds are limited and each reservation is approved by the City, so ask your lender early. FHAP can be combined with City SPARC and with the Virginia Housing Down Payment Assistance Grant, which is available to households earning up to $148,000 (1–2 people) or $174,000 (3 or more) on homes up to $800,000."
+          "Alexandria also sponsors SPARC, which reduces the interest rate on a Virginia Housing first mortgage by one percentage point. In late 2026 the City announced that SPARC funds are available, and each reservation is approved by the City, so ask your lender early. SPARC reservations are made only after you have a ratified sales contract. FHAP can be combined with City SPARC and with the Virginia Housing Down Payment Assistance Grant, which is available to households earning up to $148,000 (1–2 people) or $174,000 (3 or more) on homes up to $800,000."
         ]
       },
       {
         "heading": "Planning your costs",
         "paragraphs": [
-          "The City's real estate tax rate for calendar year 2026 is $1.135 per $100 of assessed value, among the highest in the region, so it adds noticeably to the monthly payment. Many homes in the price range served by FHAP are condominiums with association fees. Enter those costs and your own rate quote in the estimator above to see whether the payment fits your budget.",
+          "The City's real estate tax rate for calendar year 2026 is $1.135 per $100 of assessed value, among the highest in the region, so it adds noticeably to the monthly payment. Many of the City's affordable for-sale homes are condominiums with association fees. Enter those costs and your own rate quote in the estimator above to see whether the payment fits your budget.",
           "A typical path: complete a HUD-approved homebuyer course, get pre-approved by a City-approved lender that also offers Virginia Housing loans, confirm with the Office of Housing that FHAP and SPARC funds are available, and only then make offers. Because FHAP is a shared-equity loan, the City receives a share of the home's value when you sell or refinance, so ask how that share is calculated before you sign."
         ]
       }
@@ -267,6 +267,10 @@
       {
         "q": "How much is Alexandria's Flexible Homeownership Assistance Program loan?",
         "a": "Up to $50,000, or up to $40,000 in the lower tier, based on need. It is a deferred shared-equity loan with no monthly payments."
+      },
+      {
+        "q": "Can I use FHAP to buy any home in Alexandria?",
+        "a": "No. FHAP is for homes bought through the City's affordable homeownership programs: Affordable Set-Aside, Neighborhood Stabilization and Resale Restricted homes. For market-rate homes, look at City SPARC and the Virginia Housing DPA Grant."
       },
       {
         "q": "Do I need to live in Alexandria to qualify for FHAP?",
@@ -279,6 +283,186 @@
       {
         "q": "What is the City of Alexandria real estate tax rate?",
         "a": "$1.135 per $100 of assessed value for calendar year 2026."
+      }
+    ]
+  },
+  "fairfax_city": {
+    "title": "City of Fairfax First-Time Homebuyer Programs & Grants (2026)",
+    "description": "City of Fairfax homebuyer help: affordable homes through Fairfax County's FTHB program, Virginia Housing grants, income limits and the 2026 tax rate.",
+    "h1": "City of Fairfax First-Time Homebuyer Assistance",
+    "lead": "See which Virginia Housing grants and affordable-home programs apply to a purchase in the City of Fairfax, and estimate your payment with the City's tax rate.",
+    "sections": [
+      {
+        "heading": "How homebuyer help works in the City of Fairfax",
+        "paragraphs": [
+          "The City of Fairfax is an independent city surrounded by Fairfax County, and that matters for homebuyer programs. The City does not run its own down payment program. Instead, its for-sale affordable homes are administered by Fairfax County's Department of Housing and Community Development, and the City sends buyers to the County's First-Time Homebuyers Program for details.",
+          "That program sells price-controlled homes to first-time buyers earning up to 70% of area median income — $93,000 for a two-person household in 2026 — with a minimum household income of $25,000. Buyers need a 2% down payment, closing costs and at least one month of savings, and the homes carry 30-year resale and occupancy controls. The City's most recent for-sale affordable homes, five townhomes at Sutton Heights on Pickett Road, have sold, so watch the County's listings page for new City homes."
+        ]
+      },
+      {
+        "heading": "Statewide help you can use",
+        "paragraphs": [
+          "Most City of Fairfax buyers will rely on Virginia Housing. Its main tool is the Virginia Housing Down Payment Assistance Grant — 2.5% of the price with an FHA bond loan or 2% with a Conventional bond loan — for households earning up to $148,000 (1–2 people) or $174,000 (3 or more) on homes up to $800,000. Households that don't qualify for the grant, or repeat buyers, can look at the Virginia Housing Plus Second Mortgage, which covers the down payment as a 30-year loan and has higher income limits of $186,000 and $217,000.",
+          "Fairfax County's Down Payment Loan, launched in April 2026, is a shared-equity loan for first-time buyers at or below 80% of area median income. Its page does not say whether homes inside the City qualify, so ask FCDPL@fairfaxcounty.gov before you count on it."
+        ]
+      },
+      {
+        "heading": "Costs and next steps",
+        "paragraphs": [
+          "The City's real estate tax rate is $1.0725 per $100 of assessed value, effective January 1, 2026, which the estimator above includes in your monthly payment. The City adopted an Affordable Housing Strategic Plan in November 2025, so new programs may follow; until then, start with the free Virginia Housing homebuyer class, a Virginia Housing-approved lender and, if you want one-on-one help, a free HUD-approved housing counselor."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does the City of Fairfax have its own first-time homebuyer program?",
+        "a": "Not a separate one. The City's for-sale affordable homes are administered by Fairfax County's Department of Housing and Community Development through the County's First-Time Homebuyers Program. Contact FTHBhomeownership@fairfaxcounty.gov or 703-246-5087."
+      },
+      {
+        "q": "Can I use the Fairfax County Down Payment Loan in the City of Fairfax?",
+        "a": "The County's program page does not say whether homes in the City qualify. Ask FCDPL@fairfaxcounty.gov before you rely on it."
+      },
+      {
+        "q": "What is the City of Fairfax real estate tax rate?",
+        "a": "$1.0725 per $100 of assessed value, effective January 1, 2026."
+      },
+      {
+        "q": "Can I get the Virginia Housing grant in the City of Fairfax?",
+        "a": "Yes, if you qualify. The DPA Grant is statewide: 2.5% with an FHA bond loan or 2% with a Conventional bond loan, for household incomes up to $148,000 (1–2 people) or $174,000 (3 or more)."
+      }
+    ]
+  },
+  "falls_church": {
+    "title": "Falls Church First-Time Homebuyer Programs: Affordable Homeownership (2026)",
+    "description": "City of Falls Church homebuyer help: below-market homes through the Affordable Homeownership Program (50%–120% AMI), Virginia Housing grants and taxes.",
+    "h1": "City of Falls Church First-Time Homebuyer Assistance",
+    "lead": "Check the City of Falls Church Affordable Homeownership Program and Virginia Housing grants, and estimate your payment with the City's tax rate.",
+    "sections": [
+      {
+        "heading": "The Falls Church Affordable Homeownership Program",
+        "paragraphs": [
+          "Falls Church has the highest home values in Northern Virginia, so the City takes a different approach: instead of lending part of the down payment, it makes the house itself cheaper. Through the City of Falls Church Affordable Homeownership Program, The NHP Foundation buys homes in the City and resells them at a reduced price to first-time buyers. The program was funded with a $3.4 million grant from Virginia Housing's REACH program plus a $400,000 City match.",
+          "Buyers must earn between 50% and 120% of area median income, be first-time buyers with no current or recent ownership interest, live in the home, and be prequalified through Virginia Housing or a Virginia Housing-approved lender. Homes are offered by priority: seniors and people with disabilities who live or work in the City come first, then other people who live or work in the City, then everyone else. Resale and alterations are governed by affordability covenants."
+        ]
+      },
+      {
+        "heading": "What's available now",
+        "paragraphs": [
+          "In December 2026 the program's site listed a condominium and a single-family detached home as available, with four condos already sold and more homes planned over the next year. Listings come and go, so sign up for alerts on FallsChurchAHP.org. Note that the City's separate Affordable Dwelling Unit program is for rentals, not ownership."
+        ]
+      },
+      {
+        "heading": "Adding Virginia Housing help",
+        "paragraphs": [
+          "Buyers can combine a reduced-price home with the Virginia Housing Down Payment Assistance Grant — 2.5% of the price with an FHA bond loan or 2% with a Conventional bond loan — for households earning up to $148,000 (1–2 people) or $174,000 (3 or more) on homes up to $800,000. The Plus Second Mortgage is an alternative for households with higher incomes, up to $186,000 or $217,000, and it can't be combined with the grant.",
+          "The City's real estate tax rate for fiscal year 2027 is $1.18 per $100 of assessed value, down half a cent, and the estimator above uses it. Start with Virginia Housing's homebuyer class, which the program requires, and a Virginia Housing-approved lender so you're prequalified when a home you want is listed."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Who qualifies for the Falls Church Affordable Homeownership Program?",
+        "a": "First-time buyers earning 50% to 120% of area median income who will live in the home and are prequalified through Virginia Housing or a Virginia Housing-approved lender. Priority goes to people who live or work in the City, starting with seniors and people with disabilities."
+      },
+      {
+        "q": "How much below market are the homes?",
+        "a": "The NHP Foundation sets a reduced price for each home based on what qualified buyers can afford; the program site does not publish a fixed discount. Homes carry affordability covenants that limit resale."
+      },
+      {
+        "q": "Does Falls Church have ADUs for sale?",
+        "a": "The City's Affordable Dwelling Unit program is for rental apartments. For ownership, use the Affordable Homeownership Program."
+      },
+      {
+        "q": "What is the Falls Church real estate tax rate?",
+        "a": "$1.18 per $100 of assessed value for fiscal year 2027."
+      }
+    ]
+  },
+  "manassas": {
+    "title": "Manassas, VA First-Time Homebuyer Programs & Grants (2026)",
+    "description": "City of Manassas homebuyer help: the Prince William Area First-Time Homebuyer Program, Virginia Housing grants, income limits and the 2026 tax rate.",
+    "h1": "City of Manassas First-Time Homebuyer Assistance",
+    "lead": "See which programs fit a home purchase in the City of Manassas, from the Prince William Area First-Time Homebuyer Program to Virginia Housing grants.",
+    "sections": [
+      {
+        "heading": "Local help: the Prince William Area program",
+        "paragraphs": [
+          "The Prince William Area First-Time Homebuyer Program, run by Prince William County's Office of Housing and Community Development, serves buyers in the City of Manassas as well as Prince William County and Manassas Park. It provides down payment and closing cost help as a deferred second loan funded by federal HOME dollars, for first-time buyers at or below 80% of area median income — $104,900 for a two-person household and $131,100 for four in 2026. You must live or work in Prince William County, Manassas or Manassas Park and buy in the program area. Applicants can't have owned a home in the last three years and need a credit score that meets Virginia Housing's minimum.",
+          "Applications are accepted during open application periods and are subject to funding; once the year's money is used, approved applications close. Because the timing matters, call the program at 703-492-2303 before you start shopping, complete a homebuyer seminar, and get pre-approved by a participating lender so you're ready when a window opens."
+        ]
+      },
+      {
+        "heading": "Virginia Housing grants and loans",
+        "paragraphs": [
+          "Manassas buyers can also use the Virginia Housing Down Payment Assistance Grant — 2.5% of the price with an FHA bond loan or 2% with a Conventional bond loan — for households earning up to $148,000 (1–2 people) or $174,000 (3 or more) on homes up to $800,000. If your income is above the grant limit or you've owned before, the Plus Second Mortgage covers the down payment as a 30-year loan, with income limits of $186,000 and $217,000. The grant and the Plus Second can't be combined; the comparison above shows which leaves you with less to repay."
+        ]
+      },
+      {
+        "heading": "Taxes and budgeting",
+        "paragraphs": [
+          "The City of Manassas adopted a fiscal year 2027 real estate tax rate of $1.24 per $100 of assessed value, made up of a $1.05 general rate and a $0.19 fire and rescue levy. The rate dropped two cents, but rising assessments still raised the average bill. The estimator above uses the full $1.24 rate, so your payment estimate includes the levy.",
+          "Before you make offers, use the max-price tool above to see what your income supports at 43% to 45% debt-to-income, then confirm with a Virginia Housing-approved lender."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Manassas covered by the Prince William first-time homebuyer program?",
+        "a": "Yes. The Prince William Area First-Time Homebuyer Program covers Prince William County, the City of Manassas and the City of Manassas Park."
+      },
+      {
+        "q": "What is the income limit for the Prince William Area program in Manassas?",
+        "a": "80% of area median income: $91,750 for one person, $104,900 for two, $118,000 for three and $131,100 for four in 2026."
+      },
+      {
+        "q": "What is the City of Manassas real estate tax rate?",
+        "a": "$1.24 per $100 of assessed value for fiscal year 2027, including a $0.19 fire and rescue levy."
+      },
+      {
+        "q": "Is the program taking applications now?",
+        "a": "It accepts applications during open periods, subject to funding. Call the Office of Housing and Community Development at 703-492-2303 for the current status."
+      }
+    ]
+  },
+  "manassas_park": {
+    "title": "Manassas Park First-Time Homebuyer Programs & Grants (2026)",
+    "description": "City of Manassas Park homebuyer help: the Prince William Area First-Time Homebuyer Program, Virginia Housing grants, income limits and the FY2027 tax rate.",
+    "h1": "City of Manassas Park First-Time Homebuyer Assistance",
+    "lead": "Check the programs available for a home in Manassas Park and estimate your payment, including the City's real estate tax.",
+    "sections": [
+      {
+        "heading": "Local help: the Prince William Area program",
+        "paragraphs": [
+          "The Prince William Area First-Time Homebuyer Program, run by Prince William County's Office of Housing and Community Development, serves buyers in the City of Manassas Park along with Prince William County and the City of Manassas. It provides down payment and closing cost help as a deferred second loan funded by federal HOME dollars, for first-time buyers at or below 80% of area median income — $104,900 for a two-person household and $131,100 for four in 2026. You must live or work in Prince William County, Manassas or Manassas Park and buy in the program area. Applicants can't have owned a home in the last three years and need a credit score that meets Virginia Housing's minimum.",
+          "The program takes applications during open periods, subject to funding, and closes approved applications once the year's allocation is spent. Call 703-492-2303 for the current window, complete a homebuyer seminar, and line up a participating lender before you shop."
+        ]
+      },
+      {
+        "heading": "Virginia Housing grants and loans",
+        "paragraphs": [
+          "Statewide help is the other half of most Manassas Park purchases. Buyers can use the Virginia Housing Down Payment Assistance Grant — 2.5% of the price with an FHA bond loan or 2% with a Conventional bond loan — for households earning up to $148,000 (1–2 people) or $174,000 (3 or more) on homes up to $800,000. The Plus Second Mortgage is the alternative for higher incomes, up to $186,000 or $217,000, or for repeat buyers; it can't be combined with the grant."
+        ]
+      },
+      {
+        "heading": "Plan for the tax bill",
+        "paragraphs": [
+          "Manassas Park has one of the higher real estate tax rates in the region. For fiscal year 2027 the City cut its rate by two cents to about $1.375 per $100 of assessed value, but rising assessments meant the City projected an average single-family tax bill of about $7,300. That is a meaningful part of a monthly payment, so the estimator above includes it automatically.",
+          "Use the max-price tool to see what your income supports with taxes included, compare the grant and Plus Second paths side by side, and download the lender-ready summary to bring to a Virginia Housing-approved lender or a free HUD-approved housing counselor."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does the Prince William first-time homebuyer program cover Manassas Park?",
+        "a": "Yes. The Prince William Area First-Time Homebuyer Program covers Prince William County, the City of Manassas and the City of Manassas Park."
+      },
+      {
+        "q": "What is the Manassas Park real estate tax rate?",
+        "a": "About $1.375 per $100 of assessed value for fiscal year 2027, after a two-cent cut from $1.395."
+      },
+      {
+        "q": "What income limit applies in Manassas Park?",
+        "a": "For the Prince William Area program, 80% of area median income: $104,900 for two people and $131,100 for four in 2026. The Virginia Housing grant allows up to $148,000 (1–2 people) or $174,000 (3 or more)."
       }
     ]
   }

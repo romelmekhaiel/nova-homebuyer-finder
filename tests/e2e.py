@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "config/site.json").read_text())
 DATA = json.loads((ROOT / "data/counties.json").read_text())
 GUIDES = json.loads((ROOT / "content/guides.json").read_text())
+PROGRAM_PAGES = json.loads((ROOT / "content/programs.json").read_text())
 BASE = CONFIG["basePath"]
 CHROME = sys.argv[1] if len(sys.argv) > 1 else None
 
@@ -146,7 +147,7 @@ with sync_playwright() as p:
     check("va-housing-dpa" in s["eligible"] and "va-firsthome-dream" in s["ineligible"], "DPA eligible, FirstHome Dream closed")
     check(abs(s["sim"]["taxes"] - 425000 * 0.0112 / 12) < 1, "uses Fairfax $1.12 tax rate")
     s = scenario(BASE + "loudoun-county/", "Loudoun default", {})
-    check("ldn-dpcc" in s["eligible"] and "ldn-peg" in s["conditional"] and "ldn-sparc" in s["ineligible"], "Loudoun program statuses")
+    check("ldn-dpcc" in s["eligible"] and "ldn-peg" in s["conditional"] and "ldn-sparc" in s["conditional"], "Loudoun program statuses")
     check(abs(s["sim"]["taxes"] - 425000 * 0.00805 / 12) < 1, "uses Loudoun $0.805 tax rate")
     s = scenario(BASE + "arlington-county/", "Arlington $700k", {"targetHomePrice": 700000})
     check("arl-mipap" in s["ineligible"], "MIPAP blocked above $650k")
@@ -233,6 +234,67 @@ with sync_playwright() as p:
     n_all = page.evaluate("document.querySelectorAll('#partners-list .partner-card').length")
     check(n_all == 3 and page.evaluate("document.getElementById('partners-scope-btn').textContent") == "Show Prince William only", "toggle widens to all NoVA (still max 3)")
 
+    print("\n== Calculator upgrades ==")
+    open_page(BASE + "fairfax-county/")
+    st = page.evaluate("""() => ({
+      pending: [...document.querySelectorAll('#programs-grid [data-status=pending]')].length,
+      cards: document.querySelectorAll('#programs-grid > *').length,
+      text: document.getElementById('programs-grid').innerText,
+      comparison: document.getElementById('comparison-card').classList.contains('hidden')
+    })""")
+    check(st["cards"] > 0 and "Enter income to check" in st["text"] and "Likely Eligible" not in st["text"], f"before income: programs listed as pending ({st['cards']} cards), none marked eligible")
+    check(st["comparison"], "comparison hidden until income entered")
+    page.fill("#annual-income", "105000")
+    page.fill("#cash-savings", "30000")
+    page.fill("#monthly-debts", "400")
+    page.wait_for_timeout(200)
+    up = page.evaluate("""() => ({
+      badges: [...document.querySelectorAll('#programs-grid')].map(e => e.innerText)[0],
+      maxBtn: document.querySelector('[data-action=set-max-price]')?.dataset.price,
+      cmpVisible: !document.getElementById('comparison-card').classList.contains('hidden'),
+      cmpText: document.getElementById('comparison-card').innerText,
+      solve: [window.__novaApp.solveMaxPrice ? 1 : 0]
+    })""")
+    check(any(b in up["badges"] for b in ["Open", "Limited funds", "Confirm with lender"]), "funding status badges on program cards")
+    check(up["maxBtn"] and 200000 < int(up["maxBtn"]) < 900000, f"max affordable price button: ${up['maxBtn']}")
+    page.click("[data-action=set-max-price]")
+    page.wait_for_timeout(150)
+    price = page.evaluate("window.__novaApp.appState.targetHomePrice")
+    dti = page.evaluate("(() => { const a = window.__novaApp; const r = a.evaluateEligibility(); return a.runSimulation(r.programs, r.householdAmiPercent).backDti; })()")
+    check(str(price) == up["maxBtn"] and dti is not None and dti <= 43.5, f"using max price sets ${price}, DTI {dti and round(dti,1)}%")
+    check(up["cmpVisible"] and all(t in up["cmpText"] for t in ["DPA Grant", "Plus Second", "Cash to close", "after 5"]), "program comparison table with grant vs Plus Second")
+
+    print("\n== New jurisdictions ==")
+    for cid, shared in [("manassas", "pwc-fthb-home"), ("manassas_park", "pwc-fthb-home"), ("falls_church", "fc-ahp"), ("fairfax_city", "ffxcity-adu")]:
+        open_page(BASE + DATA["counties"][cid]["slug"] + "/")
+        ids = page.evaluate("window.__novaApp.evaluateEligibility().programs.map(p => p.id)")
+        check(shared in ids and "va-housing-dpa" in ids, f"{cid}: shows {shared} + statewide programs")
+    open_page(BASE + "alexandria/?i=90000&h=2")
+    fh = page.evaluate("""() => { const a = window.__novaApp; const r = a.evaluateEligibility();
+      const open = a.runSimulation(r.programs, r.householdAmiPercent, { path: 'open_market' });
+      const bmr = a.runSimulation(r.programs, r.householdAmiPercent, { path: 'below_market', price: 285000 });
+      return [open.localAmt, bmr.localAmt]; }""")
+    check(fh[0] == 0 and fh[1] > 0, f"Alexandria FHAP only on below-market path: {fh}")
+
+    print("\n== Program landing pages ==")
+    for pg in PROGRAM_PAGES:
+        path = BASE + f"programs/{pg['slug']}/"
+        open_page(path)
+        info = page.evaluate("""() => ({
+          title: document.title, h1: [...document.querySelectorAll('h1')].map(h => h.textContent.trim()),
+          county: document.getElementById('county-select').value,
+          first: document.querySelector('#programs-grid > *')?.innerText || '',
+          path: window.__novaApp.appState.simPath,
+          table: document.querySelectorAll('.guide table tbody tr').length,
+          ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'].map(n => n['@type']),
+          canonical: document.querySelector('link[rel=canonical]').href
+        })""")
+        prog_name = next(p["name"] for p in DATA["statewidePrograms"] + [x for c in DATA["counties"].values() for x in c["programs"]] if p["id"] == pg["programId"])
+        ok = (info["title"] == pg["title"] and info["h1"] == [pg["h1"]] and info["county"] == pg["county"]
+              and prog_name in info["first"] and info["table"] == 8 and "FAQPage" in info["ld"] and "BreadcrumbList" in info["ld"]
+              and urlparse(info["canonical"]).path == path and info["path"] == ("below_market" if pg.get("presetPath") == "below_market" else "open_market"))
+        check(ok, f"{pg['slug']}: SEO tags, focus program first, income table, preset path")
+
     print("\n== Print / PDF report ==")
     open_page(BASE + "fairfax-county/?i=105000&h=2&sv=30000")
     page.evaluate("window.__novaApp.buildPrintSummary()")
@@ -243,10 +305,13 @@ with sync_playwright() as p:
       text: document.getElementById('print-summary').innerText
     })""")
     check(vis["summary"] == "block" and vis["main"] == "none", "print shows only the report")
-    check("$105,000" in vis["text"] and "Estimated monthly payment" in vis["text"] and "Likely eligible" in vis["text"] and "not financial advice" in vis["text"], "report has inputs, payment, programs, disclaimer")
+    check(all(t in vis["text"] for t in ["Homebuyer Scenario for Your Lender", "$105,000", "Max price at 43% / 45% DTI", "Programs to discuss", "Questions for your lender", "Lender notes", "Not a loan application"]), "lender packet has scenario, max price, programs, questions, notes, disclaimer")
     pdf_path = ROOT / "dist" / "sample-report.pdf"
     page.pdf(path=str(pdf_path), format="Letter")
-    check(pdf_path.stat().st_size > 5000, f"PDF generated ({pdf_path.stat().st_size} bytes)")
+    pdf_bytes = pdf_path.read_bytes()
+    n_pages = pdf_bytes.count(b"/Type /Page") - pdf_bytes.count(b"/Type /Pages")
+    check(pdf_path.stat().st_size > 5000 and n_pages == 1, f"lender packet PDF is {n_pages} page(s)")
+    pdf_path.unlink()
     page.emulate_media(media="screen")
 
     print("\n== Partner page ==")
@@ -263,7 +328,7 @@ with sync_playwright() as p:
       specialties: document.querySelectorAll('input[name=specialties]').length,
       brand: !!document.querySelector('header a[aria-label$=" home"] svg')
     })""")
-    check(pinfo["counties"] == 5 and pinfo["honeypot"], "form has county checkboxes + spam honeypot")
+    check(pinfo["counties"] == len(CONFIG["countyOrder"]) and pinfo["honeypot"], "form has county checkboxes + spam honeypot")
     check(set(pinfo["required"]) == {"name", "email", "role"}, f"required fields: {pinfo['required']}")
     check(pinfo["optionalMarked"] and pinfo["clearBtn"] and pinfo["specialties"] == 7, "optional fields labeled, Clear button, specialty options")
     check(pinfo["brand"], "partner page logo links home")
@@ -281,7 +346,7 @@ with sync_playwright() as p:
     print("\n== Sitemap, robots, 404 ==")
     sm = ET.fromstring((ROOT / "dist/sitemap.xml").read_text())
     locs = [e.text for e in sm.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    check(len(locs) == 7 and all(l.startswith(CONFIG["siteUrl"]) for l in locs), f"sitemap has {len(locs)} URLs")
+    check(len(locs) == 1 + len(CONFIG["countyOrder"]) + len(PROGRAM_PAGES) + 1 and all(l.startswith(CONFIG["siteUrl"]) for l in locs), f"sitemap has {len(locs)} URLs")
     check("Sitemap: " + CONFIG["siteUrl"] + "/sitemap.xml" in (ROOT / "dist/robots.txt").read_text(), "robots.txt points to sitemap")
     check("Page not found" in (ROOT / "dist/404.html").read_text(), "404 page")
 

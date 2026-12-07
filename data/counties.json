@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastVerified": "2026-11-30",
+  "lastVerified": "2026-12-07",
   "notes": "Edit values here, then merge. The site rebuilds automatically. lastVerified = the date a person last confirmed the figure on the official sourceUrl.",
   "assumptions": {
     "defaultRate": 7.25,
@@ -46,7 +46,7 @@
       "scope": "Statewide (Virginia Housing)",
       "name": "Virginia Housing Down Payment Assistance (DPA) Grant",
       "type": "Non-repayable grant: 2.5% with an FHA bond loan, 2% with a Conventional bond loan",
-      "highlightValue": "2%\u20132.5% Grant",
+      "highlightValue": "2%–2.5% Grant",
       "sourceUrl": "https://www.virginiahousing.com/homebuyers/down-payment-assistance-grant",
       "requiresFirstTimeBuyer": true,
       "repeatBuyerNote": "Repeat buyers qualify only when buying in a Virginia Housing Area of Economic Opportunity.",
@@ -60,7 +60,7 @@
       },
       "benefits": [
         "True grant: never repaid, no lien.",
-        "2.5% of the price with a Virginia Housing FHA bond loan, or 2% with a Conventional bond loan \u2014 down to about 1% down.",
+        "2.5% of the price with a Virginia Housing FHA bond loan, or 2% with a Conventional bond loan — down to about 1% down.",
         "Can be paired with non-Virginia Housing assistance such as county loans, and with SPARC where available."
       ],
       "steps": [
@@ -83,7 +83,12 @@
           "label": "Ask your lender to apply for the Virginia Housing DPA Grant (2.5% with an FHA bond loan, 2% with a Conventional bond loan)"
         }
       ],
-      "lastVerified": "2026-11-30"
+      "lastVerified": "2026-11-30",
+      "funding": {
+        "status": "check",
+        "note": "Ongoing Virginia Housing program; no funding notice on its page. Your lender confirms availability.",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "va-housing-cca",
@@ -126,13 +131,18 @@
           "label": "Ask your lender to apply for the Virginia Housing Closing Cost Assistance Grant with your VA or USDA bond loan"
         }
       ],
-      "lastVerified": "2026-11-30"
+      "lastVerified": "2026-11-30",
+      "funding": {
+        "status": "check",
+        "note": "Ongoing Virginia Housing program; your lender confirms availability.",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "va-housing-plus-second",
       "scope": "Statewide (Virginia Housing)",
       "name": "Virginia Housing Plus Second Mortgage",
-      "type": "30-year fixed second mortgage that covers the down payment (3%\u20135% of price)",
+      "type": "30-year fixed second mortgage that covers the down payment (3%–5% of price)",
       "highlightValue": "Up to 5% Loan",
       "sourceUrl": "https://www.virginiahousing.com/homebuyers/plus-second-mortgage",
       "requiresFirstTimeBuyer": false,
@@ -166,11 +176,16 @@
           "id": "vh-plus-request",
           "onlyIfEligible": true,
           "skipIfVeteran": true,
-          "label": "Ask your lender to apply for the Virginia Housing Plus Second Mortgage (3%\u20135% of price; a loan with a monthly payment)",
-          "labelIfDpaEligible": "Ask your lender to compare the Plus Second Mortgage (a loan with a monthly payment) with the DPA Grant \u2014 you can use one, not both"
+          "label": "Ask your lender to apply for the Virginia Housing Plus Second Mortgage (3%–5% of price; a loan with a monthly payment)",
+          "labelIfDpaEligible": "Ask your lender to compare the Plus Second Mortgage (a loan with a monthly payment) with the DPA Grant — you can use one, not both"
         }
       ],
-      "lastVerified": "2026-11-30"
+      "lastVerified": "2026-11-30",
+      "funding": {
+        "status": "check",
+        "note": "Ongoing Virginia Housing program; your lender confirms availability.",
+        "checked": "2026-12-07"
+      }
     },
     {
       "id": "va-firsthome-dream",
@@ -195,7 +210,12 @@
         "Watch Virginia Housing announcements for reopening."
       ],
       "checklistTasks": [],
-      "lastVerified": "2026-11-30"
+      "lastVerified": "2026-11-30",
+      "funding": {
+        "status": "closed",
+        "note": "Closed to new reservations June 30, 2026, and no longer listed on Virginia Housing's program guidelines page.",
+        "checked": "2026-12-07"
+      }
     }
   ],
   "counties": {
@@ -229,7 +249,7 @@
           "scope": "Fairfax County (HCD / FCRHA)",
           "name": "Fairfax County First-Time Homebuyers (FTHB) Program",
           "type": "Below-market homes priced from about $95,000 to the low $200,000s",
-          "highlightValue": "~$95k\u2013low $200ks",
+          "highlightValue": "~$95k–low $200ks",
           "sourceUrl": "https://www.fairfaxcounty.gov/housing/homeownership/firsttimehomebuyers",
           "requiresFirstTimeBuyer": true,
           "isBelowMarketUnit": true,
@@ -274,13 +294,18 @@
               "label": "Submit the Fairfax County FTHB application with lender pre-approval"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "open",
+            "note": "Homes are posted as they become available; each listing is open for two weeks.",
+            "checked": "2026-12-07"
+          }
         },
         {
           "id": "ffx-dpa-loan",
-          "scope": "Fairfax County (HCD \u2022 launched April 2026)",
+          "scope": "Fairfax County (HCD • launched April 2026)",
           "name": "Fairfax County Down Payment Loan (FCDPL)",
-          "type": "Deferred shared-equity second loan \u2014 no monthly payments",
+          "type": "Deferred shared-equity second loan — no monthly payments",
           "highlightValue": "Shared-Equity Loan",
           "sourceUrl": "https://www.fairfaxcounty.gov/housing/homeownership/downpaymentloan",
           "requiresFirstTimeBuyer": true,
@@ -322,14 +347,19 @@
               "label": "Contact Fairfax County about the Down Payment Loan and apply with your lender"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "check",
+            "note": "No funding status posted. Ask FCDPL@fairfaxcounty.gov whether funds remain.",
+            "checked": "2026-12-07"
+          }
         },
         {
           "id": "ffx-wdu-workforce",
           "scope": "Fairfax County (HCD / FCRHA)",
           "name": "Fairfax County Workforce Dwelling Unit (WDU) Program",
           "type": "Below-market workforce homes for moderate incomes",
-          "highlightValue": "70%\u2013120% AMI Homes",
+          "highlightValue": "70%–120% AMI Homes",
           "sourceUrl": "https://www.fairfaxcounty.gov/housing/homeownership/firsttimehomebuyers",
           "requiresFirstTimeBuyer": false,
           "isBelowMarketUnit": true,
@@ -354,7 +384,7 @@
             "7": 247150,
             "8": 263100
           },
-          "amiLabel": "70%\u2013120% AMI",
+          "amiLabel": "70%–120% AMI",
           "sim": {
             "kind": "bmr_unit"
           },
@@ -376,7 +406,12 @@
               "label": "Apply for a Fairfax County WDU Certificate of Qualification"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "check",
+            "note": "Individual WDU listings open with their own deadlines.",
+            "checked": "2026-12-07"
+          }
         }
       ],
       "areaMedianIncome": {
@@ -441,7 +476,7 @@
             "7": 116299,
             "8": 116299
           },
-          "amiLabel": "30%\u201370% AMI",
+          "amiLabel": "30%–70% AMI",
           "sim": {
             "kind": "local_loan",
             "maxDollar": 70000,
@@ -467,7 +502,12 @@
               "label": "Apply for Loudoun DPCC / DPCC Plus through Neighborly"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "limited",
+            "note": "Funding is limited and available first come, first served.",
+            "checked": "2026-12-07"
+          }
         },
         {
           "id": "ldn-dpcc-plus",
@@ -500,7 +540,7 @@
             "7": 166100,
             "8": 166100
           },
-          "amiLabel": "70%\u2013100% AMI",
+          "amiLabel": "70%–100% AMI",
           "sim": {
             "kind": "local_loan",
             "maxDollar": 70000,
@@ -508,7 +548,7 @@
             "label": "Loudoun DPCC Plus"
           },
           "benefits": [
-            "Same terms as DPCC for moderate incomes (70%\u2013100% AMI).",
+            "Same terms as DPCC for moderate incomes (70%–100% AMI).",
             "Usable for ADUs, Affordable Market Purchase Program homes, or market-rate homes."
           ],
           "steps": [
@@ -525,7 +565,12 @@
               "label": "Apply for Loudoun DPCC / DPCC Plus through Neighborly"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "limited",
+            "note": "Funding is limited and available first come, first served.",
+            "checked": "2026-12-07"
+          }
         },
         {
           "id": "ldn-peg",
@@ -556,7 +601,7 @@
             "7": 116300,
             "8": 116300
           },
-          "amiLabel": "30%\u201370% AMI",
+          "amiLabel": "30%–70% AMI",
           "sim": {
             "kind": "local_loan",
             "maxDollar": 25000,
@@ -574,7 +619,12 @@
               "label": "Confirm Loudoun public-employee eligibility and apply for PEG"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "limited",
+            "note": "Funding is limited and available first come, first served.",
+            "checked": "2026-12-07"
+          }
         },
         {
           "id": "ldn-adu-program",
@@ -608,7 +658,7 @@
             "7": 144150,
             "8": 153450
           },
-          "amiLabel": "30%\u201370% AMI",
+          "amiLabel": "30%–70% AMI",
           "sim": {
             "kind": "bmr_unit"
           },
@@ -626,32 +676,49 @@
               "label": "Submit the Loudoun ADU eligibility packet"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "check",
+            "note": "Units are offered as they become available.",
+            "checked": "2026-12-07"
+          }
         },
         {
           "id": "ldn-sparc",
           "scope": "Loudoun County (DHCD)",
           "name": "Loudoun SPARC Low-Interest Mortgage",
           "type": "1% interest rate reduction on Virginia Housing loans",
-          "highlightValue": "Not Funded",
+          "highlightValue": "-1.00% Rate",
           "sourceUrl": "https://www.loudoun.gov/sparc",
           "requiresFirstTimeBuyer": true,
-          "closed": "Loudoun reports that SPARC funding for Fiscal Year 2026 is not available.",
           "maxIncomeSmall": 186000,
           "maxIncomeLarge": 217000,
           "maxPurchasePrice": 750000,
           "amiLabel": "SPARC Limit",
           "sim": {
-            "kind": "none"
+            "kind": "rate_cut",
+            "cut": 1.0,
+            "label": "Loudoun SPARC"
           },
           "benefits": [
-            "When funded: 1% below Virginia Housing's rate for first-time buyers who live/work in Loudoun (homes up to $750,000)."
+            "1% below Virginia Housing's rate for first-time buyers who live and/or work in Loudoun (homes up to $750,000)."
           ],
           "steps": [
-            "Check Loudoun's SPARC page for a new allocation."
+            "Ask a Virginia Housing lender whether Loudoun SPARC funds remain."
           ],
-          "checklistTasks": [],
-          "lastVerified": "2026-11-30"
+          "checklistTasks": [
+            {
+              "id": "sparc-req",
+              "label": "Ask your lender to reserve SPARC funds"
+            }
+          ],
+          "lastVerified": "2026-12-07",
+          "funding": {
+            "status": "check",
+            "note": "The County's SPARC page lists its FY2025 allotment but no current status. Ask a Virginia Housing lender whether funds remain.",
+            "checked": "2026-12-07"
+          },
+          "gate": "The County's page lists its FY2025 allotment; whether funds remain is not posted. Requires living and/or working in Loudoun."
         }
       ],
       "areaMedianIncome": {
@@ -690,7 +757,7 @@
           "scope": "Arlington County (CPHD Housing Division)",
           "name": "Arlington Moderate-Income Purchase Assistance Program (MIPAP)",
           "type": "Deferred 0% shared-appreciation loan, up to 25% of price (need-based)",
-          "highlightValue": "Up to $120k\u2013$130k",
+          "highlightValue": "Up to $120k–$130k",
           "sourceUrl": "https://www.arlingtonva.us/Government/Programs/Housing/Housing-Assistance/Home-Ownership/MIPAP",
           "requiresFirstTimeBuyer": true,
           "maxPurchasePrice": 650000,
@@ -723,7 +790,7 @@
             "label": "Arlington MIPAP"
           },
           "benefits": [
-            "Up to 25% of the price, capped at $120,000 (1\u20133 people) or $130,000 (4+ people).",
+            "Up to 25% of the price, capped at $120,000 (1–3 people) or $130,000 (4+ people).",
             "No monthly payments and 0% interest while you live in the home.",
             "Homes up to $650,000."
           ],
@@ -741,7 +808,12 @@
               "label": "Submit the Arlington MIPAP pre-approval application"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "open",
+            "note": "Arlington lists MIPAP as open to eligible first-time buyers.",
+            "checked": "2026-12-07"
+          }
         },
         {
           "id": "arl-sparc",
@@ -752,7 +824,7 @@
           "sourceUrl": "https://www.arlingtonva.us/Government/Programs/Housing/Housing-Assistance/Home-Ownership/Low-Interest-Mortgage-Program",
           "requiresFirstTimeBuyer": true,
           "gate": "Funds are limited and reserved first come, first served by your lender.",
-          "specialtyCondition": "Lower income limits apply if you also use a Virginia Housing grant ($129,000 for 1\u20132 people / $151,000 for 3+).",
+          "specialtyCondition": "Lower income limits apply if you also use a Virginia Housing grant ($129,000 for 1–2 people / $151,000 for 3+).",
           "maxIncomeSmall": 162000,
           "maxIncomeLarge": 189000,
           "maxPurchasePrice": 665000,
@@ -775,7 +847,12 @@
               "label": "Ask your lender to reserve SPARC funds"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "limited",
+            "note": "Funds are limited and available first come, first served.",
+            "checked": "2026-12-07"
+          }
         }
       ],
       "areaMedianIncome": {
@@ -814,12 +891,12 @@
           "scope": "Prince William Area (OHCD)",
           "name": "Prince William Area First-Time Homebuyer (FTHB) Program",
           "type": "Deferred second-trust loan for down payment and closing costs",
-          "highlightValue": "20%\u201330% of Price",
+          "highlightValue": "20%–30% of Price",
           "sourceUrl": "https://www.pwcva.gov/department/housing-community-development/First%20Time%20Homebuyers%20Program",
           "requiresFirstTimeBuyer": true,
           "requiresLocalTie": true,
           "localTieText": "Must currently live or work in Prince William County, Manassas or Manassas Park, and buy there.",
-          "specialtyCondition": "Assistance is set by OHCD and your lender based on income; secured by a 30-year second deed of trust. A maximum sales price applies \u2014 confirm the current figure with OHCD.",
+          "specialtyCondition": "Assistance is set by OHCD and your lender based on income; secured by a 30-year second deed of trust. A maximum sales price applies — confirm the current figure with OHCD.",
           "minIncome": 0,
           "maxIncomeBySize": {
             "1": 91750,
@@ -838,7 +915,7 @@
             "label": "Prince William FTHB"
           },
           "benefits": [
-            "About 20% of the price for households at 60%\u201380% AMI, or 30% at or below 60% AMI.",
+            "About 20% of the price for households at 60%–80% AMI, or 30% at or below 60% AMI.",
             "No monthly payments on the assistance."
           ],
           "steps": [
@@ -851,7 +928,12 @@
               "label": "Submit the Prince William FTHB application packet with lender pre-approval"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "check",
+            "note": "Applications are accepted during open periods, subject to funding. Call OHCD at 703-492-2303.",
+            "checked": "2026-12-07"
+          }
         }
       ],
       "areaMedianIncome": {
@@ -889,13 +971,13 @@
           "id": "alx-fhap",
           "scope": "City of Alexandria (Office of Housing)",
           "name": "Alexandria Flexible Homeownership Assistance Program (FHAP)",
-          "type": "Deferred 0% shared-equity second loan (need-based, up to $50,000)",
+          "type": "Deferred 0% shared-equity loan (up to $50,000) for homes in the City's affordable homeownership programs",
           "highlightValue": "Up to $50,000",
           "sourceUrl": "https://www.alexandriava.gov/go/1941",
           "requiresFirstTimeBuyer": true,
           "requiresLocalTie": true,
           "localTieText": "Must live or work in the City of Alexandria.",
-          "specialtyCondition": "Amount = the price you can afford minus the largest first mortgage you can carry, up to the maximum ($40,000 in the lower tier). You pay at least $2,000\u2013$3,000 toward settlement and down payment.",
+          "specialtyCondition": "Only for homes bought through the City's Affordable Set-Aside, Neighborhood Stabilization or Resale Restricted homeownership programs. Amount is need-based; you pay at least $2,000–$3,000 toward settlement and down payment.",
           "minIncome": 0,
           "maxIncomeBySize": {
             "1": 91750,
@@ -911,10 +993,11 @@
           "sim": {
             "kind": "local_loan",
             "maxDollar": 50000,
+            "belowMarketOnly": true,
             "label": "Alexandria FHAP"
           },
           "benefits": [
-            "Up to $50,000 with no monthly payments.",
+            "Up to $50,000 with no monthly payments, for homes in the City's affordable homeownership programs.",
             "Can be paired with City SPARC and the Virginia Housing DPA Grant."
           ],
           "steps": [
@@ -931,7 +1014,13 @@
               "label": "Apply for Alexandria FHAP with a City-approved lender"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-12-07",
+          "funding": {
+            "status": "check",
+            "note": "No funding status posted. Ask the Office of Housing.",
+            "checked": "2026-12-07"
+          },
+          "isBelowMarketUnit": true
         },
         {
           "id": "alx-sparc",
@@ -973,7 +1062,12 @@
               "label": "Ask your lender to reserve SPARC funds"
             }
           ],
-          "lastVerified": "2026-11-30"
+          "lastVerified": "2026-11-30",
+          "funding": {
+            "status": "open",
+            "note": "The City announced the availability of SPARC funds; reservations are made after you have a ratified contract.",
+            "checked": "2026-12-07"
+          }
         }
       ],
       "areaMedianIncome": {
@@ -982,6 +1076,250 @@
         "sourceUrl": "https://www.huduser.gov/portal/datasets/il.html",
         "note": "HUD median family income, Washington-Arlington-Alexandria HUD Metro FMR Area"
       }
+    },
+    "fairfax_city": {
+      "id": "fairfax_city",
+      "slug": "city-of-fairfax",
+      "displayName": "City of Fairfax",
+      "shortName": "Fairfax City",
+      "propertyTax": {
+        "ratePer100": 1.0725,
+        "taxYear": 2026,
+        "sourceUrl": "https://www.fairfaxva.gov/budget",
+        "note": "Real estate rate effective January 1, 2026 (FY2027 budget)."
+      },
+      "name": "City of Fairfax",
+      "metroArea": "Washington-Arlington-Alexandria",
+      "agencyNote": "City of Fairfax for-sale affordable homes are administered by Fairfax County HCD; Virginia Housing limits applied.",
+      "householdMultipliers": {
+        "1": 0.7,
+        "2": 0.8,
+        "3": 0.9,
+        "4": 1.0,
+        "5": 1.08,
+        "6": 1.16,
+        "7": 1.24,
+        "8": 1.32
+      },
+      "areaMedianIncome": {
+        "value": 166100,
+        "year": 2026,
+        "sourceUrl": "https://www.huduser.gov/portal/datasets/il.html",
+        "note": "HUD median family income, Washington-Arlington-Alexandria HUD Metro FMR Area"
+      },
+      "programs": [
+        {
+          "id": "ffxcity-adu",
+          "scope": "City of Fairfax (administered by Fairfax County HCD)",
+          "name": "City of Fairfax Affordable Dwelling Units (via Fairfax County FTHB Program)",
+          "type": "Below-market for-sale homes in the City, sold through Fairfax County's First-Time Homebuyers Program",
+          "highlightValue": "Below-Market Homes",
+          "sourceUrl": "https://www.fairfaxva.gov/Services/Support-Programs/Housing-and-Homelessness",
+          "requiresFirstTimeBuyer": true,
+          "isBelowMarketUnit": true,
+          "gate": "The City's most recent for-sale affordable homes (Sutton Heights) are sold; new ones are listed through Fairfax County's program when available.",
+          "specialtyCondition": "Follows Fairfax County FTHB rules: 2% down, closing costs and one month of savings; resale and occupancy controls.",
+          "minIncome": 25000,
+          "maxIncomeBySize": {
+            "1": 81400,
+            "2": 93000,
+            "3": 104600,
+            "4": 116250,
+            "5": 125550,
+            "6": 134850,
+            "7": 144150,
+            "8": 153450
+          },
+          "amiLabel": "70% AMI",
+          "sim": {
+            "kind": "bmr_unit"
+          },
+          "benefits": [
+            "City for-sale affordable homes are offered through Fairfax County's First-Time Homebuyers Program.",
+            "Can be combined with the Virginia Housing DPA Grant."
+          ],
+          "steps": [
+            "Watch Fairfax County's FTHB orientation video and complete Virginia Housing homebuyer education.",
+            "Email FTHBhomeownership@fairfaxcounty.gov or call 703-246-5087 to ask about City listings."
+          ],
+          "checklistTasks": [
+            {
+              "id": "ffx-orientation",
+              "label": "Watch the Fairfax County FTHB orientation video and complete the survey"
+            },
+            {
+              "id": "vh-class",
+              "label": "Complete the free Virginia Housing Homebuyer Education class"
+            }
+          ],
+          "funding": {
+            "status": "check",
+            "note": "No City listings open right now (Sutton Heights sold). Watch Fairfax County's listings page.",
+            "checked": "2026-12-07"
+          },
+          "lastVerified": "2026-12-07"
+        }
+      ]
+    },
+    "falls_church": {
+      "id": "falls_church",
+      "slug": "falls-church",
+      "displayName": "City of Falls Church",
+      "shortName": "Falls Church",
+      "propertyTax": {
+        "ratePer100": 1.18,
+        "taxYear": 2026,
+        "sourceUrl": "https://www.fcnp.com/2026/05/13/f-c-budget-adopted-as-expected-down-1-2c/",
+        "note": "FY2027 rate adopted May 2026."
+      },
+      "name": "City of Falls Church",
+      "metroArea": "Washington-Arlington-Alexandria",
+      "agencyNote": "City of Falls Church Affordable Homeownership Program (managed by The NHP Foundation) and Virginia Housing limits applied.",
+      "householdMultipliers": {
+        "1": 0.7,
+        "2": 0.8,
+        "3": 0.9,
+        "4": 1.0,
+        "5": 1.08,
+        "6": 1.16,
+        "7": 1.24,
+        "8": 1.32
+      },
+      "areaMedianIncome": {
+        "value": 166100,
+        "year": 2026,
+        "sourceUrl": "https://www.huduser.gov/portal/datasets/il.html",
+        "note": "HUD median family income, Washington-Arlington-Alexandria HUD Metro FMR Area"
+      },
+      "programs": [
+        {
+          "id": "fc-ahp",
+          "scope": "City of Falls Church (managed by The NHP Foundation)",
+          "name": "City of Falls Church Affordable Homeownership Program (CFCAHP)",
+          "type": "Homes bought and resold below market to first-time buyers",
+          "highlightValue": "Below-Market Homes",
+          "sourceUrl": "https://www.fallschurchahp.org/",
+          "requiresFirstTimeBuyer": true,
+          "isBelowMarketUnit": true,
+          "gate": "Homes are sold one at a time by priority: seniors and people with disabilities who live or work in the City first, then others who live or work in the City.",
+          "specialtyCondition": "Income 50%–120% of area median (dollar limits are in the program's AMI table; figures here are estimates). Must be prequalified through Virginia Housing or a Virginia Housing-approved lender and live in the home. Resale is governed by affordability covenants.",
+          "minIncomeBySize": {
+            "1": 58150,
+            "2": 66450,
+            "3": 74750,
+            "4": 83050,
+            "5": 89700,
+            "6": 96350,
+            "7": 103000,
+            "8": 109650
+          },
+          "maxIncomeBySize": {
+            "1": 139500,
+            "2": 159450,
+            "3": 179400,
+            "4": 199300,
+            "5": 215250,
+            "6": 231200,
+            "7": 247150,
+            "8": 263100
+          },
+          "amiLabel": "50%–120% AMI (est.)",
+          "sim": {
+            "kind": "bmr_unit"
+          },
+          "benefits": [
+            "Buy a home the NHP Foundation has purchased and resells at a reduced price.",
+            "Condos and, at times, single-family homes.",
+            "Can be combined with Virginia Housing loans and grants."
+          ],
+          "steps": [
+            "Take Virginia Housing's homebuyer education course and get prequalified with a Virginia Housing-approved lender.",
+            "Sign up for listing alerts on FallsChurchAHP.org and apply when a home is posted."
+          ],
+          "checklistTasks": [
+            {
+              "id": "vh-class",
+              "label": "Complete the free Virginia Housing Homebuyer Education class"
+            },
+            {
+              "id": "fc-ahp-alerts",
+              "label": "Sign up for Falls Church Affordable Homeownership Program listing alerts"
+            }
+          ],
+          "funding": {
+            "status": "open",
+            "note": "Homes listed as available on the program site; more planned over the next year.",
+            "checked": "2026-12-07"
+          },
+          "lastVerified": "2026-12-07"
+        }
+      ]
+    },
+    "manassas": {
+      "id": "manassas",
+      "slug": "manassas",
+      "displayName": "City of Manassas",
+      "shortName": "Manassas",
+      "propertyTax": {
+        "ratePer100": 1.24,
+        "taxYear": 2026,
+        "sourceUrl": "https://www.potomaclocal.com/?p=250149",
+        "note": "FY2027 rate adopted May 11, 2026 ($1.05 general rate + $0.19 fire and rescue levy)."
+      },
+      "name": "City of Manassas",
+      "metroArea": "Washington-Arlington-Alexandria",
+      "agencyNote": "Prince William Area First-Time Homebuyer Program (covers Manassas and Manassas Park) and Virginia Housing limits applied.",
+      "householdMultipliers": {
+        "1": 0.7,
+        "2": 0.8,
+        "3": 0.9,
+        "4": 1.0,
+        "5": 1.08,
+        "6": 1.16,
+        "7": 1.24,
+        "8": 1.32
+      },
+      "areaMedianIncome": {
+        "value": 166100,
+        "year": 2026,
+        "sourceUrl": "https://www.huduser.gov/portal/datasets/il.html",
+        "note": "HUD median family income, Washington-Arlington-Alexandria HUD Metro FMR Area"
+      },
+      "sharesProgramsFrom": "prince_william",
+      "programs": []
+    },
+    "manassas_park": {
+      "id": "manassas_park",
+      "slug": "manassas-park",
+      "displayName": "City of Manassas Park",
+      "shortName": "Manassas Park",
+      "propertyTax": {
+        "ratePer100": 1.375,
+        "taxYear": 2026,
+        "sourceUrl": "https://www.potomaclocal.com/?p=250702",
+        "note": "FY2027: 2-cent cut from $1.395, adopted June 2026."
+      },
+      "name": "City of Manassas Park",
+      "metroArea": "Washington-Arlington-Alexandria",
+      "agencyNote": "Prince William Area First-Time Homebuyer Program (covers Manassas and Manassas Park) and Virginia Housing limits applied.",
+      "householdMultipliers": {
+        "1": 0.7,
+        "2": 0.8,
+        "3": 0.9,
+        "4": 1.0,
+        "5": 1.08,
+        "6": 1.16,
+        "7": 1.24,
+        "8": 1.32
+      },
+      "areaMedianIncome": {
+        "value": 166100,
+        "year": 2026,
+        "sourceUrl": "https://www.huduser.gov/portal/datasets/il.html",
+        "note": "HUD median family income, Washington-Arlington-Alexandria HUD Metro FMR Area"
+      },
+      "sharesProgramsFrom": "prince_william",
+      "programs": []
     }
   },
   "resources": [
@@ -991,7 +1329,8 @@
       "agencyLabel": "Fairfax County HCD / FCRHA",
       "programIds": [
         "ffx-fthb-adu",
-        "ffx-wdu-workforce"
+        "ffx-wdu-workforce",
+        "ffxcity-adu"
       ],
       "title": "Fairfax County First-Time Homebuyers (FTHB) & WDU Programs",
       "url": "https://www.fairfaxcounty.gov/housing/homeownership/firsttimehomebuyers",
@@ -1106,7 +1445,7 @@
       "phone": "703-228-3765",
       "email": "housing@arlingtonva.us",
       "address": "2100 Clarendon Blvd, Suite 700, Arlington, VA 22201",
-      "summary": "MIPAP: need-based shared-appreciation loan up to 25% of price (max $120,000 for 1\u20133 people, $130,000 for 4+), $650,000 price limit. SPARC: 1% rate reduction, first come, first served."
+      "summary": "MIPAP: need-based shared-appreciation loan up to 25% of price (max $120,000 for 1–3 people, $130,000 for 4+), $650,000 price limit. SPARC: 1% rate reduction, first come, first served."
     },
     {
       "id": "res-pwc-housing",
@@ -1148,6 +1487,20 @@
       "email": null,
       "address": null,
       "summary": "Search by ZIP code for HUD-approved counseling agencies (the CFPB tool uses HUD's official list), or call HUD's line. Counseling is free or low-cost and many local programs require it."
+    },
+    {
+      "id": "res-fc-ahp",
+      "agency": "nova",
+      "agencyLabel": "City of Falls Church / NHP Foundation",
+      "programIds": [
+        "fc-ahp"
+      ],
+      "title": "Falls Church Affordable Homeownership Program",
+      "url": "https://www.fallschurchahp.org/",
+      "phone": null,
+      "email": null,
+      "address": null,
+      "summary": "Below-market homes for first-time buyers at 50%–120% AMI, with priority for people who live or work in the City."
     }
   ],
   "watch": [
@@ -1274,6 +1627,12 @@
       ],
       "dataPaths": [
         "counties.loudoun"
+      ],
+      "statusWords": [
+        "first-come",
+        "closed",
+        "not available",
+        "depleted"
       ]
     },
     {
@@ -1282,9 +1641,11 @@
       "label": "Loudoun SPARC status",
       "expect": [],
       "statusWords": [
+        "allotment",
         "not available",
-        "available",
-        "funding"
+        "depleted",
+        "Fiscal Year 2026",
+        "Fiscal Year 2027"
       ],
       "dataPaths": [
         "counties.loudoun.ldn-sparc"
@@ -1313,6 +1674,11 @@
       ],
       "dataPaths": [
         "counties.arlington.arl-mipap"
+      ],
+      "statusWords": [
+        "is OPEN",
+        "closed",
+        "waitlist"
       ]
     },
     {
@@ -1324,6 +1690,11 @@
       ],
       "dataPaths": [
         "counties.arlington.arl-sparc"
+      ],
+      "statusWords": [
+        "funds are limited",
+        "closed",
+        "depleted"
       ]
     },
     {
@@ -1344,6 +1715,11 @@
       "expect": [],
       "dataPaths": [
         "counties.prince_william.pwc-fthb-home"
+      ],
+      "statusWords": [
+        "open application",
+        "depleted",
+        "closed"
       ]
     },
     {
@@ -1366,6 +1742,12 @@
       ],
       "dataPaths": [
         "counties.alexandria"
+      ],
+      "statusWords": [
+        "availability of",
+        "closed",
+        "depleted",
+        "waitlist"
       ]
     },
     {
@@ -1377,6 +1759,44 @@
       ],
       "dataPaths": [
         "counties.alexandria.propertyTax"
+      ]
+    },
+    {
+      "id": "fc-ahp",
+      "url": "https://www.fallschurchahp.org/",
+      "label": "Falls Church Affordable Homeownership Program",
+      "expect": [],
+      "statusWords": [
+        "NOW AVAILABLE",
+        "sold",
+        "closed"
+      ],
+      "dataPaths": [
+        "counties.falls_church.fc-ahp"
+      ]
+    },
+    {
+      "id": "ffxcity-housing",
+      "url": "https://www.fairfaxva.gov/Services/Support-Programs/Housing-and-Homelessness",
+      "label": "City of Fairfax housing page",
+      "expect": [],
+      "statusWords": [
+        "SOLD",
+        "available"
+      ],
+      "dataPaths": [
+        "counties.fairfax_city.ffxcity-adu"
+      ]
+    },
+    {
+      "id": "ffxcity-tax",
+      "url": "https://www.fairfaxva.gov/budget",
+      "label": "City of Fairfax real estate tax rate",
+      "expect": [
+        "1.0725"
+      ],
+      "dataPaths": [
+        "counties.fairfax_city.propertyTax"
       ]
     }
   ]

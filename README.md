@@ -11,6 +11,7 @@ data/counties.json          ← ALL program data: limits, tax rates, sourceUrl +
 data/source-snapshots.json  ← written by the monthly checker (do not edit)
 data/partners.json          ← sponsored lenders & Realtors (empty until you sign partners)
 content/guides.json         ← per-county guide text (300–500 words) + FAQs
+content/programs.json       ← program landing pages (/programs/<slug>/): text, FAQs, county, optional presetPath
 config/site.json            ← site URL, base path, Formspree form ID
 src/template.html           ← page layout for the calculator pages
 src/partner.html            ← /partner landing page
@@ -25,7 +26,7 @@ tests/e2e.py                ← browser tests (optional, Playwright)
   check-sources.yml         ← monthly source check → opens a review PR
 ```
 
-Generated pages: `/`, `/fairfax-county/`, `/loudoun-county/`, `/arlington-county/`, `/prince-william-county/`, `/alexandria/`, `/partner/`, plus `sitemap.xml`, `robots.txt` and `404.html`.
+Generated pages: `/`, one page per jurisdiction (`/fairfax-county/`, `/loudoun-county/`, `/arlington-county/`, `/prince-william-county/`, `/alexandria/`, `/city-of-fairfax/`, `/falls-church/`, `/manassas/`, `/manassas-park/`), one page per entry in `content/programs.json` under `/programs/`, `/partner/`, plus `sitemap.xml`, `robots.txt` and `404.html`.
 
 ## One-time setup
 
@@ -49,6 +50,10 @@ BASE_PATH=/
 Edit `data/counties.json` directly on GitHub and open a PR. The **Validate** check fails if a program is missing a `sourceUrl` or has a bad date, or if a guide falls outside 300–500 words. Merge it, and `deploy.yml` rebuilds the site. The "Program data last verified" badge comes from the top-level `lastVerified`.
 
 When you confirm a figure on the official page, update that program's `lastVerified` (and the top-level one).
+
+**Funding status.** Each program can carry `"funding": { "status": "open" | "limited" | "closed" | "check", "note": "...", "checked": "YYYY-MM-DD" }`. It shows as a badge on the program card and on its landing page. Use `check` ("Confirm with lender") whenever the official page doesn't say; never mark a program open without seeing it on the official page.
+
+**Cities served by another jurisdiction's program.** Set `"sharesProgramsFrom": "prince_william"` (as Manassas and Manassas Park do) and the build adds that jurisdiction's programs to the city's page.
 
 ## Adding a sponsored partner
 

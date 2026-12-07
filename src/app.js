@@ -20,6 +20,7 @@
       NC: { code: "NC", name: "North Carolina", active: false, comingSoonLabel: "Coming Soon" }
     };
     const SIM_ASSUMPTIONS = SITE.assumptions;
+    const PROGRAM_PAGES = SITE.programPages || {};   // programId -> "programs/<slug>/"
     const countyBySlug = Object.fromEntries(Object.values(SITE.counties).map((c) => [c.slug, c.id]));
 
     /**
@@ -47,6 +48,7 @@
       includeSparc: false,
       simPath: "open_market",
       partnerScope: "county",
+      aduPrice: 250000,
       activeFilter: "all",
       completedTasks: {},
       resourceFilter: "all",
@@ -180,10 +182,13 @@
       return (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -360));
     }
 
-    function runSimulation(evaluatedPrograms, householdAmiPercent) {
-      const price = appState.targetHomePrice;
+    // opts (all optional): price, path ("open_market" | "below_market"),
+    // vh ("auto" | "grant" | "plus" | "none"). Used by the comparison and max-price solver.
+    function runSimulation(evaluatedPrograms, householdAmiPercent, opts = {}) {
+      const price = opts.price ?? appState.targetHomePrice;
       const fico = appState.creditScoreTier;
-      const isBelowMarket = appState.simPath === "below_market";
+      const isBelowMarket = (opts.path ?? appState.simPath) === "below_market";
+      const vhChoice = opts.vh ?? "auto";
       const income = appState.annualIncome;
       const savings = Math.max(0, appState.cashSavings);
       const notes = [];
@@ -213,18 +218,20 @@
       // 1. Virginia Housing grant OR Plus Second (mutually exclusive)
       if (price > VH_PRICE_LIMIT_NOVA) {
         notes.push(`Above Virginia Housing's ${formatCurrency(VH_PRICE_LIMIT_NOVA)} Northern Virginia price limit — no Virginia Housing assistance.`);
+      } else if (vhChoice === "none") {
+        // no Virginia Housing assistance in this scenario
       } else if (loanType === "va" && eligible("va-housing-cca")) {
         grantAmt = Math.min(Math.round(price * 0.02), closingCosts);
         stack.push({ name: "Virginia Housing CCA Grant (2%)", amount: grantAmt, badge: "Grant" });
-      } else if (loanType !== "va" && eligible("va-housing-dpa")) {
+      } else if (loanType !== "va" && vhChoice !== "plus" && eligible("va-housing-dpa")) {
         const pct = loanType === "fha" ? 0.025 : 0.02;
         // Grant covers down payment; buyer still puts in at least 1%.
         grantAmt = Math.max(0, Math.min(Math.round(price * pct), downPayment - buyerMinimum));
         stack.push({ name: `Virginia Housing DPA Grant (${(pct * 100).toFixed(1)}%, ${loanLabel})`, amount: grantAmt, badge: "Grant" });
-        if (eligible("va-housing-plus-second")) {
+        if (vhChoice === "auto" && eligible("va-housing-plus-second")) {
           notes.push("You also qualify for the Plus Second Mortgage, but it can't be combined with the DPA Grant. The grant is shown because it never has to be repaid.");
         }
-      } else if (loanType !== "va" && eligible("va-housing-plus-second")) {
+      } else if (loanType !== "va" && vhChoice !== "grant" && eligible("va-housing-plus-second")) {
         let pct = 0;
         if (loanType === "fha") pct = fico >= 680 ? 0.05 : 0.035;
         if (loanType === "conv") pct = fico >= 640 ? 0.03 : 0;
@@ -234,28 +241,28 @@
         }
       }
 
-      // 2. One local down payment loan, sized to the remaining gap
-      if (!isBelowMarket) {
-        const local = byKind("local_loan")[0];
-        if (local) {
-          const s = local.sim;
-          let cap = Infinity;
-          if (s.maxDollar) cap = Math.min(cap, s.maxDollar);
-          if (s.maxDollarBySize) cap = Math.min(cap, s.maxDollarBySize[appState.householdSize]);
-          if (s.maxPercent) cap = Math.min(cap, Math.round(price * s.maxPercent));
-          if (s.percentByAmi) cap = Math.min(cap, Math.round(price * (householdAmiPercent <= 60 ? 0.30 : 0.20)));
-          const gap = cashNeededWithoutAid - grantAmt - plusAmt - Math.max(savings, buyerMinimum);
-          localAmt = Math.max(0, Math.min(cap, gap));
-          if (localAmt > 0) {
-            stack.push({ name: local.sim.label, amount: localAmt, badge: "Deferred loan" });
-            if (s.maxDollarIsAssumed && localAmt >= s.maxDollar) {
-              notes.push(`${local.sim.label}: no maximum is published; this estimate caps it at the County's $50,000 example.`);
-            }
-          } else {
-            notes.push(`${local.sim.label} not needed in this scenario — your savings and other aid already cover the cash required. These programs lend based on need.`);
+      // 2. One local down payment loan, sized to the remaining gap.
+      //    Some loans only work on market-rate homes, others (Alexandria FHAP) only on the City's affordable homes.
+      const local = byKind("local_loan").filter((p) => Boolean(p.sim.belowMarketOnly) === isBelowMarket)[0];
+      if (local) {
+        const s = local.sim;
+        let cap = Infinity;
+        if (s.maxDollar) cap = Math.min(cap, s.maxDollar);
+        if (s.maxDollarBySize) cap = Math.min(cap, s.maxDollarBySize[appState.householdSize]);
+        if (s.maxPercent) cap = Math.min(cap, Math.round(price * s.maxPercent));
+        if (s.percentByAmi) cap = Math.min(cap, Math.round(price * (householdAmiPercent <= 60 ? 0.30 : 0.20)));
+        const gap = cashNeededWithoutAid - grantAmt - plusAmt - Math.max(savings, buyerMinimum);
+        localAmt = Math.max(0, Math.min(cap, gap));
+        if (localAmt > 0) {
+          stack.push({ name: local.sim.label, amount: localAmt, badge: "Deferred loan" });
+          if (s.maxDollarIsAssumed && localAmt >= s.maxDollar) {
+            notes.push(`${local.sim.label}: no maximum is published; this estimate caps it at the County's $50,000 example.`);
           }
+        } else {
+          notes.push(`${local.sim.label} not needed in this scenario — your savings and other aid already cover the cash required. These programs lend based on need.`);
         }
-      } else {
+      }
+      if (isBelowMarket) {
         if (eligible("ffx-dpa-loan")) notes.push("The Fairfax Down Payment Loan can't be used on Fairfax ADU/WDU homes.");
         const unit = byKind("bmr_unit", ["eligible", "conditional"])[0];
         if (unit) stack.push({ name: `${unit.name.replace(/\s*\(.*\)$/, "")} pricing`, amount: 0, badge: "2% down" });
@@ -308,8 +315,113 @@
       return {
         loanLabel, rate, rateCut, downPayment, closingCosts, cashNeededWithoutAid, totalAid, cashToClose, shortfall,
         firstMortgage, firstPI, plusPI, taxes, insurance, mi, housingPayment, rateSavings, frontDti, backDti,
-        stack, notes, notCounted, savings
+        stack, notes, notCounted, savings, price, grantAmt, plusAmt, localAmt, loanType, isBelowMarket
       };
+    }
+
+    /** Remaining loan balance after n monthly payments. */
+    function balanceAfter(principal, annualRatePercent, months) {
+      if (principal <= 0) return 0;
+      const r = annualRatePercent / 1200;
+      if (r === 0) return Math.max(0, principal - (principal / 360) * months);
+      const pmt = calculateMonthlyPI(principal, annualRatePercent);
+      return Math.max(0, principal * Math.pow(1 + r, months) - pmt * ((Math.pow(1 + r, months) - 1) / r));
+    }
+
+    /** Eligibility depends on price (program price caps), so re-evaluate for what-if prices. */
+    function evaluateAt(price) {
+      const saved = appState.targetHomePrice;
+      appState.targetHomePrice = price;
+      try { return evaluateEligibility(); } finally { appState.targetHomePrice = saved; }
+    }
+
+    /** Highest price (step $5,000) whose total debt-to-income stays at or under dtiCap. */
+    function solveMaxPrice(dtiCap) {
+      if (appState.annualIncome <= 0) return null;
+      let best = null;
+      for (let price = 100000; price <= VH_PRICE_LIMIT_NOVA; price += 5000) {
+        const ev = evaluateAt(price);
+        const sim = runSimulation(ev.programs, ev.householdAmiPercent, { price });
+        if (sim.backDti != null && sim.backDti <= dtiCap) best = { price, sim };
+      }
+      return best;
+    }
+
+    /** Side-by-side paths: DPA Grant vs Plus Second (market-rate) vs an ADU/WDU home. */
+    function buildComparison(evaluatedPrograms, householdAmiPercent) {
+      const has = (id, statuses = ["eligible"]) => evaluatedPrograms.some((p) => p.id === id && statuses.includes(p.status));
+      const cols = [];
+      const isVa = appState.isVeteranOrMilitary;
+      if (!isVa && has("va-housing-dpa")) cols.push({ key: "grant", title: "DPA Grant path", opts: { vh: "grant", path: "open_market" } });
+      if (!isVa && has("va-housing-plus-second")) cols.push({ key: "plus", title: "Plus Second path", opts: { vh: "plus", path: "open_market" } });
+      if (isVa) cols.push({ key: "va", title: "VA loan path", opts: { vh: "auto", path: "open_market" } });
+      const hasUnit = evaluatedPrograms.some((p) => p.sim && p.sim.kind === "bmr_unit" && p.status !== "ineligible");
+      if (hasUnit) cols.push({ key: "adu", title: "ADU / WDU home", opts: { vh: "auto", path: "below_market", price: appState.aduPrice }, priceIsExample: true });
+      if (cols.length < 2) return null;
+      return cols.map((c) => {
+        const price = c.opts.price ?? appState.targetHomePrice;
+        const ev = c.opts.price ? evaluateAt(price) : { programs: evaluatedPrograms, householdAmiPercent };
+        const sim = runSimulation(ev.programs, ev.householdAmiPercent, { ...c.opts, price });
+        const firstBal = balanceAfter(sim.firstMortgage, sim.rate, 60);
+        const plusBal = balanceAfter(sim.plusAmt, sim.rate, 60);
+        const owedOnAssistance = plusBal + sim.localAmt;
+        const equity5 = Math.max(0, price - firstBal - plusBal - sim.localAmt);
+        return { ...c, price, sim, owedOnAssistance, equity5 };
+      });
+    }
+
+    function renderComparison(evaluatedPrograms, householdAmiPercent) {
+      const el = document.getElementById("comparison-card");
+      if (!el) return;
+      const cols = appState.annualIncome > 0 ? buildComparison(evaluatedPrograms, householdAmiPercent) : null;
+      el.classList.toggle("hidden", !cols);
+      if (!cols) { el.innerHTML = ""; return; }
+      const minOf = (fn) => Math.min(...cols.map(fn));
+      const lowCash = minOf((c) => c.sim.cashToClose);
+      const lowPay = minOf((c) => c.sim.housingPayment);
+      const lowOwed = minOf((c) => c.owedOnAssistance);
+      const tag = (on) => (on ? ` <span class="ml-1 text-[10px] font-bold text-emerald-700">Lowest</span>` : "");
+      const assistance = (c) => [
+        c.sim.grantAmt ? `${formatCurrency(c.sim.grantAmt)} grant` : "",
+        c.sim.plusAmt ? `${formatCurrency(c.sim.plusAmt)} second loan` : "",
+        c.sim.localAmt ? `${formatCurrency(c.sim.localAmt)} county loan` : ""
+      ].filter(Boolean).join(" + ") || "None";
+      const row = (label, fn, help = "") => `
+        <tr class="border-t border-slate-100">
+          <th scope="row" class="py-2 pr-3 text-left font-semibold text-slate-600 align-top">${label}${help ? `<span class="block font-normal text-[10px] text-slate-400">${help}</span>` : ""}</th>
+          ${cols.map((c) => `<td class="py-2 px-2 align-top font-mono text-slate-900">${fn(c)}</td>`).join("")}
+        </tr>`;
+      el.innerHTML = `
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="text-base font-bold text-slate-900">Compare your options</h3>
+          <p class="text-[11px] text-slate-500">Same income, debts, rate and credit. Assistance sized to need.</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead><tr>
+              <th scope="col" class="sr-only">Measure</th>
+              ${cols.map((c) => `<th scope="col" class="py-2 px-2 text-left text-slate-900">${escapeHtml(c.title)}</th>`).join("")}
+            </tr></thead>
+            <tbody>
+              ${row("Home price", (c) => c.priceIsExample
+                ? `<label class="block"><span class="sr-only">Example ADU or WDU price</span><input id="adu-price" type="number" min="50000" max="800000" step="5000" value="${c.price}" class="no-print w-28 px-2 py-1 rounded-lg border border-slate-300 font-mono text-xs"><span class="print-only">${formatCurrency(c.price)}</span></label><span class="block text-[10px] text-slate-400 font-sans">example; check current listings</span>`
+                : formatCurrency(c.price))}
+              ${row("Assistance used", (c) => `<span class="font-sans">${assistance(c)}</span>`)}
+              ${row("Cash to close", (c) => formatCurrency(c.sim.cashToClose) + tag(c.sim.cashToClose === lowCash && cols.length > 1))}
+              ${row("Monthly payment", (c) => formatCurrency(Math.round(c.sim.housingPayment)) + tag(Math.round(c.sim.housingPayment) === Math.round(lowPay)), "incl. taxes, insurance, MI")}
+              ${row("Debt-to-income", (c) => (c.sim.backDti == null ? "—" : c.sim.backDti.toFixed(0) + "%"))}
+              ${row("Assistance still owed after 5 years", (c) => formatCurrency(Math.round(c.owedOnAssistance)) + tag(Math.round(c.owedOnAssistance) === Math.round(lowOwed)), "second-loan balance + deferred county loans")}
+              ${row("Equity after 5 years", (c) => formatCurrency(Math.round(c.equity5)), "before any change in home value")}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">The grant is never repaid; the Plus Second is a 30-year loan with a payment. County loans are deferred: you repay them (and for shared-equity loans like Fairfax's, a share of the home's value) when you sell or refinance. ADU/WDU homes have resale price controls, so their equity grows more slowly than a market-rate home's.</p>
+      `;
+      const input = document.getElementById("adu-price");
+      if (input) input.addEventListener("change", (e) => {
+        const n = Number(e.target.value);
+        if (Number.isFinite(n) && n >= 50000) { appState.aduPrice = Math.min(800000, n); updateDashboard(); }
+      });
     }
 
     function renderSimulator(evaluatedPrograms, householdAmiPercent) {
@@ -346,6 +458,8 @@
       }
 
       const r = runSimulation(evaluatedPrograms, householdAmiPercent);
+      const max43 = solveMaxPrice(43);
+      const max45 = solveMaxPrice(45);
       const dtiTone = r.backDti == null ? "slate" : r.backDti > 45 ? "rose" : r.backDti > 41 ? "amber" : "emerald";
       const dtiMessage = r.backDti == null ? "" : r.backDti > 45
         ? "Above the 45% most programs allow — lenders are unlikely to approve this payment."
@@ -414,6 +528,15 @@
             ${r.notes.map((n) => `<p class="leading-relaxed">${escapeHtml(n)}</p>`).join("")}
           </div>
         ` : ""}
+
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200">
+          <p class="text-xs text-slate-700">
+            ${max43
+              ? `<strong>Max affordable price:</strong> about <strong>${formatCurrency(max43.price)}</strong> at 43% debt-to-income${max45 && max45.price > max43.price ? `, up to ${formatCurrency(max45.price)} at 45%` : ""}, with your debts, rate and the assistance above.${max43.sim.cashToClose > r.savings && appState.cashSavings > 0 ? ` You'd need about ${formatCurrency(max43.sim.cashToClose)} cash to close at that price.` : ""}`
+              : `<strong>Max affordable price:</strong> under ${formatCurrency(100000)} at 43% debt-to-income with these inputs. Lower debts or a co-borrower would raise it.`}
+          </p>
+          ${max43 && max43.price !== appState.targetHomePrice ? `<button type="button" data-action="set-max-price" data-price="${Math.min(800000, Math.max(150000, max43.price))}" class="no-print shrink-0 px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer">Set to my max affordable price</button>` : ""}
+        </div>
 
         <p class="text-[11px] text-slate-500 leading-relaxed">
           Assumptions: closing costs ${(SIM_ASSUMPTIONS.closingCostPct * 100).toFixed(1)}% of price; ${escapeHtml(SITE.counties[appState.selectedCounty].displayName)} property tax $${SITE.counties[appState.selectedCounty].propertyTax.ratePer100.toFixed(3).replace(/0$/, "")} per $100 (${SITE.counties[appState.selectedCounty].propertyTax.taxYear}); rate ${SIM_ASSUMPTIONS.defaultRate.toFixed(2)}% default (${escapeHtml(SIM_ASSUMPTIONS.rateNote)}); insurance ${(SIM_ASSUMPTIONS.insurancePct * 100).toFixed(2)}%/yr; FHA mortgage insurance ${(SIM_ASSUMPTIONS.fhaAnnualMipPct * 100).toFixed(2)}%/yr; 30-year fixed. HOA dues and FHA upfront premium are not included. Use your lender's rate quote for accuracy.
@@ -704,34 +827,61 @@
       document.getElementById("ami-progress-bar").style.width = `${Math.min(100, Math.max(2, (appState.annualIncome / Math.max(highCap, 1)) * 100))}%`;
 
       renderSimulator(programs, householdAmiPercent);
+      renderComparison(programs, householdAmiPercent);
       renderPartners(programs);
       renderOfficialOffices();
 
       const grid = document.getElementById("programs-grid");
-      if (!hasIncome) {
-        document.getElementById("visible-programs-count").textContent = `${programs.length} programs available to check`;
-        grid.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-sm text-slate-700">Enter your income to check eligibility for ${programs.length} programs in ${escapeHtml(countyData.name)}.</div>`;
-        renderChecklist([]);
-        syncUrl();
-        return;
-      }
+      // Before income is entered, show every program as "enter income to check" instead of an empty list.
+      const shown = hasIncome ? programs : programs.map((p) => (p.status === "ineligible" && p.closed
+        ? p
+        : { ...p, status: "pending", statusReason: "Enter your household income above to check this program." }));
+      const focusId = PAGE.focusProgram || "";
+      const ordered = focusId ? [...shown].sort((x, y) => (y.id === focusId) - (x.id === focusId)) : shown;
+      const filteredPrograms = !hasIncome || appState.activeFilter === "all" ? ordered : ordered.filter((p) => p.status === appState.activeFilter);
+      document.getElementById("visible-programs-count").textContent = hasIncome
+        ? `Showing ${filteredPrograms.length} of ${programs.length} programs`
+        : `${programs.length} programs to check`;
+      grid.innerHTML = filteredPrograms.map((prog) => programCardHtml(prog, prog.id === focusId)).join("");
 
-      const filteredPrograms = appState.activeFilter === "all" ? programs : programs.filter((p) => p.status === appState.activeFilter);
-      document.getElementById("visible-programs-count").textContent = `Showing ${filteredPrograms.length} of ${programs.length} programs`;
+      grid.querySelectorAll(".prog-res-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openResourcesDrawer(btn.getAttribute("data-prog-res")));
+      });
 
+      renderChecklist(hasIncome ? programs : []);
+      syncUrl();
+    }
+
+    const FUNDING = {
+      open: { label: "Open", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+      limited: { label: "Limited funds", cls: "bg-amber-50 text-amber-800 border-amber-200" },
+      closed: { label: "Closed", cls: "bg-rose-50 text-rose-800 border-rose-200" },
+      check: { label: "Confirm with lender", cls: "bg-slate-50 text-slate-600 border-slate-200" }
+    };
+
+    function programCardHtml(prog, isFocus) {
       const badgeStyles = {
         eligible: "bg-emerald-100 text-emerald-800 border-emerald-200",
         conditional: "bg-amber-100 text-amber-800 border-amber-200",
-        ineligible: "bg-slate-100 text-slate-600 border-slate-200"
+        ineligible: "bg-slate-100 text-slate-600 border-slate-200",
+        pending: "bg-slate-50 text-slate-600 border-slate-200"
       };
-      const badgeLabels = { eligible: "Likely Eligible", conditional: "Conditional", ineligible: "Not Available / Out of Range" };
-
-      grid.innerHTML = filteredPrograms.map((prog) => `
-        <article class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 space-y-4 transition ${prog.status === "ineligible" ? "opacity-80" : ""} print-shadow-none">
+      const badgeLabels = { eligible: "Likely Eligible", conditional: "Conditional", ineligible: "Not Available / Out of Range", pending: "Enter income to check" };
+      const boxStyles = {
+        eligible: "bg-emerald-50/70 border border-emerald-200/80 text-emerald-950",
+        conditional: "bg-amber-50/70 border border-amber-200/80 text-amber-950",
+        ineligible: "bg-slate-50 border border-slate-200 text-slate-700",
+        pending: "bg-slate-50 border border-slate-200 text-slate-600"
+      };
+      const f = prog.funding && FUNDING[prog.funding.status];
+      const checked = prog.funding ? formatDate(prog.funding.checked) : DATA_VERIFIED;
+      return `
+        <article id="program-${escapeHtml(prog.id)}" class="bg-white rounded-2xl shadow-sm border ${isFocus ? "border-emerald-400 ring-2 ring-emerald-200" : "border-slate-200/90"} p-5 sm:p-6 space-y-4 transition ${prog.status === "ineligible" ? "opacity-80" : ""} print-shadow-none">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyles[prog.status]}">${badgeLabels[prog.status]}</span>
+                ${f ? `<span class="funding-badge px-2 py-0.5 rounded-full text-[11px] font-semibold border ${f.cls}" title="${escapeHtml(prog.funding.note)}">Funding: ${f.label}</span>` : ""}
                 <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(prog.scope)}</span>
               </div>
               <h3 class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(prog.name)}</h3>
@@ -743,8 +893,9 @@
             </div>
           </div>
 
-          <div class="p-3 rounded-xl ${prog.status === "eligible" ? "bg-emerald-50/70 border border-emerald-200/80 text-emerald-950" : prog.status === "conditional" ? "bg-amber-50/70 border border-amber-200/80 text-amber-950" : "bg-slate-50 border border-slate-200 text-slate-700"} text-xs leading-relaxed">
+          <div class="p-3 rounded-xl ${boxStyles[prog.status]} text-xs leading-relaxed">
             <strong>Assessment:</strong> ${escapeHtml(prog.statusReason)}
+            ${prog.funding ? `<span class="block mt-1 text-slate-600"><strong>Funding:</strong> ${escapeHtml(prog.funding.note)} <span class="text-slate-400">(checked ${escapeHtml(checked)})</span></span>` : ""}
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
@@ -757,26 +908,55 @@
             <div>
               <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">How to Qualify &amp; Apply</h4>
               <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside">
-                ${prog.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+                ${prog.steps.map((st) => `<li>${escapeHtml(st)}</li>`).join("")}
               </ol>
             </div>
           </div>
 
           <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-            <a href="${escapeHtml(prog.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2">Official program page ↗ <span class="text-slate-400 no-underline">(checked ${escapeHtml(DATA_VERIFIED)})</span></a>
+            <a href="${escapeHtml(prog.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2">Official program page ↗ <span class="text-slate-400 no-underline">(checked ${escapeHtml(formatDate(prog.lastVerified))})</span></a>
+            ${PROGRAM_PAGES[prog.id] ? `<a href="${escapeHtml(BASE_PATH + PROGRAM_PAGES[prog.id])}" class="text-[11px] font-semibold text-slate-600 hover:text-slate-900 underline underline-offset-2">Program guide</a>` : ""}
             <button type="button" data-prog-res="${escapeHtml(prog.id)}" class="prog-res-btn no-print px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition cursor-pointer">
               Contacts &rarr;
             </button>
           </div>
-        </article>
-      `).join("");
+        </article>`;
+    }
 
-      grid.querySelectorAll(".prog-res-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openResourcesDrawer(btn.getAttribute("data-prog-res")));
+    function syncFormFromState() {
+      document.getElementById("annual-income").value = appState.annualIncome || "";
+      document.getElementById("household-size").value = String(appState.householdSize);
+      document.getElementById("qual-first-gen").checked = appState.isFirstGenBuyer;
+      document.getElementById("qual-veteran").checked = appState.isVeteranOrMilitary;
+      document.getElementById("qual-live-work-local").checked = appState.livesOrWorksLocal;
+      document.getElementById("qual-dependents").checked = appState.hasEligibleDependents;
+      document.getElementById("target-home-price").value = appState.targetHomePrice;
+      document.getElementById("cash-savings").value = appState.cashSavings || "";
+      document.getElementById("monthly-debts").value = appState.monthlyDebts || "";
+      document.getElementById("base-rate").value = appState.baseRate;
+      document.getElementById("include-sparc").checked = appState.includeSparc;
+      setFthbToggle();
+      setCreditButtons();
+    }
+
+    function setFthbToggle() {
+      const toggle = document.getElementById("first-time-toggle");
+      const knob = document.getElementById("first-time-knob");
+      toggle.setAttribute("aria-checked", String(appState.isFirstTimeBuyer));
+      toggle.classList.toggle("bg-emerald-600", appState.isFirstTimeBuyer);
+      toggle.classList.toggle("bg-slate-300", !appState.isFirstTimeBuyer);
+      knob.classList.toggle("translate-x-5", appState.isFirstTimeBuyer);
+      knob.classList.toggle("translate-x-0", !appState.isFirstTimeBuyer);
+    }
+
+    function setCreditButtons() {
+      document.querySelectorAll(".credit-tier-btn").forEach((b) => {
+        const active = Number(b.getAttribute("data-credit-tier")) === appState.creditScoreTier;
+        b.setAttribute("aria-pressed", String(active));
+        b.className = active
+          ? "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer"
+          : "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
       });
-
-      renderChecklist(programs);
-      syncUrl();
     }
 
     /**
@@ -856,73 +1036,72 @@
       if (!el) return;
       const { countyData, programs, householdAmiPercent } = evaluateEligibility();
       const r = appState.annualIncome > 0 ? runSimulation(programs, householdAmiPercent) : null;
+      const max43 = r ? solveMaxPrice(43) : null;
+      const max45 = r ? solveMaxPrice(45) : null;
       const row = (k, v) => `<tr><th scope="row">${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`;
-      const list = (status) => programs.filter((p) => p.status === status).map((p) => `<li><strong>${escapeHtml(p.name)}</strong> — ${escapeHtml(p.highlightValue)}<br><span>${escapeHtml(p.sourceUrl)}</span></li>`).join("") || "<li>None</li>";
+      const credit = appState.creditScoreTier === 680 ? "680+" : appState.creditScoreTier === 640 ? "640–679" : "620–639";
+      const relevant = programs.filter((p) => p.status === "eligible" || p.status === "conditional");
+      const fundingLabel = (p) => (p.funding && FUNDING[p.funding.status] ? FUNDING[p.funding.status].label : "—");
+      const shortUrl = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+      const localProgram = relevant.find((p) => p.sim && p.sim.kind === "local_loan");
+      const questions = [
+        "Are you a Virginia Housing-approved lender, and which Virginia Housing first mortgages can I use?",
+        "For my numbers, which is better: the DPA Grant or the Plus Second Mortgage?",
+        localProgram ? `Do you work with the ${localProgram.name}? What is its current funding and timeline?` : null,
+        relevant.some((p) => p.sim && p.sim.kind === "rate_cut") ? "Can you reserve SPARC funds for me, and when?" : null,
+        "What are today's rate, APR and estimated closing costs for this scenario?",
+        "How much cash should I have at closing, including reserves?"
+      ].filter(Boolean);
       el.innerHTML = `
-        <h1>Homebuyer Assistance Report${appState.fullName.trim() ? " — " + escapeHtml(appState.fullName.trim()) : ""}</h1>
-        <p class="print-meta">${escapeHtml(countyData.displayName)}, Virginia • Generated ${escapeHtml(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }))} • Program data verified ${escapeHtml(DATA_VERIFIED)}</p>
-        <h2>Your inputs</h2>
-        <table>
-          ${row("Gross household income", formatCurrency(appState.annualIncome))}
-          ${row("Household size", String(appState.householdSize))}
-          ${row("First-time buyer", appState.isFirstTimeBuyer ? "Yes" : "No")}
-          ${row("Military / veteran", appState.isVeteranOrMilitary ? "Yes" : "No")}
-          ${row("Lives or works locally", appState.livesOrWorksLocal ? "Yes" : "No")}
-          ${row("Credit score range", appState.creditScoreTier === 680 ? "680+" : appState.creditScoreTier === 640 ? "640–679" : "620–639")}
-          ${row("Target price", formatCurrency(appState.targetHomePrice))}
-          ${row("Cash available", formatCurrency(appState.cashSavings))}
-          ${row("Monthly debts", formatCurrency(appState.monthlyDebts))}
-          ${row("Interest rate used", appState.baseRate.toFixed(3).replace(/0+$/, "").replace(/\.$/, "") + "%")}
-        </table>
-        ${r ? `
-        <h2>Estimate</h2>
-        <table>
-          ${row("Loan type", r.loanLabel)}
-          ${row("Assistance used", formatCurrency(r.totalAid) + (r.stack.length ? " (" + r.stack.map((s) => s.name + (s.amount ? " " + formatCurrency(s.amount) : "")).join("; ") + ")" : ""))}
-          ${row("Estimated cash to close", formatCurrency(r.cashToClose) + " (vs. " + formatCurrency(r.cashNeededWithoutAid) + " without aid)")}
-          ${row("Estimated monthly payment", formatCurrency(Math.round(r.housingPayment)) + " (principal, interest, taxes, insurance" + (r.mi > 0 ? ", mortgage insurance" : "") + ")")}
-          ${row("Debt-to-income", r.backDti == null ? "—" : r.backDti.toFixed(0) + "%")}
-        </table>` : "<p>Enter an income to see an estimate.</p>"}
-        <h2>Likely eligible</h2><ul>${list("eligible")}</ul>
-        <h2>Conditional (needs an approval or extra requirement)</h2><ul>${list("conditional")}</ul>
-        <p class="print-disclaimer">Estimates for planning purposes only. This is not financial advice, a loan approval, or a commitment to lend. Program rules, funding and limits change; confirm everything with the program and a Virginia Housing-approved lender.</p>
+        <h1>Homebuyer Scenario for Your Lender${appState.fullName.trim() ? " — " + escapeHtml(appState.fullName.trim()) : ""}</h1>
+        <p class="print-meta">${escapeHtml(countyData.displayName)}, Virginia • Prepared ${escapeHtml(new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }))} with NoVA Homebuyer Finder • Program data verified ${escapeHtml(DATA_VERIFIED)}</p>
+        <div class="print-grid">
+          <section>
+            <h2>Borrower scenario</h2>
+            <table>
+              ${row("Household size", String(appState.householdSize))}
+              ${row("Gross annual income (all adults 18+)", formatCurrency(appState.annualIncome))}
+              ${row("Income vs. area median", r ? `about ${householdAmiPercent.toFixed(0)}% AMI` : "—")}
+              ${row("Buying in", countyData.displayName)}
+              ${row("First-time buyer", appState.isFirstTimeBuyer ? "Yes" : "No")}
+              ${row("Military / veteran", appState.isVeteranOrMilitary ? "Yes" : "No")}
+              ${row("Lives or works locally", appState.livesOrWorksLocal ? "Yes" : "No")}
+              ${row("Credit score range", credit)}
+              ${row("Monthly debt payments", formatCurrency(appState.monthlyDebts))}
+              ${row("Cash available", formatCurrency(appState.cashSavings))}
+            </table>
+          </section>
+          <section>
+            <h2>Estimate</h2>
+            ${r ? `<table>
+              ${row("Target price", formatCurrency(r.price) + (r.isBelowMarket ? " (ADU/WDU path)" : ""))}
+              ${row("Loan type / first mortgage", `${r.loanLabel} • ${formatCurrency(r.firstMortgage)}`)}
+              ${row("Assistance used", r.stack.filter((s) => s.amount).map((s) => `${s.name} ${formatCurrency(s.amount)}`).join("; ") || "None")}
+              ${row("Est. cash to close", formatCurrency(r.cashToClose))}
+              ${row("Est. monthly payment", `${formatCurrency(Math.round(r.housingPayment))} (P&I ${formatCurrency(Math.round(r.firstPI + r.plusPI))}, tax ${formatCurrency(Math.round(r.taxes))}, ins. ${formatCurrency(Math.round(r.insurance))}${r.mi ? `, MI ${formatCurrency(Math.round(r.mi))}` : ""})`)}
+              ${row("Rate used", `${r.rate.toFixed(3).replace(/0+$/, "").replace(/\.$/, "")}%${r.rateCut ? " (incl. SPARC −1%)" : ""}`)}
+              ${row("Debt-to-income (housing / total)", r.backDti == null ? "—" : `${r.frontDti.toFixed(0)}% / ${r.backDti.toFixed(0)}%`)}
+              ${row("Max price at 43% / 45% DTI", max43 ? `${formatCurrency(max43.price)} / ${formatCurrency((max45 || max43).price)}` : "under $100,000")}
+            </table>` : "<p>Enter an income to see an estimate.</p>"}
+          </section>
+        </div>
+        <h2>Programs to discuss</h2>
+        ${relevant.length ? `<table class="programs">
+          <thead><tr><th>Program</th><th>Fit</th><th>Funding</th><th>Official page</th></tr></thead>
+          <tbody>${relevant.map((p) => `<tr><td>${escapeHtml(p.name)}</td><td>${p.status === "eligible" ? "Likely eligible" : "Conditional"}</td><td>${escapeHtml(fundingLabel(p))}</td><td class="url">${escapeHtml(shortUrl(p.sourceUrl))}</td></tr>`).join("")}</tbody>
+        </table>` : "<p>None yet. Enter an income to check programs.</p>"}
+        <div class="print-grid">
+          <section>
+            <h2>Questions for your lender</h2>
+            <ol>${questions.map((q) => `<li>${escapeHtml(q)}</li>`).join("")}</ol>
+          </section>
+          <section>
+            <h2>Lender notes</h2>
+            <div class="note-lines"><p>Loan officer / NMLS:</p><p>Phone / email:</p><p>Quoted rate &amp; APR:</p><p>Next step &amp; date:</p></div>
+          </section>
+        </div>
+        <p class="print-disclaimer">Planning estimate only, prepared by the buyer with a free online tool. Not a loan application, approval, or commitment to lend. Program rules, limits and funding change; confirm with each program and the lender.</p>
       `;
-    }
-
-    function syncFormFromState() {
-      document.getElementById("annual-income").value = appState.annualIncome || "";
-      document.getElementById("household-size").value = String(appState.householdSize);
-      document.getElementById("qual-first-gen").checked = appState.isFirstGenBuyer;
-      document.getElementById("qual-veteran").checked = appState.isVeteranOrMilitary;
-      document.getElementById("qual-live-work-local").checked = appState.livesOrWorksLocal;
-      document.getElementById("qual-dependents").checked = appState.hasEligibleDependents;
-      document.getElementById("target-home-price").value = appState.targetHomePrice;
-      document.getElementById("cash-savings").value = appState.cashSavings || "";
-      document.getElementById("monthly-debts").value = appState.monthlyDebts || "";
-      document.getElementById("base-rate").value = appState.baseRate;
-      document.getElementById("include-sparc").checked = appState.includeSparc;
-      setFthbToggle();
-      setCreditButtons();
-    }
-
-    function setFthbToggle() {
-      const toggle = document.getElementById("first-time-toggle");
-      const knob = document.getElementById("first-time-knob");
-      toggle.setAttribute("aria-checked", String(appState.isFirstTimeBuyer));
-      toggle.classList.toggle("bg-emerald-600", appState.isFirstTimeBuyer);
-      toggle.classList.toggle("bg-slate-300", !appState.isFirstTimeBuyer);
-      knob.classList.toggle("translate-x-5", appState.isFirstTimeBuyer);
-      knob.classList.toggle("translate-x-0", !appState.isFirstTimeBuyer);
-    }
-
-    function setCreditButtons() {
-      document.querySelectorAll(".credit-tier-btn").forEach((b) => {
-        const active = Number(b.getAttribute("data-credit-tier")) === appState.creditScoreTier;
-        b.setAttribute("aria-pressed", String(active));
-        b.className = active
-          ? "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm cursor-pointer"
-          : "credit-tier-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer";
-      });
     }
 
     /**
@@ -930,6 +1109,9 @@
      * INITIALIZATION & EVENT LISTENERS
      * ============================================================================
      */
+    // Program landing pages preset the purchase path (e.g. ADU/WDU programs).
+    if (PAGE.presetPath === "below_market") { appState.simPath = "below_market"; appState.targetHomePrice = 285000; }
+
     window.addEventListener("DOMContentLoaded", () => {
       loadFromUrl();
       populateLocationSelects();
@@ -1023,6 +1205,13 @@
 
       document.getElementById("open-resources-btn").addEventListener("click", () => openResourcesDrawer(null));
       document.getElementById("official-offices-all-btn").addEventListener("click", () => openResourcesDrawer(null));
+      document.getElementById("simulator-output-card").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-action=set-max-price]");
+        if (!btn) return;
+        appState.targetHomePrice = Number(btn.dataset.price);
+        document.getElementById("target-home-price").value = appState.targetHomePrice;
+        updateDashboard();
+      });
       document.getElementById("partners-scope-btn").addEventListener("click", () => {
         appState.partnerScope = appState.partnerScope === "all" ? "county" : "all";
         updateDashboard();
