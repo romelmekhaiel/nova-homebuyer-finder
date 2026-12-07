@@ -120,7 +120,8 @@ with sync_playwright() as p:
     print("\n== Calculator scenarios ==")
     def scenario(path, label, setup):
         open_page(path)
-        page.evaluate("(s) => { Object.assign(window.__novaApp.appState, s); window.__novaApp.updateDashboard(); }", setup)
+        base = {"annualIncome": 92000, "cashSavings": 15000, "monthlyDebts": 400}
+        page.evaluate("(s) => { Object.assign(window.__novaApp.appState, s); window.__novaApp.updateDashboard(); }", {**base, **setup})
         snap = page.evaluate(SNAP)
         print(f"-- {label}: E={snap['eligible']} C={snap['conditional']}")
         return snap
@@ -146,19 +147,41 @@ with sync_playwright() as p:
     rate = page.evaluate("document.getElementById('base-rate').value")
     check(float(rate) == DATA["assumptions"]["defaultRate"], f"default rate from JSON: {rate}")
 
-    print("\n== Shareable URLs ==")
-    open_page(BASE + "loudoun-county/?i=130000&h=4&t=conv")
-    st = page.evaluate("[window.__novaApp.appState.annualIncome, window.__novaApp.appState.householdSize, window.__novaApp.appState.loanType, document.getElementById('county-select').value, document.getElementById('annual-income').value]")
-    check(st == [130000, 4, "conv", "loudoun", "130000"], f"query params restore state: {st}")
-    page.select_option("#county-select", "arlington")
-    url = page.evaluate("location.pathname + location.search")
-    check(url.startswith(BASE + "arlington-county/?") and "i=130000" in url and "h=4" in url, f"switching county updates path + keeps inputs: {url}")
+    print("\n== Privacy: inputs never sit in the address bar ==")
+    open_page(BASE + "fairfax-county/")
+    fresh = page.evaluate("""() => ({
+      income: document.getElementById('annual-income').value,
+      cash: document.getElementById('cash-savings').value,
+      debts: document.getElementById('monthly-debts').value,
+      err: !document.getElementById('income-error').classList.contains('hidden'),
+      store: localStorage.length + sessionStorage.length + document.cookie.length
+    })""")
+    check(fresh["income"] == "" and fresh["cash"] == "" and fresh["debts"] == "", f"form starts empty for every visitor: {fresh}")
+    check(not fresh["err"], "no income error before the visitor types")
     page.fill("#annual-income", "88000")
-    url = page.evaluate("location.pathname + location.search")
-    check("i=88000" in url, f"editing income updates URL: {url}")
+    page.fill("#cash-savings", "20000")
+    page.select_option("#household-size", "3")
+    url = page.evaluate("location.pathname + location.search + location.hash")
+    check(url == BASE + "fairfax-county/", f"typing does not put numbers in the URL: {url}")
+    page.select_option("#county-select", "arlington")
+    url = page.evaluate("location.pathname + location.search + location.hash")
+    check(url == BASE + "arlington-county/", f"switching county changes only the page path: {url}")
+    share = page.evaluate("window.__novaApp.buildShareUrl()")
+    check("/arlington-county/?" in share and "i=88000" in share and "sv=20000" in share and "h=3" in share, f"Copy share link builds a link with the numbers: {share}")
+    check(page.evaluate("localStorage.length + sessionStorage.length + document.cookie.length") == 0, "nothing stored in the browser")
+    page.fill("#annual-income", "")
+    page.dispatch_event("#annual-income", "input")
+    check(page.evaluate("!document.getElementById('income-error').classList.contains('hidden')"), "income error appears after the visitor clears the field")
+
+    print("\n== Opening a shared link ==")
+    open_page(BASE + "loudoun-county/?i=130000&h=4&t=conv")
+    st = page.evaluate("[window.__novaApp.appState.annualIncome, window.__novaApp.appState.householdSize, window.__novaApp.appState.loanType, document.getElementById('county-select').value, document.getElementById('annual-income').value, location.pathname + location.search]")
+    check(st[:5] == [130000, 4, "conv", "loudoun", "130000"], f"shared link restores the numbers: {st[:5]}")
+    check(st[5] == BASE + "loudoun-county/", f"numbers are then removed from the address bar: {st[5]}")
     open_page(BASE + "#i=111000&h=3&c=alexandria&p=500000&t=conv")
-    st = page.evaluate("[window.__novaApp.appState.annualIncome, document.getElementById('county-select').value, location.pathname + location.search]")
-    check(st[0] == 111000 and st[1] == "alexandria" and st[2].startswith(BASE + "alexandria/?"), f"legacy #hash links still work and are upgraded: {st}")
+    st = page.evaluate("[window.__novaApp.appState.annualIncome, document.getElementById('county-select').value, location.pathname + location.search + location.hash]")
+    check(st[0] == 111000 and st[1] == "alexandria" and st[2] == BASE + "alexandria/", f"old #links still open, then the URL is cleaned: {st}")
+    check(page.evaluate("document.querySelectorAll('.copy-link-btn').length") == 2, "share button in header and next to the report button")
 
     print("\n== Print / PDF report ==")
     open_page(BASE + "fairfax-county/?i=105000&h=2&sv=30000")
