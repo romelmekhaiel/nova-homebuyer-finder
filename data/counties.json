@@ -1136,6 +1136,18 @@
       "email": "housing@alexandriava.gov",
       "address": "421 King Street, Suite 215, Alexandria, VA 22314",
       "summary": "Flexible Homeownership Assistance Program shared-equity loans up to $50,000 and City SPARC 1% rate reductions."
+    },
+    {
+      "id": "res-hud-counselor",
+      "agency": "federal",
+      "agencyLabel": "HUD-approved housing counseling",
+      "programIds": [],
+      "title": "Find a free HUD-approved housing counselor",
+      "url": "https://www.consumerfinance.gov/find-a-housing-counselor/",
+      "phone": "800-569-4287",
+      "email": null,
+      "address": null,
+      "summary": "Search by ZIP code for HUD-approved counseling agencies (the CFPB tool uses HUD's official list), or call HUD's line. Counseling is free or low-cost and many local programs require it."
     }
   ],
   "watch": [

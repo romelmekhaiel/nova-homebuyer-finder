@@ -19,6 +19,7 @@ const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
 const config = readJson("config/site.json");
 const data = readJson("data/counties.json");
 const guides = readJson("content/guides.json");
+const partnerData = readJson("data/partners.json");
 const template = readFileSync(join(ROOT, "src/template.html"), "utf8");
 
 const SITE_URL = (process.env.SITE_URL || config.siteUrl).replace(/\/+$/, "");
@@ -73,6 +74,26 @@ function validate() {
     }
   }
   for (const r of data.resources || []) if (!isUrl(r.url)) errors.push(`resources › ${r.id}: bad url`);
+
+  // Sponsored partners (data/partners.json)
+  const labels = partnerData.specialtyLabels || {};
+  const pids = new Set();
+  for (const p of partnerData.partners || []) {
+    const at = `partners › ${p.id || p.name || "(no id)"}`;
+    for (const k of ["id", "name", "role", "firm", "trustSignal"]) if (!p[k]) errors.push(`${at}: missing ${k}`);
+    if (pids.has(p.id)) errors.push(`${at}: duplicate id`);
+    pids.add(p.id);
+    if (!["loan_officer", "realtor"].includes(p.role)) errors.push(`${at}: role must be "loan_officer" or "realtor"`);
+    if (p.role === "loan_officer" && !/^\d{3,10}$/.test(String(p.nmls || ""))) errors.push(`${at}: loan officers need an NMLS ID (shown on the card)`);
+    if (!Array.isArray(p.jurisdictions) || !p.jurisdictions.length) errors.push(`${at}: jurisdictions required (county ids or "all")`);
+    for (const j of p.jurisdictions || []) if (j !== "all" && !data.counties[j]) errors.push(`${at}: unknown jurisdiction "${j}"`);
+    for (const sp of p.specialties || []) if (!labels[sp]) errors.push(`${at}: unknown specialty "${sp}"`);
+    if ((p.trustSignal || "").length > 90) errors.push(`${at}: trustSignal must be 90 characters or fewer`);
+    if (!p.phone && !p.email && !p.bookingUrl) errors.push(`${at}: needs a phone, email or bookingUrl`);
+    if (p.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) errors.push(`${at}: bad email`);
+    if (p.bookingUrl && !isUrl(p.bookingUrl)) errors.push(`${at}: bookingUrl must be https`);
+    for (const k of ["startDate", "endDate"]) if (p[k] && !isDate(p[k])) errors.push(`${at}: ${k} must be YYYY-MM-DD`);
+  }
   return errors;
 }
 
@@ -102,6 +123,19 @@ function navHtml(activeId) {
     ...config.countyOrder.map((id) => item(`${BASE}${pagePath(id)}`, data.counties[id].shortName, activeId === id)),
     item(`${BASE}partner/`, "For Lenders & Realtors", activeId === "partner")
   ].join("\n");
+}
+
+function brandHtml() {
+  // Logo + name as one link back to the home page, on every page.
+  return `      <a href="${BASE}" aria-label="${esc(config.siteName)} home" class="flex items-center gap-3 rounded-xl -m-1 p-1 hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" /></svg>
+        </span>
+        <span>
+          <span class="block text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">${esc(config.siteName)}</span>
+          <span class="text-[11px] text-slate-500 hidden sm:block">Northern Virginia down payment &amp; homebuyer assistance</span>
+        </span>
+      </a>`;
 }
 
 function footerHtml() {
@@ -209,7 +243,16 @@ const commonVars = {
   DEFAULT_RATE: String(ratePct),
   RATE_NOTE: esc(data.assumptions.rateNote),
   FOOTER: footerHtml(),
-  DATA: jsonForScript(data)
+  BRAND: brandHtml(),
+  DATA: jsonForScript({
+    ...data,
+    partners: {
+      maxCardsPerPage: partnerData.maxCardsPerPage || 3,
+      specialtyLabels: partnerData.specialtyLabels,
+      // Expired partners are dropped at build time; the page also checks dates.
+      list: (partnerData.partners || []).filter((p) => !p.endDate || p.endDate >= new Date().toISOString().slice(0, 10))
+    }
+  })
 };
 
 const pages = [{ key: "home", countyId: null }, ...config.countyOrder.map((id) => ({ key: id, countyId: id }))];
@@ -249,6 +292,7 @@ write("partner/index.html", fill(partnerTpl, {
   FORM_ACTION: formReady ? `https://formspree.io/f/${encodeURIComponent(config.formspreeId)}` : "",
   FORM_DISABLED: formReady ? "" : "disabled",
   FORM_NOTICE: formReady ? "" : `<p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-950">The inquiry form isn't active yet.${config.contactEmail ? ` Email <a class="underline" href="mailto:${esc(config.contactEmail)}">${esc(config.contactEmail)}</a> instead.` : ""}</p>`,
+  SPECIALTY_CHECKBOXES: Object.entries(partnerData.specialtyLabels || {}).map(([k, label]) => `<label class="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" name="specialties" value="${esc(label)}" class="h-4 w-4 rounded border-slate-300 text-emerald-600"> ${esc(label)}</label>`).join("\n                "),
   COUNTY_CHECKBOXES: config.countyOrder.map((id) => `<label class="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" name="counties" value="${esc(data.counties[id].displayName)}" class="h-4 w-4 rounded border-slate-300 text-emerald-600"> ${esc(data.counties[id].displayName)}</label>`).join("\n                ")
 }));
 sitemap.push({ loc: partnerCanonical, priority: "0.4" });

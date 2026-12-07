@@ -92,8 +92,16 @@ with sync_playwright() as p:
           ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent),
           guideWords: (document.querySelector('.guide article')?.innerText || '').split(/\\s+/).length,
           faqs: document.querySelectorAll('.guide details').length,
-          partnerHref: document.querySelector('.partner-card a')?.getAttribute('href'),
-          partnerTitle: document.querySelector('.partner-card h3')?.textContent,
+          partnerTitle: document.getElementById('partners-title')?.textContent,
+          partnerInfoHref: document.querySelector('#partners-section a[href$="partner/"]')?.getAttribute('href'),
+          order: (() => { const ids = ['simulator-output-card', 'checklist-container', 'partners-section', 'official-offices', 'guide-title'];
+                          const els = ids.map(id => document.getElementById(id));
+                          return els.every(Boolean) && els.every((el, i) => i === 0 || (els[i - 1].compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)); })(),
+          partnersInsideCalc: !!document.getElementById('simulator-output-card').closest('div').querySelector('#partners-section'),
+          recruitCopyInMain: document.querySelector('main').innerText.includes('Are you a NoVA Loan Officer'),
+          brand: (() => { const a = document.querySelector('header a[aria-label$=" home"]'); return a ? [a.getAttribute('href'), !!a.querySelector('svg'), a.innerText.includes('NoVA Homebuyer Finder')] : null; })(),
+          emptyPartners: document.getElementById('partners-list').innerText,
+          offices: [...document.querySelectorAll('#official-offices-list li')].map(li => li.innerText),
           badge: document.querySelector('.trust-badge')?.textContent.replace(/\\s+/g, ' ').trim(),
           footer: document.querySelector('footer')?.innerText || '',
           reportBtn: !!document.getElementById('print-report-btn'),
@@ -111,7 +119,13 @@ with sync_playwright() as p:
         check(len(faq) == 1 and len(faq[0]["mainEntity"]) == len(g["faqs"]) == info["faqs"], f"FAQPage JSON-LD with {len(g['faqs'])} questions")
         if slug:
             check(300 <= info["guideWords"] <= 520, f"guide length {info['guideWords']} words")
-        check(info["partnerTitle"] == "Local Mortgage & Realtor Partner" and info["partnerHref"] == BASE + "partner/", "partner card → /partner/")
+        check(info["partnerTitle"] == "Local Virginia Housing Lenders & NoVA Realtors" and info["partnerInfoHref"] == BASE + "partner/", "partner section + Partner info link")
+        check(info["order"], "order: estimate → action plan → partners → official offices → guide")
+        check(not info["recruitCopyInMain"], "no partner recruitment copy in the buyer flow")
+        check(info["brand"] == [BASE, True, True], f"logo + name is one link to the home page: {info['brand']}")
+        cname = DATA["counties"][county]["displayName"]
+        check(f"No featured partner in {cname} yet" in info["emptyPartners"] and "Become a partner" in info["emptyPartners"], f"compact empty state for {cname}")
+        check(2 <= len(info["offices"]) <= 4 and any("housing counselor" in o.lower() for o in info["offices"]), f"official offices listed separately ({len(info['offices'])}) incl. HUD counselor")
         check("Program data last verified" in (info["badge"] or ""), f"trust badge: {info['badge']}")
         check("estimates for planning purposes only" in info["footer"] and "financial" in info["footer"], "footer disclaimer")
         check(info["reportBtn"], "Download / Print Report button")
@@ -183,6 +197,42 @@ with sync_playwright() as p:
     check(st[0] == 111000 and st[1] == "alexandria" and st[2] == BASE + "alexandria/", f"old #links still open, then the URL is cleaned: {st}")
     check(page.evaluate("document.querySelectorAll('.copy-link-btn').length") == 2, "share button in header and next to the report button")
 
+    print("\n== Sponsored partners (fake test data, injected in the browser only) ==")
+    FAKE = [
+      {"id": "t-lo-ffx", "name": "Test Lender A", "role": "loan_officer", "firm": "Test Mortgage", "nmls": "111111", "jurisdictions": ["fairfax"], "specialties": ["virginia_housing", "county_dpa"], "trustSignal": "Virginia Housing-approved lender", "phone": "703-555-0101", "email": "a@example.com"},
+      {"id": "t-lo-adu", "name": "Test Lender B", "role": "loan_officer", "firm": "Test Bank", "nmls": "222222", "jurisdictions": ["fairfax", "loudoun"], "specialties": ["virginia_housing", "adu_wdu"], "trustSignal": "Closes ADU/WDU purchases", "bookingUrl": "https://example.com/book"},
+      {"id": "t-re-ffx", "name": "Test Realtor C", "role": "realtor", "firm": "Test Realty", "license": "0225000001", "jurisdictions": ["fairfax"], "specialties": ["adu_wdu", "first_time"], "trustSignal": "Experienced with county DPA timelines", "phone": "703-555-0103"},
+      {"id": "t-re-all", "name": "Test Realtor D", "role": "realtor", "firm": "Test Homes", "jurisdictions": ["all"], "specialties": ["first_time"], "trustSignal": "Serves all of Northern Virginia", "email": "d@example.com"},
+      {"id": "t-lo-arl", "name": "Test Lender E", "role": "loan_officer", "firm": "Test Credit Union", "nmls": "333333", "jurisdictions": ["arlington"], "specialties": ["mipap", "virginia_housing"], "trustSignal": "Virginia Housing-approved lender", "phone": "703-555-0105"},
+      {"id": "t-expired", "name": "Test Expired F", "role": "realtor", "firm": "Old Realty", "jurisdictions": ["all"], "specialties": [], "trustSignal": "Expired", "phone": "703-555-0106", "endDate": "2020-01-01"}
+    ]
+    def partners_on(path, state):
+        open_page(path)
+        return page.evaluate("""([fake, state]) => {
+          const a = window.__novaApp; a.site.partners.list = fake;
+          Object.assign(a.appState, {annualIncome: 92000, cashSavings: 15000, monthlyDebts: 400}, state); a.updateDashboard();
+          return { ids: [...document.querySelectorAll('#partners-list .partner-card')].map(c => c.dataset.partnerId),
+                   lines: [...document.querySelectorAll('#partners-list .partner-card')].map(c => c.querySelectorAll('p').length),
+                   text: document.getElementById('partners-list').innerText,
+                   rel: [...document.querySelectorAll('#partners-list a[target=_blank]')].map(x => x.rel),
+                   scopeBtn: document.getElementById('partners-scope-btn').classList.contains('hidden') ? null : document.getElementById('partners-scope-btn').textContent };
+        }""", [FAKE, state])
+    r = partners_on(BASE + "fairfax-county/", {})
+    check(len(r["ids"]) == 3 and "t-expired" not in r["ids"] and "t-lo-arl" not in r["ids"], f"Fairfax: max 3, county-matched, expired hidden: {r['ids']}")
+    check(any(x.startswith("t-lo") for x in r["ids"]) and any(x.startswith("t-re") for x in r["ids"]), "lender and Realtor both represented")
+    check(all(n == 4 for n in r["lines"]), f"every card is 4 lines: {r['lines']}")
+    check("NMLS 111111" in r["text"] or "NMLS 222222" in r["text"], "loan officer NMLS shown")
+    check(all("sponsored" in x for x in r["rel"]), f"outbound partner links are rel=sponsored: {r['rel']}")
+    r2 = partners_on(BASE + "fairfax-county/", {"simPath": "below_market"})
+    check(r2["ids"][0] in ("t-lo-adu", "t-re-ffx"), f"ADU / WDU path ranks ADU specialists first: {r2['ids']}")
+    r3 = partners_on(BASE + "arlington-county/", {})
+    check(set(r3["ids"]) == {"t-lo-arl", "t-re-all"}, f"Arlington shows Arlington + all-NoVA partners only: {r3['ids']}")
+    r4 = partners_on(BASE + "prince-william-county/", {})
+    check(r4["ids"] == ["t-re-all"] and r4["scopeBtn"] == "Show all NoVA partners", f"low inventory offers the all-NoVA toggle: {r4}")
+    page.click("#partners-scope-btn")
+    n_all = page.evaluate("document.querySelectorAll('#partners-list .partner-card').length")
+    check(n_all == 3 and page.evaluate("document.getElementById('partners-scope-btn').textContent") == "Show Prince William only", "toggle widens to all NoVA (still max 3)")
+
     print("\n== Print / PDF report ==")
     open_page(BASE + "fairfax-county/?i=105000&h=2&sv=30000")
     page.evaluate("window.__novaApp.buildPrintSummary()")
@@ -207,10 +257,22 @@ with sync_playwright() as p:
       action: document.getElementById('partner-form').getAttribute('action'),
       counties: document.querySelectorAll('input[name=counties]').length,
       honeypot: !!document.querySelector('input[name=_gotcha]'),
-      required: [...document.querySelectorAll('#partner-form [required]')].map(e => e.name)
+      required: [...document.querySelectorAll('#partner-form [required]')].map(e => e.name),
+      optionalMarked: ['phone', 'company', 'message'].every(n => document.querySelector(`#partner-form [name=${n}]`).closest('label').innerText.includes('(optional)')),
+      clearBtn: !!document.querySelector('#partner-form button[type=reset]'),
+      specialties: document.querySelectorAll('input[name=specialties]').length,
+      brand: !!document.querySelector('header a[aria-label$=" home"] svg')
     })""")
     check(pinfo["counties"] == 5 and pinfo["honeypot"], "form has county checkboxes + spam honeypot")
     check(set(pinfo["required"]) == {"name", "email", "role"}, f"required fields: {pinfo['required']}")
+    check(pinfo["optionalMarked"] and pinfo["clearBtn"] and pinfo["specialties"] == 7, "optional fields labeled, Clear button, specialty options")
+    check(pinfo["brand"], "partner page logo links home")
+    page.fill("input[name=name]", "Test Person")
+    page.select_option("select[name=role]", index=1)
+    page.evaluate("document.getElementById('form-status').textContent = 'old message'")
+    page.click("button[type=reset]")
+    after = page.evaluate("[document.querySelector('input[name=name]').value, document.querySelector('select[name=role]').value, document.getElementById('form-status').textContent]")
+    check(after == ["", "", ""], f"Clear form resets fields, select and status message: {after}")
     if CONFIG["formspreeId"]:
         check(not pinfo["disabled"] and "formspree.io/f/" in pinfo["action"], "form posts to Formspree")
     else:

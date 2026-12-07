@@ -28,17 +28,7 @@
   <!-- Top Navigation Header -->
   <header class="bg-white border-b border-slate-200/90 sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-          </svg>
-        </div>
-        <a href="{{BASE}}" class="block">
-          <span class="block text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">NoVA Homebuyer Finder</span>
-          <span class="text-[11px] text-slate-500 hidden sm:block">Northern Virginia down payment &amp; homebuyer assistance</span>
-        </a>
-      </div>
+{{BRAND}}
 
       <div class="flex items-center gap-2">
         <button id="copy-link-btn" type="button" title="Creates a link that includes the numbers you entered" class="copy-link-btn hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">Copy share link</button>
@@ -337,20 +327,6 @@
           </div>
         </div>
 
-        <!-- Sponsored partner placement -->
-        <aside aria-label="Sponsored" class="partner-card no-print rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm">
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div class="space-y-1.5 max-w-xl">
-              <div class="flex items-center gap-2">
-                <h3 class="text-base font-bold text-slate-900">Local Mortgage &amp; Realtor Partner</h3>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600">Sponsored</span>
-              </div>
-              <p class="text-sm text-slate-600">Are you a NoVA Loan Officer or Realtor? Feature your contact info here for active local homebuyers.</p>
-            </div>
-            <a href="{{BASE}}partner/" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">Become a partner <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </aside>
-
         <!-- Filter Tabs & Status Legend -->
         <div class="flex flex-wrap items-center justify-between gap-3 no-print">
           <div class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200/90 shadow-2xs">
@@ -376,6 +352,34 @@
           </div>
           <div id="checklist-container" class="space-y-2"></div>
         </div>
+
+        <!-- Sponsored local partners: after results + action plan, never inside the calculator -->
+        <aside id="partners-section" aria-labelledby="partners-title" class="no-print bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div class="flex flex-wrap items-baseline gap-2">
+              <h3 id="partners-title" class="text-base font-bold text-slate-900">Local Virginia Housing Lenders &amp; NoVA Realtors</h3>
+              <span class="text-[11px] font-medium text-slate-400">Sponsored</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <button id="partners-scope-btn" type="button" class="hidden font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2 cursor-pointer"></button>
+              <a href="{{BASE}}partner/" class="text-slate-500 hover:text-slate-800 underline underline-offset-2">Partner info</a>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">Paid listings from private businesses, not government agencies or endorsements. Listings never affect which programs you see or your estimate.</p>
+          <div id="partners-list" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </aside>
+
+        <!-- Official offices: kept visually separate from sponsored partners -->
+        <section id="official-offices" aria-labelledby="official-offices-title" class="no-print rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 id="official-offices-title" class="text-base font-bold text-slate-900">Official program offices &amp; free counseling</h3>
+              <p class="text-[11px] text-slate-600 mt-0.5">Government housing offices, Virginia Housing and HUD-approved counselors. Free to contact.</p>
+            </div>
+            <button id="official-offices-all-btn" type="button" class="text-xs font-semibold text-emerald-800 hover:text-emerald-950 underline underline-offset-2 cursor-pointer">All official contacts</button>
+          </div>
+          <ul id="official-offices-list" class="grid gap-2 sm:grid-cols-2"></ul>
+        </section>
       </section>
     </div>
 
