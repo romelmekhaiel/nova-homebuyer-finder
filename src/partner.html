@@ -22,10 +22,7 @@
 <body class="bg-slate-50 text-slate-900 antialiased">
   <header class="bg-white border-b border-slate-200/90">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
-      <a href="{{BASE}}" class="block">
-        <span class="block text-sm sm:text-base font-extrabold text-slate-900 tracking-tight">NoVA Homebuyer Finder</span>
-        <span class="text-[11px] text-slate-500 hidden sm:block">Northern Virginia down payment &amp; homebuyer assistance</span>
-      </a>
+{{BRAND}}
     </div>
     <nav aria-label="Jurisdictions" class="border-t border-slate-100">
       <ul class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-1.5 text-xs font-semibold">
@@ -44,47 +41,67 @@
     <section class="grid gap-4 sm:grid-cols-3">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
         <h2 class="font-bold">Where you appear</h2>
-        <p class="text-sm text-slate-600">Directly below the payment and assistance estimate on the county pages you choose: Fairfax, Loudoun, Arlington, Prince William or Alexandria.</p>
+        <p class="text-sm text-slate-600">On the county pages you choose, after the buyer has seen their estimate and personalized action plan, in a compact "Local Virginia Housing Lenders &amp; NoVA Realtors" section. Never inside the calculator.</p>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
         <h2 class="font-bold">Who sees it</h2>
-        <p class="text-sm text-slate-600">Buyers researching specific programs like the Virginia Housing grant, Fairfax's down payment loan, Loudoun DPCC or Arlington MIPAP, who will need a Virginia Housing-approved lender and a local agent.</p>
+        <p class="text-sm text-slate-600">Buyers who have just checked programs like the Virginia Housing grant, Fairfax's down payment loan, Loudoun DPCC or Arlington MIPAP, and now need a Virginia Housing-approved lender and a local agent.</p>
       </div>
       <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-1.5">
-        <h2 class="font-bold">What's included</h2>
-        <p class="text-sm text-slate-600">Your name, photo or logo, license or NMLS number, the programs you work with, and a direct phone, email and booking link. The card is clearly labeled Sponsored.</p>
+        <h2 class="font-bold">Your card</h2>
+        <p class="text-sm text-slate-600">Four short lines: name, role and firm (with NMLS or license number); the areas and specialties you serve; one plain credential; and direct phone, email and booking links. No photos, no lead forms.</p>
       </div>
     </section>
 
-    <section class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-      <h2 class="text-xl font-bold">How sponsorship works</h2>
-      <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
-        <li>Flat monthly placement fee per county page. Placements are paid advertising, not referrals; there are no per-lead or per-closing fees.</li>
-        <li>One lender and one Realtor slot per county, so you aren't listed next to a competitor.</li>
-        <li>You're responsible for your own licensing, NMLS and Equal Housing disclosures; we display the ones you provide.</li>
-        <li>Placements never change which programs a buyer sees or how eligibility is calculated.</li>
-      </ul>
+    <section class="grid gap-4 md:grid-cols-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+        <h2 class="text-lg font-bold">Partner criteria</h2>
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li>Loan officers: Virginia Housing-approved lender, active NMLS license (your NMLS ID is shown on the card).</li>
+          <li>Realtors: active Virginia real estate license.</li>
+          <li>Working knowledge of the county programs you list (for example ADU/WDU rules or MIPAP timelines).</li>
+          <li>Accurate contact details; listings are removed if a license lapses.</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+        <h2 class="text-lg font-bold">Placement rules</h2>
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li>At most three partner cards per page, labeled Sponsored.</li>
+          <li>Cards show on the counties you serve and are ordered by fit with what the buyer entered: county, ADU/WDU path, SPARC, VA loans or county programs.</li>
+          <li>Partners never change which programs a buyer sees or how eligibility and payments are calculated.</li>
+          <li>Kept separate from government offices and housing counselors, which are always listed free.</li>
+        </ul>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
+        <h2 class="text-lg font-bold">Sponsorship options</h2>
+        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+          <li><strong>County placement:</strong> one county or city page.</li>
+          <li><strong>Multi-county placement:</strong> two or more county pages.</li>
+          <li><strong>All-NoVA placement:</strong> every county page.</li>
+          <li>Flat monthly fee, quoted on request. Paid advertising, not referrals: no per-lead or per-closing fees.</li>
+        </ul>
+      </div>
     </section>
 
     <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5" aria-labelledby="inquiry-title">
       <div>
         <h2 id="inquiry-title" class="text-xl font-bold">Request availability &amp; pricing</h2>
-        <p class="text-sm text-slate-600 mt-1">Tell us about you and the counties you serve. We'll reply by email.</p>
+        <p class="text-sm text-slate-600 mt-1">Tell us about you and the counties you serve. We'll reply by email. Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
       </div>
       {{FORM_NOTICE}}
       <form id="partner-form" action="{{FORM_ACTION}}" method="POST" class="grid gap-4 sm:grid-cols-2">
         <input type="hidden" name="_subject" value="New NoVA Homebuyer Finder partner inquiry" />
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-        <label class="space-y-1 text-sm font-semibold text-slate-700">Full name
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Full name <span class="text-rose-600" aria-hidden="true">*</span>
           <input required name="name" autocomplete="name" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
         </label>
-        <label class="space-y-1 text-sm font-semibold text-slate-700">Work email
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Work email <span class="text-rose-600" aria-hidden="true">*</span>
           <input required type="email" name="email" autocomplete="email" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
         </label>
-        <label class="space-y-1 text-sm font-semibold text-slate-700">Phone
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Phone <span class="font-normal text-slate-500">(optional)</span>
           <input type="tel" name="phone" autocomplete="tel" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
         </label>
-        <label class="space-y-1 text-sm font-semibold text-slate-700">I am a
+        <label class="space-y-1 text-sm font-semibold text-slate-700">I am a <span class="text-rose-600" aria-hidden="true">*</span>
           <select required name="role" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal bg-white">
             <option value="">Choose one</option>
             <option>Loan officer / mortgage lender</option>
@@ -93,23 +110,30 @@
             <option>Other</option>
           </select>
         </label>
-        <label class="space-y-1 text-sm font-semibold text-slate-700">Company
+        <label class="space-y-1 text-sm font-semibold text-slate-700">Company or brokerage <span class="font-normal text-slate-500">(optional)</span>
           <input name="company" autocomplete="organization" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
         </label>
         <label class="space-y-1 text-sm font-semibold text-slate-700">NMLS # or license # <span class="font-normal text-slate-500">(optional)</span>
           <input name="license" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal" />
         </label>
         <fieldset class="sm:col-span-2 space-y-2">
-          <legend class="text-sm font-semibold text-slate-700">Counties you're interested in</legend>
+          <legend class="text-sm font-semibold text-slate-700">Counties you serve <span class="font-normal text-slate-500">(optional)</span></legend>
           <div class="grid gap-2 sm:grid-cols-3">
                 {{COUNTY_CHECKBOXES}}
           </div>
         </fieldset>
-        <label class="sm:col-span-2 space-y-1 text-sm font-semibold text-slate-700">Anything else?
+        <fieldset class="sm:col-span-2 space-y-2">
+          <legend class="text-sm font-semibold text-slate-700">Specialties <span class="font-normal text-slate-500">(optional)</span></legend>
+          <div class="grid gap-2 sm:grid-cols-3">
+                {{SPECIALTY_CHECKBOXES}}
+          </div>
+        </fieldset>
+        <label class="sm:col-span-2 space-y-1 text-sm font-semibold text-slate-700">Anything else? <span class="font-normal text-slate-500">(optional)</span>
           <textarea name="message" rows="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-normal"></textarea>
         </label>
         <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
           <button type="submit" {{FORM_DISABLED}} class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed">Send inquiry</button>
+          <button type="reset" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100">Clear form</button>
           <p id="form-status" role="status" class="text-sm text-slate-600"></p>
         </div>
       </form>
@@ -123,17 +147,26 @@
     (function () {
       var form = document.getElementById("partner-form");
       var status = document.getElementById("form-status");
-      if (!form || !form.getAttribute("action")) return;
+      if (!form) return;
+      var keepStatus = false;
+      // Clearing the form also clears any old "Thanks" / error message.
+      form.addEventListener("reset", function () { if (!keepStatus) status.textContent = ""; });
+      if (!form.getAttribute("action")) return;
+      var submitBtn = form.querySelector("button[type=submit]");
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        submitBtn.disabled = true;
         status.textContent = "Sending…";
         fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
           .then(function (r) {
             if (!r.ok) throw new Error();
-            form.reset();
+            keepStatus = true;
+            form.reset();            // back to empty fields and "Choose one"
+            keepStatus = false;
             status.textContent = "Thanks — we'll be in touch by email.";
           })
-          .catch(function () { status.textContent = "Something went wrong. Please try again in a moment."; });
+          .catch(function () { status.textContent = "Something went wrong. Your answers are still here; please try again in a moment."; })
+          .then(function () { submitBtn.disabled = false; });
       });
     })();
   </script>

@@ -46,6 +46,7 @@
       baseRate: SIM_ASSUMPTIONS.defaultRate,
       includeSparc: false,
       simPath: "open_market",
+      partnerScope: "county",
       activeFilter: "all",
       completedTasks: {},
       resourceFilter: "all",
@@ -483,6 +484,119 @@
       });
     }
 
+    /**
+     * ============================================================================
+     * SPONSORED PARTNERS (data/partners.json) — shown after the action plan.
+     * Matched to the selected county, ranked by the buyer's current inputs.
+     * Partners never influence eligibility or the estimate.
+     * ============================================================================
+     */
+    const PARTNERS = SITE.partners || { list: [], specialtyLabels: {}, maxCardsPerPage: 3 };
+    const ROLE_LABELS = { loan_officer: "Loan Officer", realtor: "Realtor" };
+
+    function activePartners() {
+      const today = new Date().toISOString().slice(0, 10);
+      return (PARTNERS.list || []).filter((p) => (!p.startDate || p.startDate <= today) && (!p.endDate || p.endDate >= today));
+    }
+
+    // How much each specialty matters for what this buyer just entered (weight 0 = irrelevant).
+    function specialtyWeights(evaluatedPrograms) {
+      const has = (id) => evaluatedPrograms.some((p) => p.id === id && p.status !== "ineligible");
+      const belowMarket = appState.simPath === "below_market";
+      const w = { virginia_housing: 1, first_time: appState.isFirstTimeBuyer ? 1 : 0 };
+      // The ADU / WDU path is an explicit choice; merely qualifying for ADU programs is a hint.
+      w.adu_wdu = belowMarket ? 4 : (has("ffx-fthb-adu") || has("ldn-adu-program") || has("ffx-wdu-workforce") ? 1 : 0);
+      // County down payment loans mostly don't apply to ADU / WDU homes.
+      w.county_dpa = !belowMarket && evaluatedPrograms.some((p) => p.sim && p.sim.kind === "local_loan" && p.status === "eligible") ? 3 : 0;
+      w.mipap = !belowMarket && has("arl-mipap") ? 3 : 0;
+      w.sparc = appState.includeSparc ? 3 : 0;
+      w.va_loans = appState.isVeteranOrMilitary ? 3 : 0;
+      return w;
+    }
+
+    function pickPartners(pool, weights, countyId) {
+      const scored = pool.map((p) => {
+        const matches = (p.specialties || []).filter((sp) => (weights[sp] || 0) > 0);
+        const score = matches.reduce((n, sp) => n + weights[sp], 0) + ((p.jurisdictions || []).includes(countyId) ? 2 : 0);
+        return { p, matches: matches.filter((sp) => weights[sp] >= 3), score };
+      }).sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name));
+      const max = PARTNERS.maxCardsPerPage || 3;
+      const picked = [];
+      // One lender and one Realtor first when both exist, then the next best of either.
+      for (const role of ["loan_officer", "realtor"]) {
+        const best = scored.find((x) => x.p.role === role);
+        if (best) picked.push(best);
+      }
+      for (const x of scored) if (picked.length < max && !picked.includes(x)) picked.push(x);
+      return picked.slice(0, max).sort((a, b) => b.score - a.score || a.p.name.localeCompare(b.p.name));
+    }
+
+    function renderPartners(evaluatedPrograms) {
+      const listEl = document.getElementById("partners-list");
+      const scopeBtn = document.getElementById("partners-scope-btn");
+      if (!listEl) return;
+      const county = SITE.counties[appState.selectedCounty];
+      const all = activePartners();
+      const local = all.filter((p) => (p.jurisdictions || []).includes(county.id) || (p.jurisdictions || []).includes("all"));
+      const showAll = appState.partnerScope === "all";
+      const pool = showAll ? all : local;
+
+      // Offer the toggle only when it would change something.
+      const canWiden = !showAll && all.length > local.length && local.length < 2;
+      scopeBtn.classList.toggle("hidden", !(canWiden || showAll));
+      scopeBtn.textContent = showAll ? `Show ${county.shortName} only` : "Show all NoVA partners";
+
+      if (!pool.length) {
+        listEl.className = "";
+        listEl.innerHTML = `<p class="text-sm text-slate-600">No featured partner in ${escapeHtml(county.displayName)} yet. <a href="${escapeHtml(BASE_PATH)}partner/" class="text-emerald-700 font-semibold underline underline-offset-2 hover:text-emerald-900">Become a partner</a></p>`;
+        return;
+      }
+
+      const picks = pickPartners(pool, specialtyWeights(evaluatedPrograms), county.id);
+      listEl.className = "grid gap-3 sm:grid-cols-2 xl:grid-cols-3";
+      listEl.innerHTML = picks.map(({ p, matches }) => {
+        const places = (p.jurisdictions || []).includes("all")
+          ? "All Northern Virginia"
+          : p.jurisdictions.map((j) => SITE.counties[j] ? SITE.counties[j].shortName : j).join(" & ");
+        const specialties = (p.specialties || []).map((sp) => {
+          const label = escapeHtml(PARTNERS.specialtyLabels[sp] || sp);
+          return matches.includes(sp) ? `<strong class="text-emerald-800">${label}</strong>` : label;
+        }).join(" &amp; ");
+        const credential = p.role === "loan_officer" ? `NMLS ${escapeHtml(p.nmls)}` : (p.license ? `Lic. ${escapeHtml(p.license)}` : "");
+        const links = [
+          p.phone ? `<a href="tel:${escapeHtml(p.phone.replace(/[^\d+]/g, ""))}" class="hover:text-emerald-800">${escapeHtml(p.phone)}</a>` : "",
+          p.email ? `<a href="mailto:${escapeHtml(p.email)}" class="hover:text-emerald-800">Email</a>` : "",
+          p.bookingUrl ? `<a href="${escapeHtml(p.bookingUrl)}" target="_blank" rel="sponsored noopener noreferrer" class="hover:text-emerald-800">Book a call ↗</a>` : ""
+        ].filter(Boolean).join('<span class="text-slate-300" aria-hidden="true"> · </span>');
+        return `
+          <div class="partner-card rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 text-xs leading-relaxed space-y-0.5" data-partner-id="${escapeHtml(p.id)}">
+            <p class="text-slate-900"><span class="font-bold text-sm">${escapeHtml(p.name)}</span> · ${escapeHtml(ROLE_LABELS[p.role] || p.role)} · ${escapeHtml(p.firm)}${credential ? ` <span class="text-slate-400">(${credential})</span>` : ""}</p>
+            <p class="text-slate-600">${escapeHtml(places)}${specialties ? ` • ${specialties}` : ""}</p>
+            <p class="text-slate-600">${escapeHtml(p.trustSignal)}</p>
+            <p class="font-semibold text-slate-700">${links}</p>
+          </div>`;
+      }).join("");
+    }
+
+    function renderOfficialOffices() {
+      const el = document.getElementById("official-offices-list");
+      if (!el) return;
+      const county = SITE.counties[appState.selectedCounty];
+      const countyProgramIds = new Set(county.programs.map((p) => p.id));
+      const local = OFFICIAL_RESOURCES.filter((r) => r.agency === "nova" || r.agency === county.id || r.agency === "fairfax")
+        .filter((r) => r.programIds.some((id) => countyProgramIds.has(id)));
+      const pick = [
+        ...local,
+        OFFICIAL_RESOURCES.find((r) => r.id === "res-vh-education"),
+        OFFICIAL_RESOURCES.find((r) => r.id === "res-hud-counselor")
+      ].filter(Boolean).slice(0, 4);
+      el.innerHTML = pick.map((r) => `
+        <li class="rounded-xl bg-white border border-emerald-100 p-3 text-xs">
+          <a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-900 hover:text-emerald-800 underline-offset-2 hover:underline">${escapeHtml(r.title)} ↗</a>
+          <span class="block text-slate-500 mt-0.5">${escapeHtml(r.agencyLabel)}${r.phone ? ` · <a href="tel:${escapeHtml(r.phone)}" class="hover:text-emerald-800">${escapeHtml(r.phone)}</a>` : ""}</span>
+        </li>`).join("");
+    }
+
     function openResourcesDrawer(programId = null) {
       appState.focusedProgramId = programId;
       appState.lastFocusBeforeDrawer = document.activeElement;
@@ -590,6 +704,8 @@
       document.getElementById("ami-progress-bar").style.width = `${Math.min(100, Math.max(2, (appState.annualIncome / Math.max(highCap, 1)) * 100))}%`;
 
       renderSimulator(programs, householdAmiPercent);
+      renderPartners(programs);
+      renderOfficialOffices();
 
       const grid = document.getElementById("programs-grid");
       if (!hasIncome) {
@@ -906,6 +1022,11 @@
       });
 
       document.getElementById("open-resources-btn").addEventListener("click", () => openResourcesDrawer(null));
+      document.getElementById("official-offices-all-btn").addEventListener("click", () => openResourcesDrawer(null));
+      document.getElementById("partners-scope-btn").addEventListener("click", () => {
+        appState.partnerScope = appState.partnerScope === "all" ? "county" : "all";
+        updateDashboard();
+      });
       document.getElementById("close-resources-btn").addEventListener("click", closeResourcesDrawer);
       document.getElementById("resources-drawer-backdrop").addEventListener("click", closeResourcesDrawer);
       document.addEventListener("keydown", (e) => {
@@ -947,5 +1068,5 @@
     });
 
     // Read-only hook for automated tests (tests/e2e.py). Not used by the page.
-    window.__novaApp = { appState, evaluateEligibility, runSimulation, updateDashboard, buildPrintSummary, buildShareUrl };
+    window.__novaApp = { appState, evaluateEligibility, runSimulation, updateDashboard, buildPrintSummary, buildShareUrl, site: SITE };
 })();

@@ -9,6 +9,7 @@ Static site. No framework, no runtime dependencies: a small Node build script tu
 ```
 data/counties.json          ← ALL program data: limits, tax rates, sourceUrl + lastVerified for each program
 data/source-snapshots.json  ← written by the monthly checker (do not edit)
+data/partners.json          ← sponsored lenders & Realtors (empty until you sign partners)
 content/guides.json         ← per-county guide text (300–500 words) + FAQs
 config/site.json            ← site URL, base path, Formspree form ID
 src/template.html           ← page layout for the calculator pages
@@ -48,6 +49,21 @@ BASE_PATH=/
 Edit `data/counties.json` directly on GitHub and open a PR. The **Validate** check fails if a program is missing a `sourceUrl` or has a bad date, or if a guide falls outside 300–500 words. Merge it, and `deploy.yml` rebuilds the site. The "Program data last verified" badge comes from the top-level `lastVerified`.
 
 When you confirm a figure on the official page, update that program's `lastVerified` (and the top-level one).
+
+## Adding a sponsored partner
+
+Partners appear after the buyer's estimate and action plan, never inside the calculator. They're capped at 3 cards per page and labeled Sponsored, and they're kept separate from the official program offices.
+
+1. In `data/partners.json`, copy the `_example` object into the `partners` array and fill it in:
+   - `role` is `loan_officer` or `realtor`. Loan officers must have an `nmls` ID; it's shown on the card.
+   - `jurisdictions` are county ids (`fairfax`, `loudoun`, `arlington`, `prince_william`, `alexandria`) or `"all"`.
+   - `specialties` use the keys in `specialtyLabels`.
+   - `trustSignal` is one plain line, 90 characters max.
+   - Include at least one of `phone`, `email` or `bookingUrl`.
+   - `startDate` / `endDate` control when the listing shows.
+2. Open a PR. The Validate check rejects missing NMLS IDs, unknown counties or specialties, and bad emails or links. Merge it, and the site redeploys.
+
+Cards show partners serving the selected county first. They're ranked by what the buyer entered: the ADU/WDU path, SPARC, a VA loan, or the county programs they qualify for. If a county has no partners, the page shows a one-line "No featured partner in … yet" note.
 
 ### The monthly source check
 

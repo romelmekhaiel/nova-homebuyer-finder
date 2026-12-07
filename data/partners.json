@@ -1,0 +1,30 @@
+{
+  "notes": "Sponsored partners shown below the action plan. Add real, paying partners to the `partners` array (copy `_example`). Only partners whose startDate/endDate include today are shown. Loan officers must have an NMLS ID; it is displayed on the card. Edit, open a PR, merge: the site rebuilds automatically.",
+  "maxCardsPerPage": 3,
+  "specialtyLabels": {
+    "virginia_housing": "Virginia Housing loans",
+    "adu_wdu": "ADU / WDU purchases",
+    "county_dpa": "County down payment programs",
+    "mipap": "Arlington MIPAP",
+    "sparc": "SPARC rate reductions",
+    "va_loans": "VA loans",
+    "first_time": "First-time buyers"
+  },
+  "_example": {
+    "id": "jane-doe-example-mortgage",
+    "name": "Jane Doe",
+    "role": "loan_officer",
+    "firm": "Example Mortgage Co.",
+    "nmls": "123456",
+    "license": "",
+    "jurisdictions": ["fairfax", "alexandria"],
+    "specialties": ["virginia_housing", "adu_wdu", "county_dpa"],
+    "trustSignal": "Virginia Housing-approved lender",
+    "phone": "703-555-0100",
+    "email": "jane@example.com",
+    "bookingUrl": "https://example.com/book",
+    "startDate": "2027-01-01",
+    "endDate": "2027-03-31"
+  },
+  "partners": []
+}
