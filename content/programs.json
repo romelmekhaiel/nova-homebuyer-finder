@@ -1,0 +1,239 @@
+[
+  {
+    "slug": "virginia-housing-down-payment-grant",
+    "programId": "va-housing-dpa",
+    "county": "fairfax",
+    "title": "Virginia Housing Down Payment Grant Calculator for Northern Virginia (2026)",
+    "description": "Check if you qualify for the Virginia Housing DPA Grant in Northern Virginia (2%–2.5%, income up to $148,000/$174,000) and estimate cash to close.",
+    "h1": "Virginia Housing Down Payment Assistance Grant: Northern Virginia Calculator",
+    "lead": "Check your eligibility for the Virginia Housing DPA Grant and see how much it lowers your cash to close, with your county's taxes included.",
+    "sections": [
+      {
+        "heading": "How the grant works",
+        "paragraphs": [
+          "The Virginia Housing Down Payment Assistance Grant is a true grant: it is never repaid and puts no lien on your home. It equals 2.5% of the purchase price when paired with a Virginia Housing FHA bond loan, or 2% with a Conventional bond loan, which brings the buyer's own down payment to about 1%. It can't be combined with the Virginia Housing Plus Second Mortgage or the Closing Cost Assistance Grant, but it can be paired with county programs such as Fairfax's Down Payment Loan or Loudoun's DPCC.",
+          "In Northern Virginia the grant is limited to household incomes of $148,000 for one or two people and $174,000 for three or more, counting every adult in the home, and to homes priced at $800,000 or less. It is generally for first-time buyers; repeat buyers can qualify only in designated Areas of Economic Opportunity."
+        ]
+      },
+      {
+        "heading": "Grant or Plus Second?",
+        "paragraphs": [
+          "If you qualify for both, the grant usually costs less over time because nothing is repaid, while the Plus Second can cover a larger share of the down payment at the price of a second monthly payment. The comparison table in the calculator shows cash to close, payment and what you'd still owe after five years for each path."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much is the Virginia Housing grant?",
+        "a": "2.5% of the purchase price with a Virginia Housing FHA bond loan, or 2% with a Conventional bond loan."
+      },
+      {
+        "q": "What is the income limit for the Virginia Housing grant in Northern Virginia?",
+        "a": "$148,000 for households of one or two people and $174,000 for three or more, counting all adult household members."
+      },
+      {
+        "q": "Do I have to repay the Virginia Housing DPA Grant?",
+        "a": "No. It is a grant with no repayment and no lien."
+      }
+    ]
+  },
+  {
+    "slug": "virginia-housing-plus-second-mortgage",
+    "programId": "va-housing-plus-second",
+    "county": "prince_william",
+    "title": "Virginia Housing Plus Second Mortgage Calculator: Northern Virginia (2026)",
+    "description": "Estimate the Virginia Housing Plus Second Mortgage (3%–5% of price) in Northern Virginia: income limits up to $186,000/$217,000 and monthly cost.",
+    "h1": "Virginia Housing Plus Second Mortgage: Northern Virginia Calculator",
+    "lead": "See whether the Plus Second Mortgage fits your income and what it adds to your monthly payment, compared with the Virginia Housing grant.",
+    "sections": [
+      {
+        "heading": "What the Plus Second covers",
+        "paragraphs": [
+          "The Plus Second Mortgage is a 30-year fixed second loan from Virginia Housing that covers your down payment. With an FHA first mortgage it covers 3.5% of the price for credit scores of 620 and up, or 5% at 680 and up, which also leaves 1.5% toward closing costs. With a Conventional first mortgage it covers 3% for scores of 640 and up. Unlike the grant, it has a monthly payment, and the balance is repaid over 30 years or when you sell or refinance.",
+          "Its income limits are higher than the grant's: $186,000 for one or two people and $217,000 for three or more in Northern Virginia, on homes up to $800,000. Repeat buyers can use it with a non-bond Virginia Housing first mortgage. It can't be combined with the DPA Grant or the Closing Cost Assistance Grant."
+        ]
+      },
+      {
+        "heading": "When it makes sense",
+        "paragraphs": [
+          "The Plus Second is most useful when your income is above the grant limit, when you've owned a home before, or when you need to bring as little cash as possible to closing. Use the comparison table to see the trade-off in monthly payment and in the balance still owed after five years."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does the Plus Second Mortgage cover?",
+        "a": "3.5% of the price with an FHA loan at 620+ credit, 5% with FHA at 680+, or 3% with a Conventional loan at 640+."
+      },
+      {
+        "q": "Can repeat buyers use the Plus Second Mortgage?",
+        "a": "Yes, with a non-bond Virginia Housing first mortgage."
+      },
+      {
+        "q": "Can I combine the Plus Second with the Virginia Housing grant?",
+        "a": "No. Choose either the DPA Grant or the Plus Second Mortgage."
+      }
+    ]
+  },
+  {
+    "slug": "fairfax-county-down-payment-loan",
+    "programId": "ffx-dpa-loan",
+    "county": "fairfax",
+    "title": "Fairfax County Down Payment Loan Calculator (FCDPL, 2026)",
+    "description": "Check eligibility for the Fairfax County Down Payment Loan (80% AMI, shared equity) and estimate cash to close and payment for a Fairfax home.",
+    "h1": "Fairfax County Down Payment Loan (FCDPL) Calculator",
+    "lead": "See whether you qualify for Fairfax County's shared-equity Down Payment Loan and how it changes your cash to close.",
+    "sections": [
+      {
+        "heading": "How the Fairfax Down Payment Loan works",
+        "paragraphs": [
+          "Launched in April 2026 with a grant from Virginia Housing, the Fairfax County Down Payment Loan helps first-time buyers earning up to 80% of area median income — $104,900 for two people and $131,100 for four — buy market-rate homes in Fairfax County. It is a deferred second loan with no monthly payment. When you sell, refinance or pay it off, you repay the loan plus a share of the home's net equity based on the original price; the County's own example shows a $50,000 loan carrying a 12.5% equity share.",
+          "You must use a Virginia Housing first mortgage from a pre-qualified lender, keep the home as your primary residence, and apply before going under contract. The loan can't be used on Fairfax ADU or WDU homes, which are already priced below market. The County has not published a maximum or a funding status, so this calculator sizes the loan to your cash gap and caps it at the County's $50,000 example."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much is the Fairfax County Down Payment Loan?",
+        "a": "The County hasn't published a fixed maximum; the amount is need-based and its example uses $50,000. Contact FCDPL@fairfaxcounty.gov."
+      },
+      {
+        "q": "Do I have to repay the Fairfax Down Payment Loan?",
+        "a": "Yes, when you sell, refinance or pay off the home: the loan amount plus a share of net equity."
+      },
+      {
+        "q": "Can I use it with the Virginia Housing grant?",
+        "a": "Yes. It requires a Virginia Housing first mortgage and can be paired with the DPA Grant."
+      }
+    ]
+  },
+  {
+    "slug": "fairfax-adu-first-time-homebuyers",
+    "programId": "ffx-fthb-adu",
+    "county": "fairfax",
+    "presetPath": "below_market",
+    "title": "Fairfax County ADU First-Time Homebuyer Calculator (FTHB, 2026)",
+    "description": "Fairfax County First-Time Homebuyers Program: below-market ADU homes for incomes up to 70% AMI. Check eligibility and estimate a 2%-down payment.",
+    "h1": "Fairfax County ADU / First-Time Homebuyers Program Calculator",
+    "lead": "Estimate what an affordable dwelling unit through Fairfax County's First-Time Homebuyers Program would cost you each month, with 2% down.",
+    "sections": [
+      {
+        "heading": "Buying an ADU in Fairfax County",
+        "paragraphs": [
+          "Fairfax County's First-Time Homebuyers Program sells Affordable Dwelling Units — condos and townhomes built into market-rate communities — at controlled prices, recently from about $220,000 to $290,000. It serves first-time buyers earning up to 70% of area median income, $93,000 for two people in 2026, with at least $25,000 of income. You need a 2% down payment, closing costs and one month of savings, and the home carries 30-year resale and occupancy controls.",
+          "Homes are posted as they become available and each listing stays open for two weeks. When several eligible buyers apply, the County uses preference points: 5 for living or working in Fairfax County, 1 for a child under 18 or a dependent with a disability, and up to 3 for each year you've participated. The calculator opens on the ADU / WDU path at an example price; set it to a real listing's price. Up to $10,000 in CDBG down payment help may be available depending on funding, and the Virginia Housing grant can also be used on ADUs."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is the income limit for Fairfax County ADUs?",
+        "a": "70% of area median income: $81,400 for one person, $93,000 for two, $104,600 for three and $116,250 for four in 2026, with a $25,000 minimum."
+      },
+      {
+        "q": "How much down payment do I need for a Fairfax ADU?",
+        "a": "2% of the price, plus closing costs and at least one month of savings."
+      },
+      {
+        "q": "Can I use the Fairfax Down Payment Loan on an ADU?",
+        "a": "No, but you can use the Virginia Housing DPA Grant and, depending on funding, up to $10,000 in CDBG assistance."
+      }
+    ]
+  },
+  {
+    "slug": "loudoun-dpcc",
+    "programId": "ldn-dpcc",
+    "county": "loudoun",
+    "title": "Loudoun County DPCC Down Payment Assistance Calculator (2026)",
+    "description": "Check Loudoun DPCC and DPCC Plus eligibility (up to 10% or $70,000, forgiven over 15 years) and estimate your cash to close and payment.",
+    "h1": "Loudoun County DPCC & DPCC Plus Calculator",
+    "lead": "See whether you qualify for Loudoun's forgivable down payment loans and what your Loudoun home would cost each month.",
+    "sections": [
+      {
+        "heading": "Loudoun's forgivable down payment loans",
+        "paragraphs": [
+          "Loudoun County's Down Payment/Closing Cost Assistance program lends first-time buyers up to 10% of the purchase price or $70,000, whichever is less, at 0% interest. The loan is forgiven over 15 years while you live in the home, which makes it one of the most generous local programs in Northern Virginia.",
+          "There are two income bands, and unlike most programs they don't change with household size. DPCC covers $49,850 to $116,299, and DPCC Plus covers $116,300 to $166,100. Either way, you must have lived and/or worked in Loudoun for at least six months and use a Virginia Housing bond first mortgage. Funding is limited and first come, first served, so complete the Virginia Housing class and HUD-approved counseling, get pre-approved, and apply through the County's online portal early."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much can I get from Loudoun DPCC?",
+        "a": "Up to 10% of the price or $70,000, whichever is less, at 0% interest, forgiven over 15 years."
+      },
+      {
+        "q": "What's the difference between DPCC and DPCC Plus?",
+        "a": "Income. DPCC serves $49,850–$116,299 and DPCC Plus $116,300–$166,100, regardless of household size. The loan terms are the same."
+      },
+      {
+        "q": "Is Loudoun DPCC funding available?",
+        "a": "Loudoun says funding is limited and first come, first served. Apply as early as the program allows."
+      }
+    ]
+  },
+  {
+    "slug": "arlington-mipap",
+    "programId": "arl-mipap",
+    "county": "arlington",
+    "title": "Arlington MIPAP Calculator: Moderate-Income Purchase Assistance (2026)",
+    "description": "Arlington MIPAP calculator: up to 25% of price ($120,000–$130,000) for homes up to $650,000. Check 2026 income limits and your payment.",
+    "h1": "Arlington MIPAP Calculator",
+    "lead": "Estimate how Arlington's Moderate-Income Purchase Assistance Program could lower your cash to close and monthly payment.",
+    "sections": [
+      {
+        "heading": "How MIPAP works",
+        "paragraphs": [
+          "Arlington's Moderate-Income Purchase Assistance Program is open to eligible first-time buyers purchasing in Arlington County. It lends up to 25% of the purchase price, capped at $120,000 for households of one to three people and $130,000 for four or more, on homes priced at $650,000 or less. The loan has no interest and no monthly payment; you repay it plus a share of appreciation of up to 25% when you sell, refinance or transfer the home.",
+          "The 2026 income limits are $93,040 for one person, $106,320 for two, $119,600 for three and $132,880 for four. MIPAP is need-based, so the full 25% isn't guaranteed: you contribute at least 1% of the price, total debt payments generally can't exceed 45% of income, and housing costs should stay at or below 38%. Arlington's real estate tax rate is $1.053 per $100, and many homes under $650,000 are condos with association fees, so include those when you test prices with the max-price tool. Review can take up to 60 days, so apply soon after your lender approval."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much can Arlington MIPAP lend?",
+        "a": "Up to 25% of the price, capped at $120,000 for one to three people or $130,000 for four or more, based on need."
+      },
+      {
+        "q": "What is the MIPAP price limit?",
+        "a": "$650,000."
+      },
+      {
+        "q": "Is MIPAP open?",
+        "a": "Arlington lists MIPAP as open to eligible first-time homebuyers purchasing in Arlington County."
+      }
+    ]
+  },
+  {
+    "slug": "prince-william-first-time-homebuyer",
+    "programId": "pwc-fthb-home",
+    "county": "prince_william",
+    "title": "Prince William First-Time Homebuyer Program Calculator (2026)",
+    "description": "Prince William, Manassas & Manassas Park first-time homebuyer program: 80% AMI limits, deferred down payment loans. Check eligibility and payment.",
+    "h1": "Prince William Area First-Time Homebuyer Program Calculator",
+    "lead": "Check whether you qualify for the Prince William Area First-Time Homebuyer Program and estimate your payment in Prince William, Manassas or Manassas Park.",
+    "sections": [
+      {
+        "heading": "How the Prince William Area program works",
+        "paragraphs": [
+          "Prince William County's Office of Housing and Community Development runs a first-time homebuyer program for the whole area: Prince William County, the City of Manassas and the City of Manassas Park. Funded with federal HOME dollars, it provides down payment and closing cost help as a deferred second loan, so there is no monthly payment on the assistance.",
+          "Household income must be at or below 80% of area median income — $91,750 for one person, $104,900 for two, $118,000 for three and $131,100 for four in 2026. You must live or work in the area and buy there, and you can't have owned a home in the past three years. Assistance has generally been about 20% of the price for households between 60% and 80% of median income and about 30% below 60%, with the final amount set by the County and your lender, and a maximum sales price applies. Applications are taken during open periods, subject to funding, so call 703-492-2303 to confirm the current window."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Does the Prince William program cover Manassas and Manassas Park?",
+        "a": "Yes, it serves Prince William County, the City of Manassas and the City of Manassas Park."
+      },
+      {
+        "q": "What is the income limit?",
+        "a": "80% of area median income: $104,900 for two people and $131,100 for four in 2026."
+      },
+      {
+        "q": "Is the program open now?",
+        "a": "It accepts applications during open periods, subject to funding. Call 703-492-2303 for the current status."
+      }
+    ]
+  }
+]

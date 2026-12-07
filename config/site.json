@@ -5,5 +5,15 @@
   "formspreeId": "",
   "contactEmail": "",
   "defaultCounty": "fairfax",
-  "countyOrder": ["fairfax", "loudoun", "arlington", "prince_william", "alexandria"]
+  "countyOrder": [
+    "fairfax",
+    "loudoun",
+    "arlington",
+    "prince_william",
+    "alexandria",
+    "fairfax_city",
+    "falls_church",
+    "manassas",
+    "manassas_park"
+  ]
 }

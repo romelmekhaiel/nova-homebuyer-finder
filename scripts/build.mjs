@@ -20,6 +20,7 @@ const config = readJson("config/site.json");
 const data = readJson("data/counties.json");
 const guides = readJson("content/guides.json");
 const partnerData = readJson("data/partners.json");
+const programPages = readJson("content/programs.json");
 const template = readFileSync(join(ROOT, "src/template.html"), "utf8");
 
 const SITE_URL = (process.env.SITE_URL || config.siteUrl).replace(/\/+$/, "");
@@ -74,6 +75,33 @@ function validate() {
     }
   }
   for (const r of data.resources || []) if (!isUrl(r.url)) errors.push(`resources › ${r.id}: bad url`);
+
+  // Funding status on programs
+  const allPrograms = [...(data.statewidePrograms || []), ...Object.values(data.counties).flatMap((c) => c.programs || [])];
+  for (const p of allPrograms) {
+    if (!p.funding) continue;
+    if (!["open", "limited", "closed", "check"].includes(p.funding.status)) errors.push(`${p.id}: funding.status must be open, limited, closed or check`);
+    if (!p.funding.note) errors.push(`${p.id}: funding.note required`);
+    if (!isDate(p.funding.checked)) errors.push(`${p.id}: funding.checked must be YYYY-MM-DD`);
+  }
+  for (const [id, c] of Object.entries(data.counties)) {
+    if (c.sharesProgramsFrom && !data.counties[c.sharesProgramsFrom]) errors.push(`counties.${id}: sharesProgramsFrom "${c.sharesProgramsFrom}" not found`);
+  }
+
+  // Program landing pages (content/programs.json)
+  const slugs = new Set();
+  for (const pg of programPages) {
+    const at = `content/programs.json › ${pg.slug || "(no slug)"}`;
+    if (!/^[a-z0-9-]+$/.test(pg.slug || "")) errors.push(`${at}: slug must be lowercase-with-dashes`);
+    if (slugs.has(pg.slug)) errors.push(`${at}: duplicate slug`);
+    slugs.add(pg.slug);
+    if (!allPrograms.some((p) => p.id === pg.programId)) errors.push(`${at}: unknown programId "${pg.programId}"`);
+    if (!data.counties[pg.county]) errors.push(`${at}: unknown county "${pg.county}"`);
+    const words = pg.sections.flatMap((x) => x.paragraphs).join(" ").split(/\s+/).length;
+    if (words < 120 || words > 500) errors.push(`${at}: ${words} words of guide text (want 120–500)`);
+    if ((pg.description || "").length > 160) errors.push(`${at}: description is ${pg.description.length} chars (keep ≤ 160)`);
+    if (!pg.faqs?.length) errors.push(`${at}: needs FAQs`);
+  }
 
   // Sponsored partners (data/partners.json)
   const labels = partnerData.specialtyLabels || {};
@@ -149,6 +177,10 @@ function footerHtml() {
         <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Homebuyer guides</p>
         <ul class="space-y-1">
 ${config.countyOrder.map((id) => `          <li><a class="text-slate-700 hover:text-emerald-700" href="${BASE}${pagePath(id)}">${esc(data.counties[id].displayName)} programs</a></li>`).join("\n")}
+        </ul>
+        <p class="pt-2 text-xs font-bold uppercase tracking-wider text-slate-500">Program calculators</p>
+        <ul class="space-y-1">
+${programPages.map((pg) => `          <li><a class="text-slate-700 hover:text-emerald-700" href="${BASE}programs/${pg.slug}/">${esc(pg.h1.replace(/ Calculator$/, "").replace(/: Northern Virginia Calculator$/, ""))}</a></li>`).join("\n")}
           <li><a class="text-slate-700 hover:text-emerald-700" href="${BASE}partner/">Advertise as a local partner</a></li>
         </ul>
       </nav>
@@ -246,6 +278,11 @@ const commonVars = {
   BRAND: brandHtml(),
   DATA: jsonForScript({
     ...data,
+    // Cities served by another jurisdiction's program (Manassas, Manassas Park → Prince William Area program).
+    counties: Object.fromEntries(Object.entries(data.counties).map(([id, c]) => [id, c.sharesProgramsFrom
+      ? { ...c, programs: [...c.programs, ...data.counties[c.sharesProgramsFrom].programs] }
+      : c])),
+    programPages: Object.fromEntries(programPages.map((pg) => [pg.programId, `programs/${pg.slug}/`])),
     partners: {
       maxCardsPerPage: partnerData.maxCardsPerPage || 3,
       specialtyLabels: partnerData.specialtyLabels,
@@ -269,6 +306,8 @@ for (const { key, countyId } of pages) {
     CANONICAL: esc(canonical),
     JSON_LD: jsonLd(g, countyId, canonical),
     COUNTY: countyId || config.defaultCounty,
+    FOCUS_PROGRAM: "",
+    PRESET_PATH: "",
     NAV: navHtml(countyId || "home"),
     H1: esc(g.h1),
     LEAD: esc(g.lead),
@@ -276,6 +315,84 @@ for (const { key, countyId } of pages) {
   });
   write(join(path, "index.html"), html);
   sitemap.push({ loc: canonical, priority: countyId ? "0.9" : "1.0" });
+}
+
+/* Program landing pages */
+const findProgram = (id) => [...data.statewidePrograms, ...Object.values(data.counties).flatMap((c) => c.programs)].find((p) => p.id === id);
+function incomeTableHtml(prog) {
+  const sizes = [1, 2, 3, 4, 5, 6, 7, 8];
+  const max = (n) => (prog.maxIncomeBySize ? prog.maxIncomeBySize[n] : (n >= 3 ? prog.maxIncomeLarge : prog.maxIncomeSmall));
+  const min = (n) => (prog.minIncomeBySize ? prog.minIncomeBySize[n] : (prog.minIncome || 0));
+  const money = (v) => (v == null ? "Not published" : "$" + Number(v).toLocaleString("en-US"));
+  const anyMin = sizes.some((n) => min(n) > 0);
+  return `<table class="w-full text-sm">
+            <thead><tr class="text-left text-slate-500"><th scope="col" class="py-1.5 pr-3 font-semibold">Household size</th>${anyMin ? '<th scope="col" class="py-1.5 pr-3 font-semibold">Minimum income</th>' : ""}<th scope="col" class="py-1.5 font-semibold">Maximum income</th></tr></thead>
+            <tbody>${sizes.map((n) => `<tr class="border-t border-slate-100"><td class="py-1.5 pr-3">${n}${n === 8 ? "+" : ""} ${n === 1 ? "person" : "people"}</td>${anyMin ? `<td class="py-1.5 pr-3 font-mono">${money(min(n))}</td>` : ""}<td class="py-1.5 font-mono">${money(max(n))}</td></tr>`).join("")}</tbody>
+          </table>`;
+}
+const FUNDING_LABEL = { open: "Open", limited: "Limited funds", closed: "Closed", check: "Confirm with lender" };
+function programGuideHtml(pg) {
+  const prog = findProgram(pg.programId);
+  const dateLong = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+  return `    <section aria-labelledby="guide-title" class="guide mt-10 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-6 sm:p-8 no-print">
+      <h2 id="guide-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">${esc(prog.name)}: program guide</h2>
+      <p class="mt-1 text-xs text-slate-500">Figures checked against the official program page on ${esc(dateLong(prog.lastVerified))}.</p>
+      <div class="mt-5 grid gap-8 lg:grid-cols-5">
+        <article class="lg:col-span-3 space-y-5 text-[15px] leading-relaxed text-slate-700">
+${pg.sections.map((x) => `          <h3 class="text-base font-bold text-slate-900">${esc(x.heading)}</h3>\n${x.paragraphs.map((p) => `          <p>${esc(p)}</p>`).join("\n")}`).join("\n")}
+          <h3 class="text-base font-bold text-slate-900">Income limits (${esc(prog.amiLabel)})</h3>
+          ${incomeTableHtml(prog)}
+          <p class="text-xs text-slate-500">Counts the gross income of every adult who will live in the home.${prog.maxPurchasePrice ? ` Maximum home price: $${prog.maxPurchasePrice.toLocaleString("en-US")}.` : ""}</p>
+        </article>
+        <div class="lg:col-span-2 space-y-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm space-y-1.5">
+            <p><strong>Assistance:</strong> ${esc(prog.type)}</p>
+            <p><strong>First-time buyers only:</strong> ${prog.requiresFirstTimeBuyer ? (prog.repeatBuyerNote ? "Yes, with exceptions" : "Yes") : "No"}</p>
+            ${prog.funding ? `<p><strong>Funding:</strong> ${esc(FUNDING_LABEL[prog.funding.status])}. ${esc(prog.funding.note)} <span class="text-slate-500">(checked ${esc(dateLong(prog.funding.checked))})</span></p>` : ""}
+            <p><a class="text-emerald-700 font-semibold underline underline-offset-2" href="${esc(prog.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official program page ↗</a></p>
+          </div>
+          <h3 class="text-base font-bold text-slate-900">Frequently asked questions</h3>
+          <div class="space-y-2">
+${pg.faqs.map((f) => `            <details class="group rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <summary class="cursor-pointer text-sm font-semibold text-slate-900">${esc(f.q)}</summary>
+              <p class="mt-2 text-sm text-slate-700 leading-relaxed">${esc(f.a)}</p>
+            </details>`).join("\n")}
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
+for (const pg of programPages) {
+  const path = `programs/${pg.slug}/`;
+  const canonical = absUrl(path);
+  const prog = findProgram(pg.programId);
+  const ld = JSON.parse(jsonLd(pg, pg.county, canonical).replace(/^\s*<script type="application\/ld\+json">/, "").replace(/<\/script>$/, ""));
+  ld["@graph"] = ld["@graph"].filter((n) => n["@type"] !== "BreadcrumbList");
+  ld["@graph"].push({
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Northern Virginia", "item": absUrl() },
+      { "@type": "ListItem", "position": 2, "name": data.counties[pg.county].displayName, "item": absUrl(pagePath(pg.county)) },
+      { "@type": "ListItem", "position": 3, "name": prog.name, "item": canonical }
+    ]
+  });
+  const html = fill(template, {
+    ...commonVars,
+    TITLE: esc(pg.title),
+    DESCRIPTION: esc(pg.description),
+    CANONICAL: esc(canonical),
+    JSON_LD: `  <script type="application/ld+json">${jsonForScript(ld)}</script>`,
+    COUNTY: pg.county,
+    FOCUS_PROGRAM: esc(pg.programId),
+    PRESET_PATH: esc(pg.presetPath || ""),
+    NAV: navHtml(pg.county),
+    H1: esc(pg.h1),
+    LEAD: esc(pg.lead),
+    GUIDE: programGuideHtml(pg)
+  });
+  write(join(path, "index.html"), html);
+  sitemap.push({ loc: canonical, priority: "0.8" });
 }
 
 /* Partner page */
