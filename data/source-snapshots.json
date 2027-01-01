@@ -22,33 +22,25 @@
     "https://www.alexandriava.gov/go/1941": {
       "label": "Alexandria homeownership programs",
       "ok": true,
-      "fingerprint": "6ba4b48c22d769b8",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "25ad426540de7c82",
+      "lastChanged": "2027-01-01",
       "figures": [
         "1%",
-        "1,024",
         "100%",
-        "116,300",
         "119,640",
         "120%",
-        "132,900",
         "136,680",
-        "149,500",
         "15,000",
         "153,720",
-        "159,480",
-        "166,100",
         "170,760",
-        "193,896",
-        "199,320",
-        "211,173.66",
-        "367,360",
         "50,000",
         "725,000",
         "75,000",
         "80%"
       ],
-      "statusWordsPresent": [],
+      "statusWordsPresent": [
+        "availability of"
+      ],
       "missingExpected": []
     },
     "https://www.arlingtonva.us/Government/Budget": {
@@ -71,20 +63,22 @@
     "https://www.arlingtonva.us/Government/Programs/Housing/Housing-Assistance/Home-Ownership/Low-Interest-Mortgage-Program": {
       "label": "Arlington SPARC",
       "ok": true,
-      "fingerprint": "a6c83f84ffcbace8",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "41d09af50c616313",
+      "lastChanged": "2027-01-01",
       "figures": [
         "1%",
         "665,000"
       ],
-      "statusWordsPresent": [],
+      "statusWordsPresent": [
+        "funds are limited"
+      ],
       "missingExpected": []
     },
     "https://www.arlingtonva.us/Government/Programs/Housing/Housing-Assistance/Home-Ownership/MIPAP": {
       "label": "Arlington MIPAP",
       "ok": true,
-      "fingerprint": "9120d6cccd0288b9",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "2e6afd273c4d981f",
+      "lastChanged": "2027-01-01",
       "figures": [
         "0%",
         "1%",
@@ -102,6 +96,17 @@
         "650,000",
         "93,040"
       ],
+      "statusWordsPresent": [
+        "is OPEN"
+      ],
+      "missingExpected": []
+    },
+    "https://www.consumerfinance.gov/find-a-housing-counselor/": {
+      "label": "Find a free HUD-approved housing counselor",
+      "ok": true,
+      "fingerprint": "8e714caa949d4b87",
+      "lastChanged": "2027-01-01",
+      "figures": [],
       "statusWordsPresent": [],
       "missingExpected": []
     },
@@ -134,8 +139,8 @@
     "https://www.fairfaxcounty.gov/housing/homeownership/firsttimehomebuyers": {
       "label": "Fairfax FTHB program",
       "ok": true,
-      "fingerprint": "023bf1f724cf35e8",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "3433345243938553",
+      "lastChanged": "2027-01-01",
       "figures": [
         "104,600",
         "116,250",
@@ -144,13 +149,16 @@
         "144,150",
         "146,128",
         "153,450",
+        "169,226",
         "174,395",
+        "179,167",
         "2%",
         "207,089",
-        "215,794",
+        "213,342",
         "219,946",
         "225,169",
         "226,340",
+        "248,593",
         "25,000",
         "278,187",
         "281,100",
@@ -166,8 +174,8 @@
     "https://www.fairfaxcounty.gov/housing/homeownership/wduhomebuyers": {
       "label": "Fairfax WDU program",
       "ok": true,
-      "fingerprint": "7db638f98d4c603a",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "11c285900d3ebc24",
+      "lastChanged": "2027-01-01",
       "figures": [
         "100%",
         "104,600",
@@ -209,9 +217,10 @@
         "417,400",
         "424,950",
         "431,500",
+        "445,882",
         "450,000",
+        "475,000",
         "515,300",
-        "538,050",
         "60%",
         "70%",
         "80%",
@@ -250,6 +259,77 @@
         "1.1225",
         "1.125",
         "6,000"
+      ],
+      "statusWordsPresent": [],
+      "missingExpected": []
+    },
+    "https://www.fairfaxva.gov/budget": {
+      "label": "City of Fairfax real estate tax rate",
+      "ok": true,
+      "fingerprint": "ddd773fd0e390485",
+      "lastChanged": "2027-01-01",
+      "figures": [
+        "1%",
+        "1.0725",
+        "15.0%",
+        "17.7%",
+        "2%",
+        "207,912,496",
+        "299,568,503",
+        "3%",
+        "3.2%",
+        "4.5%",
+        "4.6%",
+        "5.0%",
+        "6.0%"
+      ],
+      "statusWordsPresent": [],
+      "missingExpected": []
+    },
+    "https://www.fairfaxva.gov/Services/Support-Programs/Housing-and-Homelessness": {
+      "label": "City of Fairfax housing page",
+      "ok": true,
+      "fingerprint": "60f3f22d02183ab0",
+      "lastChanged": "2027-01-01",
+      "figures": [],
+      "statusWordsPresent": [
+        "SOLD",
+        "available"
+      ],
+      "missingExpected": []
+    },
+    "https://www.fallschurchahp.org/": {
+      "label": "Falls Church Affordable Homeownership Program",
+      "ok": true,
+      "fingerprint": "a7f29c91111b8c12",
+      "lastChanged": "2027-01-01",
+      "figures": [
+        "120%",
+        "50%"
+      ],
+      "statusWordsPresent": [
+        "NOW AVAILABLE",
+        "sold"
+      ],
+      "missingExpected": []
+    },
+    "https://www.fcnp.com/2026/05/13/f-c-budget-adopted-as-expected-down-1-2c/": {
+      "label": "City of Falls Church tax rate",
+      "ok": true,
+      "fingerprint": "81823b1b00c81b96",
+      "lastChanged": "2027-01-01",
+      "figures": [
+        "1.18",
+        "1.355",
+        "12%",
+        "12,000",
+        "14%",
+        "3.4%",
+        "3.6%",
+        "4%",
+        "4.6%",
+        "4.8%",
+        "500,000"
       ],
       "statusWordsPresent": [],
       "missingExpected": []
@@ -293,8 +373,8 @@
     "https://www.loudoun.gov/1800": {
       "label": "Loudoun homeownership loan programs",
       "ok": true,
-      "fingerprint": "049b847e06870f05",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "349d6ec871e35ec5",
+      "lastChanged": "2027-01-01",
       "figures": [
         "10%",
         "100%",
@@ -312,7 +392,9 @@
         "70,000",
         "750,000"
       ],
-      "statusWordsPresent": [],
+      "statusWordsPresent": [
+        "first-come"
+      ],
       "missingExpected": []
     },
     "https://www.loudoun.gov/6409/Tax-Revenues-County-Budget": {
@@ -356,8 +438,8 @@
     "https://www.loudoun.gov/sparc": {
       "label": "Loudoun SPARC status",
       "ok": true,
-      "fingerprint": "392df31443d8837a",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "b2fb0f3f9525d8e2",
+      "lastChanged": "2027-01-01",
       "figures": [
         "10%",
         "100%",
@@ -376,20 +458,66 @@
         "750,000"
       ],
       "statusWordsPresent": [
-        "available",
-        "funding"
+        "allotment"
       ],
+      "missingExpected": []
+    },
+    "https://www.potomaclocal.com/?p=250149": {
+      "label": "City of Manassas tax rate",
+      "ok": true,
+      "fingerprint": "4c819ff250d2348f",
+      "lastChanged": "2027-01-01",
+      "figures": [
+        "1.18",
+        "1.23",
+        "1.24",
+        "1.26",
+        "15%",
+        "2.25",
+        "20%",
+        "22%",
+        "850,000"
+      ],
+      "statusWordsPresent": [],
+      "missingExpected": []
+    },
+    "https://www.potomaclocal.com/?p=250702": {
+      "label": "City of Manassas Park tax rate",
+      "ok": true,
+      "fingerprint": "147a466fda07061a",
+      "lastChanged": "2027-01-01",
+      "figures": [
+        "11.7%",
+        "150,000",
+        "163,940,326",
+        "294,000",
+        "3%",
+        "4,604",
+        "5,201",
+        "507,689",
+        "528,860",
+        "6,080",
+        "6,305",
+        "7,082",
+        "7,272",
+        "84,013,839"
+      ],
+      "statusWordsPresent": [],
       "missingExpected": []
     },
     "https://www.pwcva.gov/department/housing-community-development/First%20Time%20Homebuyers%20Program": {
       "label": "Prince William FTHB program",
       "ok": true,
-      "fingerprint": "fa5d12fd81596d18",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "7b0148f3b05e8a54",
+      "lastChanged": "2027-01-01",
       "figures": [
         "80%"
       ],
-      "statusWordsPresent": [],
+      "statusWordsPresent": [
+        "open application",
+        "depleted",
+        "closed"
+      ],
       "missingExpected": []
     },
     "https://www.pwcva.gov/department/tax-administration/tax-rates": {
@@ -535,10 +663,12 @@
     "https://www.virginiahousing.com/partners/lenders/guidelines": {
       "label": "Virginia Housing program guidelines (FirstHome Dream / SPARC status)",
       "ok": true,
-      "fingerprint": "8e714caa949d4b87",
-      "lastChanged": "2026-12-02",
+      "fingerprint": "7df223515c258cc5",
+      "lastChanged": "2027-01-01",
       "figures": [],
-      "statusWordsPresent": [],
+      "statusWordsPresent": [
+        "closed"
+      ],
       "missingExpected": []
     }
   }
